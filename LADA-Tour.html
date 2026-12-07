@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>North Inlet Survey · LADA product tour</title>
+<style>
+:root { --ink:#143e36; --sub:#46665e; --line:#ccded6; --green:#12634e; --wash:#e4f1e9; --paper:#f5f8f5; }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
+button,a,select { color:inherit; font:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button,select,.link { background:white; border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; min-height:42px; font-weight:600; font-size:14px }
+button:hover,a:hover,select:hover { border-color:var(--green); background:#edf6f0 }
+:focus-visible { outline:3px solid #b36819; outline-offset:3px }
+a { color:var(--green); text-underline-offset:3px }
+button:disabled { cursor:default; opacity:.48 }
+svg { display:block }
+.wrap { width:min(1352px,94%); margin:auto }
+header { background:white; border-bottom:1px solid var(--line) }
+header .wrap,.brand,.tools,footer,.controls,.bar,.switch { display:flex; align-items:center; gap:10px }
+header .wrap,footer,.controls,.bar { justify-content:space-between }
+header .wrap { min-height:73px }
+.brand { gap:12px; letter-spacing:-.04em; font-size:24px; font-weight:750 }
+.brand span { font-weight:500; letter-spacing:0; font-size:15px; padding-left:16px; margin-left:5px; border-left:1px solid var(--line); color:var(--sub) }
+.tools { gap:14px; font-size:14px; font-weight:600 }
+.link { display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none }
+.tools small,footer { font-size:13px; color:var(--sub); font-weight:400 }
+h1,h2,p { margin:0 }
+h1 { font:600 clamp(26px,3.4vw,43px)/1.18 Georgia,serif; letter-spacing:-.035em; margin:28px 0 20px }
+nav { display:grid; grid-template-columns:repeat(5,1fr); margin-bottom:22px; gap:5px }
+nav button { display:flex; justify-content:center; align-items:center; gap:9px; position:relative; min-height:51px; padding:6px; border-radius:6px 6px 0 0; border:none; border-bottom:2px solid var(--line); color:var(--sub); font-size:15px; background:transparent }
+nav b { font:600 13px/1.4 ui-monospace,Consolas,monospace; opacity:.8 }
+nav [aria-current] { border-color:var(--green); background:var(--wash); color:var(--green) }
+nav i { display:none; font-style:normal }
+main { display:grid; grid-template-columns:minmax(0,1fr) minmax(314px,29%); border:1px solid var(--line); border-radius:16px; overflow:hidden; background:white; box-shadow:0 8px 28px #173f3410 }
+.evidence { display:flex; flex-direction:column; border-right:1px solid var(--line); background:#e8f1ec; min-width:0 }
+.bar { min-height:58px; padding:8px 20px; font-size:14px; color:var(--sub); font-weight:600; background:#f8fbf9; border-bottom:1px solid var(--line) }
+.bar button { display:flex; align-items:center; gap:8px; min-height:38px; padding:6px 11px; font-size:13px }
+#canvas { flex:1; min-height:clamp(354px,52vh,630px); display:flex; align-items:center; justify-content:center; padding:18px; gap:20px; background:radial-gradient(#87aa9a38 .85px,transparent 1px) 0 0/16px 16px }
+.frame { overflow:hidden; position:relative; background:white; box-shadow:0 0 0 1px #2c614c29,0 5px 14px #16372812; border-radius:8px; flex:none }
+.frame img { position:absolute; max-width:none; display:block; user-select:none; -webkit-user-drag:none }
+#canvas.pair .frame { border-radius:14px }
+#canvas.pair .frame.current { outline:3px solid var(--green); outline-offset:4px }
+.switch { padding:0 16px 16px; font-size:14px; font-weight:600; justify-content:center }
+.switch button { min-width:42px; background:#fff }
+.switch button[aria-pressed=true] { background:var(--green); color:#fff; border-color:var(--green) }
+.spot { position:absolute; background:transparent; padding:0; border-radius:3px; border:2px solid transparent; min-height:24px; min-width:24px }
+.spot:hover,.spot:focus-visible { border-color:#975610; background:#fff2b327 }
+aside { display:flex; flex-direction:column; padding:26px; min-width:0 }
+#group { color:var(--green); font:650 12px/1.4 "Segoe UI",system-ui,sans-serif; letter-spacing:.13em; text-transform:uppercase }
+h2 { font-size:clamp(23px,2vw,29px); line-height:1.18; letter-spacing:-.03em; margin:9px 0 13px; text-wrap:balance }
+#story { color:#36564f; font-size:16px; line-height:1.53 }
+#views { display:grid; gap:7px; margin:22px 0 26px }
+#views button { display:flex; align-items:center; gap:11px; min-height:44px; text-align:left; font-size:14px; font-weight:500; padding:9px 12px }
+#views button:before { content:""; width:8px; height:8px; flex:none; border:1.5px solid #6f8f84; border-radius:50% }
+#views button[aria-current] { background:#eaf5ee; color:#12533f; font-weight:650; border-color:#81ae9c }
+#views button[aria-current]:before { background:var(--green); border-color:var(--green); box-shadow:inset 0 0 0 1px white }
+#chooser { display:none }
+.controls { border-top:1px solid var(--line); margin-top:auto; padding-top:19px }
+.controls button,.controls .link { min-width:84px; min-height:44px }
+#position { font-variant-numeric:tabular-nums; color:var(--sub); font-size:13px; white-space:nowrap }
+#next,#audit { color:white; background:var(--green); border-color:var(--green) }
+#next:hover,#audit:hover { background:#094d3b }
+footer { padding:14px 0 20px }
+footer button { background:transparent; border-color:transparent; padding:4px 6px; color:var(--green); min-height:36px }
+dialog { width:min(96vw,1540px); padding:0; border:none; border-radius:12px; color:inherit; background:var(--paper); max-width:96vw; max-height:94dvh }
+dialog::backdrop { background:#071d19b5 }
+body:has(dialog[open]) { overflow:hidden }
+#viewport { max-height:calc(94dvh - 74px); overflow:auto; overscroll-behavior:contain }
+#large { display:block; width:auto; max-width:100%; max-height:calc(94dvh - 80px); margin:auto }
+#large.actual { max-width:none; max-height:none }
+#missing { max-width:340px; padding:20px; background:white; border-radius:8px }
+@media(min-width:881px) and (max-width:1080px) {
+  aside { padding:20px }
+  .wrap { width:96% }
+  .controls { gap:5px }
+  nav button { font-size:14px }
+}
+@media(max-width:880px) {
+  .wrap { width:min(95%,720px) }
+  header .wrap { min-height:56px }
+  .brand { font-size:20px; gap:7px }
+  .brand span { font-size:13px; margin:0; padding-left:9px }
+  .brand svg { width:25px }
+  .tools small { display:none }
+  dialog .bar { flex-wrap:wrap }
+  dialog .tools { gap:6px }
+  #viewport { max-height:calc(94dvh - 100px) }
+  .tools .link { min-height:38px; padding:5px 10px; font-size:13px }
+  h1 { margin:16px 0 12px; font-size:29px }
+  nav { margin-bottom:12px; gap:3px }
+  nav button { flex-direction:column; gap:2px; font-size:13px; line-height:1.2; min-height:48px; padding:4px 1px }
+  nav b { font-size:11px }
+  nav span,#views { display:none }
+  nav i { display:block }
+  main { display:block; border-radius:12px }
+  .evidence { border:none; border-bottom:1px solid var(--line) }
+  .bar { padding:5px 12px; font-size:13px; min-height:46px }
+  .bar button { min-height:36px; padding:4px 9px; font-size:13px }
+  #canvas { flex:none; padding:12px; min-height:0; height:clamp(184px,27dvh,330px) }
+  #canvas.groups { flex-direction:column; gap:8px }
+  #canvas.phone { height:clamp(255px,35dvh,410px) }
+  .switch { padding:0 0 10px; font-size:13px }
+  .switch button { padding:4px 10px; min-height:38px; min-width:38px }
+  aside { padding:13px 16px 15px }
+  #group { display:none }
+  #chooser { display:block; width:100%; background:#f1f7f3; color:var(--green); min-height:40px; padding:6px 9px; font-size:14px }
+  h2 { font-size:22px; margin:12px 0 6px }
+  #story { font-size:15px; line-height:1.43 }
+  .controls { margin-top:14px; padding-top:12px; gap:4px }
+  .controls button,.controls .link { padding:8px 11px; min-width:78px }
+  footer { padding:8px 0 14px; font-size:12px }
+  footer button { font-size:13px; flex:none }
+}
+@media(max-width:380px) {
+  .brand span { display:none }
+  h1 { font-size:25px; margin:11px 0 9px }
+  nav button { font-size:12px }
+  .bar { font-size:12px; padding-inline:9px; gap:4px }
+  aside { padding:12px }
+  .controls button,.controls .link { padding:6px 9px; font-size:13px; min-width:70px }
+  .switch { gap:6px }
+  h2 { font-size:20px }
+  #story { font-size:14px }
+}
+@media(prefers-reduced-motion:no-preference) { button,.link { transition:background-color .14s,border-color .14s } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12634e"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 16 14 8l8 9M20 15l4-4 5 6"/><path d="M7 21q5-3 11 0t11 0M7 26q5-3 11 0t11 0"/></g></svg>LADA<span>Product tour</span></div>
+  <div class="tools"><small>Synthetic survey records</small><a class="link" href="LADA-Demo.html">Split audit <span aria-hidden="true">→</span></a></div>
+</div></header>
+<div class="wrap">
+<h1>North Inlet Survey</h1>
+<nav id="chapters" aria-label="Workflows"></nav>
+<main>
+  <section class="evidence" aria-label="LAMS screen">
+    <div class="bar"><span id="source"></span><button id="inspect" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5M6 15H1v-5"/></svg>Full view</button></div>
+    <div id="canvas"></div>
+    <div id="pick" class="switch" role="group" aria-label="Select an individual in view B" hidden>Individual
+      <button aria-label="Individual 1">1</button><button aria-label="Individual 2">2</button><button aria-label="Individual 3">3</button>
+    </div>
+  </section>
+  <aside aria-label="Walkthrough">
+    <div id="group"></div>
+    <select id="chooser" aria-label="View in this workflow"></select>
+    <div aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="story"></p></div>
+    <div id="views" role="group" aria-label="Views in this workflow"></div>
+    <div class="controls">
+      <button id="back">← Back</button><span id="position"></span>
+      <button id="next">Next →</button>
+      <a href="LADA-Demo.html" class="link" id="audit" hidden>Split audit →</a>
+    </div>
+  </aside>
+</main>
+<footer><span>LAMS screens with synthetic data · Offline tour</span><button id="reset">Restart tour</button></footer>
+<noscript>Enable JavaScript for the tour or open the illustrated walkthrough in LADA-Showcase.pdf.</noscript>
+</div>
+<dialog id="viewer" aria-label="Original LAMS screen">
+  <div class="bar"><span id="caption"></span><div class="tools"><button id="zoom" aria-pressed="false">Actual size</button><button id="close" autofocus>Close</button></div></div>
+  <div id="viewport" tabindex="0" aria-label="Scrollable screen"><img id="large" alt=""></div>
+</dialog>
+<script>
+"use strict";
+const chapters = [
+  ["Scheduling","Plan",[
+    ["timeline","Project schedule","Where does the survey fit?","The North Inlet team needs a sampling window alongside three other coastal projects. The project chart puts all four on the same calendar.","package-schedule",[14,339,1122,501],[19,451,444,243],"The Inlet water samples bar overlaps the Tidal stations booking."],
+    ["staff","Staff timeline","Who is booked next?","Alex Chen and Emily Park share the North Inlet assignment. Alex moves on to Marsh Restoration while Emily joins the Delta Sediment Study.","staff-schedule",[14,395,1082,426],[20,517,423,140],"Two ecology staff share the North Inlet sampling window and have different follow-up assignments."],
+    ["package","Package progress","Has the team finished?","All three samples have reached the lab. Only two of three tasks are complete. The package stays in progress while the team finishes the remaining work.","package-detail",[204,287,875,531],[674,447,366,184],"Inlet water samples, three sites collected, three samples received, two of three tasks complete."],
+    ["extension","Proposed extension","What would move?","The coordinator stages a one-day extension. The original end time of October 17 at 17:00 stays visible above the proposed October 18 deadline. The change is still pending.","schedule-change",[30,147,1378,282],[31,148,398,277],"A pending edit to the Inlet water samples package extends its end by one day."]
+  ]],
+  ["Field collection","Field",[
+    ["selected","Before collection","One sample, two containers","At East Pier, the collector selects both containers for NI-04-S01. The glass bottle holds 250 mL for pH and conductivity. The plastic one holds 500 mL for turbidity.","field-selection",[0,0,390,850],[6,141,378,435],"Both East Pier containers are selected with separate condition notes and a shared time."],
+    ["collected","After collection","Which time belongs to the sample?","The field team collected the water at 08:15 and confirmed the two containers at 08:17. Both keep the shared collection time and their own condition notes.","field-collection",[0,0,390,850],[6,71,378,395],"The glass container is clear and colorless. The plastic one is sealed and intact. Both are marked collected."]
+  ]],
+  ["Laboratory review","Lab",[
+    ["receipt","Sample receipt","Follow the glass bottle","NI-04-S01 appears in the analyst’s pH list as Container 1. Its volume, material and condition match the field record. Changing the sample list requires fresh results and raw records.","result-review",[15,590,806,247],[36,752,455,83],"East Pier, 250 mL glass, clear and colorless, received."],
+    ["delivery","Delivery status","Two submissions, two decisions","The analyst has delivered version 3 of the pH results for three samples. Lead review is pending. The original records still need to be submitted separately.","result-review",[15,266,1410,320],[17,347,698,238],"Test results await lead review. Raw records have not been submitted."],
+    ["history","Review history","Why is version 3 pending?","The package lead returned version 2 to check a sample reference. Its feedback stays with that version. Version 3 uses the same sample list and needs its own decision.","lab-history",[15,327,705,378],[39,535,520,144],"The expanded history shows version 3 without a decision above the returned version 2."]
+  ]],
+  ["Species review","Birds",[
+    ["queue","Identification queue","What needs review?","Three identifications await a decision. The Common Sandpiper entry links the proposed species to a low-tide observation at North Inlet.","identification-review",[65,338,1293,502],[79,539,425,217],"Pending Common Sandpiper and Little Egret submissions in the review queue."],
+    ["count","Count correction","Five boxes, how many birds?","Two birds appear in the first view and three in the second. Two appear twice. A contributor proposes changing the count from five to three. A reviewer still has to confirm it.","count-correction",[9,356,370,356],[9,356,370,356],"The mobile correction form proposes three birds in place of five."],
+    ["view-a","View A · Two visible","Part of the flock","In this illustrated example the field record counts three sandpipers. The first view shows just two. Each visible bird gets a box, and the observation keeps its full count.","targets-a",[92,372,813,493],[118,459,761,380],"Two Common Sandpipers boxed in the first illustrated view of a three-bird flock."],
+    ["view-b","View B · Three visible","The same flock, a wider view","All three sandpipers appear here. Select a bird to inspect its box. The two views contain five annotations for a single observation of three birds.","targets-b2",[92,372,813,493],[119,462,755,377],"Three Common Sandpipers in the illustrated second view."]
+  ]],
+  ["ML datasets","Data",[
+    ["targets","Target reviews","Is every target reviewed?","The workbench lists eight targets across five images. Seven have a recorded box and species review. The remaining target is a Grey Plover from an external source.","ml-readiness",[68,382,1305,608],[716,381,652,129],"Four company images, one external image, eight targets and seven reviews."],
+    ["groups","Capture groups","Six targets, one encounter","All six Common Sandpiper targets have reviews. They share one capture group. Splitting this group across training and evaluation could let the model recognize the same scene.","ml-readiness",[80,603,1279,374],[92,690,415,130],"Six reviewed Common Sandpiper targets belong to a single known capture group."],
+    ["cohort","Evaluation cohort","Protect the test set","Later releases retain the cohort’s test groups. In the separate five-photo split audit, change one photo’s verification status to see when an entire group must wait for review.","cohort",[68,252,892,531],[69,537,506,242],"North Inlet Survey evaluation cohort with eight locked evidence items."]
+  ]]
+];
+const get = id => document.getElementById(id);
+const all = chapters.flatMap(c=>c[2]);
+const small = matchMedia("(max-width:880px)");
+const canvas = get("canvas"), viewer = get("viewer");
+const remembered = chapters.map(c=>c[2][0]);
+let scene, chapter, individual=2, drawID=0;
+const asset = item => "assets/"+(item[0]==="view-b" ? "targets-b"+individual : item[4])+".png";
+const desc = item => item[7]+(item[0]==="view-b" ? " Individual "+individual+" selected." : "");
+function control(text, fn) {
+  const b=document.createElement("button");
+  b.textContent=text;
+  b.onclick=fn;
+  return b;
+}
+chapters.forEach(([name,short],i)=>{
+  const button=control("",()=>show(remembered[i]));
+  button.setAttribute("aria-label",name);
+  for (const [tag,text] of [["b","0"+(i+1)],["span",name],["i",short]]) {
+    const child=document.createElement(tag);
+    child.textContent=text;
+    button.append(child);
+  }
+  get("chapters").append(button);
+});
+function draw() {
+  const id=++drawID, phone=chapter===1, pair=phone && !small.matches;
+  canvas.className=pair?"pair":phone?"phone":"";
+  canvas.replaceChildren();
+  const width=canvas.clientWidth-(small.matches?24:36);
+  const limit=small.matches ? canvas.clientHeight-24 : Math.max(360,Math.min(innerHeight-(scene[0]==="view-b"?454:396),665));
+  const groups=small.matches && scene[0]==="groups";
+  canvas.classList.toggle("groups",groups);
+  const items=pair?chapters[1][2]:groups?[scene,scene]:[scene];
+  get("inspect").disabled=false;
+  for (const [index,item] of items.entries()) {
+    const [x,y,w,h]=groups && index===1 ? [708,690,594,130] : item[small.matches?6:5];
+    const scale=Math.min((pair?(width-24)/2:width)/w,(groups?(limit-8)/2:limit)/h,1.4);
+    const frame=document.createElement("div");
+    frame.className="frame"+(item===scene?" current":"");
+    frame.style.width=w*scale+"px";
+    frame.style.height=h*scale+"px";
+    const img=new Image();
+    img.alt=groups && index===1 ? '' : desc(item);
+    img.onload=()=>{
+      if (id!==drawID) return;
+      img.style.width=100*img.naturalWidth/w+"%";
+      img.style.left=-100*x/w+"%";
+      img.style.top=-100*y/h+"%";
+    };
+    img.onerror=()=>{
+      if (id!==drawID) return;
+      const p=document.createElement("p");
+      p.id="missing";
+      p.textContent="This screen is missing. Extract the full repository ZIP and keep the assets folder beside LADA-Tour.html.";
+      canvas.replaceChildren(p);
+      get("inspect").disabled=true;
+    };
+    frame.append(img);
+    img.src=asset(item);
+    if (item[0]==="view-b") {
+      [[182,604,179,122],[385,548,155,110],[610,586,180,125]].forEach(([left,top,bw,bh],j)=>{
+        const spot=control("",()=>selectBird(j+1));
+        spot.className="spot";
+        spot.setAttribute("aria-label","Select bird "+(j+1));
+        spot.setAttribute("aria-pressed",String(individual===j+1));
+        Object.assign(spot.style,{left:100*(left-x)/w+"%",top:100*(top-y)/h+"%",width:100*bw/w+"%",height:100*bh/h+"%"});
+        frame.append(spot);
+      });
+    }
+    canvas.append(frame);
+  }
+}
+function selectBird(n) {
+  individual=n;
+  const img=canvas.querySelector("img");
+  if (img) { img.alt=desc(scene); img.src=asset(scene); }
+  for (const group of [get("pick").querySelectorAll("button"),canvas.querySelectorAll(".spot")])
+    group.forEach((button,j)=>button.setAttribute("aria-pressed",String(n===j+1)));
+}
+[...get("pick").children].forEach((b,i)=>b.onclick=()=>selectBird(i+1));
+function show(item,write=true) {
+  const index=all.indexOf(item);
+  if (index<0) return;
+  const nextChapter=chapters.findIndex(c=>c[2].includes(item));
+  const [name,,views]=chapters[nextChapter];
+  if (chapter!==nextChapter) {
+    get("views").replaceChildren(...views.map(view=>control(view[1],()=>show(view))));
+    get("chooser").replaceChildren(...views.map(view=>new Option(view[1],view[0])));
+  }
+  chapter=nextChapter;
+  scene=remembered[chapter]=item;
+  for (const [id,active] of [["chapters",chapter],["views",views.indexOf(scene)]]) {
+    [...get(id).children].forEach((b,k)=>{
+      if (k===active) b.setAttribute("aria-current","step");
+      else b.removeAttribute("aria-current");
+    });
+  }
+  get("chooser").value=scene[0];
+  get("group").textContent=name;
+  get("title").textContent=scene[2];
+  get("story").textContent=scene[3];
+  get("source").textContent="LAMS · "+(small.matches?name:chapter===1?"Field collection":scene[1]);
+  get("position").textContent=(index+1)+" of "+all.length;
+  const final=index===all.length-1, focused=document.activeElement;
+  get("back").disabled=index===0;
+  get("next").hidden=final;
+  get("audit").hidden=!final;
+  get("pick").hidden=scene[0]!=="view-b";
+  if (final&&focused===get("next")) get("audit").focus({preventScroll:true});
+  if ((!index&&focused===get("back"))||(!final&&focused===get("audit"))) get("next").focus({preventScroll:true});
+  if (write && location.hash!=="#"+scene[0]) history.replaceState(null,"","#"+scene[0]);
+  draw();
+  if (!get("pick").hidden) selectBird(individual);
+}
+function fromHash(){ show(all.find(item=>item[0]===location.hash.slice(1))||all[0],false); }
+get("chooser").onchange=e=>show(all.find(item=>item[0]===e.target.value));
+get("back").onclick=()=>show(all[all.indexOf(scene)-1]);
+get("next").onclick=()=>show(all[all.indexOf(scene)+1]);
+get("reset").onclick=()=>{
+  chapters.forEach((c,i)=>remembered[i]=c[2][0]);
+  individual=2;
+  show(all[0]);
+  get("chapters").firstChild.focus({preventScroll:true});
+  window.scrollTo(0,0);
+};
+get("inspect").onclick=()=>{
+  get("caption").textContent=scene[1];
+  get("large").src=asset(scene);
+  get("large").alt=desc(scene);
+  get("large").className="";
+  get("zoom").setAttribute("aria-pressed","false");
+  get("zoom").textContent="Actual size";
+  viewer.showModal();
+  get("viewport").scrollTo(0,0);
+};
+get("close").onclick=()=>viewer.close();
+get("zoom").onclick=()=>{
+  const actual=get("large").classList.toggle("actual");
+  get("zoom").textContent=actual?"Fit screen":"Actual size";
+  get("zoom").setAttribute("aria-pressed",String(actual));
+  const [x,y,w,h]=scene[small.matches?6:5],port=get("viewport");
+  port.scrollTo(actual?x+(w-port.clientWidth)/2:0,actual?y+(h-port.clientHeight)/2:0);
+};
+document.addEventListener("keydown",event=>{
+  if (viewer.open || event.target.tagName==="SELECT" || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const index=all.indexOf(scene);
+  const dest={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:all.length-1}[event.key];
+  if (!Number.isInteger(dest)) return;
+  event.preventDefault();
+  const oldFocus=document.activeElement;
+  show(all[dest]);
+  if (!oldFocus.isConnected) (small.matches?get("chooser"):get("views").querySelector("[aria-current]")).focus({preventScroll:true});
+});
+window.addEventListener("hashchange",fromHash);
+window.addEventListener("resize",()=>show(scene,false));
+fromHash();
+</script>
+</body>
+</html>

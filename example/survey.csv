@@ -1,0 +1,6 @@
+photo,encounter,individuals,proposed,frozen,machine_only
+A,dawn,,test,test,false
+B,dawn,bird-7,train,,false
+C,noon,bird-7,validation,,false
+D,dusk,,train,,true
+E,marsh,,validation,,false

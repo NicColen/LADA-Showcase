@@ -1,0 +1,10 @@
+# Only the synthetic sample belongs in the repository.
+*.csv
+!example/survey.csv
+
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.idea/
+.DS_Store
