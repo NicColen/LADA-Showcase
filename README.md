@@ -2,7 +2,17 @@
 
 LADA helps environmental laboratories trace a sample from collection to review and prepare wildlife photographs for machine learning. Field staff, analysts and dataset curators work in the same web interface, **LAMS**.
 
-**[Product walkthrough (PDF)](LADA-Showcase.pdf)** · [Screen tour](docs/tour.md) · [Split audit](#split-audit) · [Python example](example/README.md) · [Engineering notes](docs/engineering.md)
+**[Explore the survey](docs/tour.md)** · [Product walkthrough (PDF)](LADA-Showcase.pdf) · [Split audit](#split-audit) · [Python example](example/README.md) · [Engineering notes](docs/engineering.md)
+
+## One flock, two views
+
+At low tide, a field observer counts three Common Sandpipers. A close view shows two of them. A wider view shows all three. LAMS keeps the **three-bird count** on the observation and **five boxes** on the images. That distinction matters when the same survey supplies both an ecological report and training data.
+
+[![North Inlet Survey product tour showing three individually boxed sandpipers, with the center bird selected.](assets/tour-preview.png)](docs/tour.md#species-review)
+
+**[Follow the survey on GitHub](docs/tour.md)** to compare the two views, inspect a proposed schedule change and trace a water sample through a returned result.
+
+**Run the interactive tour offline.** Choose **Code → Download ZIP** on the repository page, extract the folder and open [LADA-Tour.html](LADA-Tour.html) in a browser. Under **Species review**, choose **View B** and select any bird. **Full view** opens the original LAMS screen. The tour uses local images and needs no account or server.
 
 ## Split audit
 
@@ -67,4 +77,4 @@ The North Inlet workbench lists six Common Sandpiper targets in **one known capt
 
 LADA uses Django, PostgreSQL and JavaScript. Background workers process images and run detector jobs. The application also supports laboratory capability reviews, equipment purchase and repair approvals, staff messaging and document preparation. Supported interface languages include English and Simplified Chinese.
 
-The operational application, original photographs and laboratory records remain private. The screens use application templates with synthetic data. The browser demo and Python audit run independently and illustrate a subset of the release rules.
+The operational application, original photographs and laboratory records remain private. The tour uses LAMS screens with synthetic records and an illustrated flock. The separate five-photo demo and Python audit illustrate a subset of the release rules.

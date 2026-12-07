@@ -1,53 +1,119 @@
-[LADA](../README.md) / Screen tour
+[LADA](../README.md) / Product tour
 
 # North Inlet Survey
 
-At a coastal survey, a field team records birds and collects water samples. The two workflows share a practical question. When a record changes, which decisions still stand?
+At East Pier, a team collects water samples and records shorebirds. Follow a glass bottle into the lab or compare two views of a flock before its annotations enter a dataset.
 
-These English screens come from separate browser runs of LAMS templates with fictional records. Each illustrates a particular workflow state. The [PDF walkthrough](../LADA-Showcase.pdf) pairs desktop and mobile views.
+[Schedule](#quotations-and-scheduling) · [Collect](#field-collection) · [Review results](#laboratory-review) · [Identify birds](#species-review) · [Prepare ML data](#dataset-preparation)
 
-## Species review
+For the interactive version, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside its assets folder. Choose any chapter or move through 16 views with **Next** and **Back**. On a keyboard, use the left and right arrows. **Full view** opens the complete screen with a zoom control.
 
-A reviewer opens the pending Common Sandpiper identification. The queue keeps new identifications, approved submissions and returned work separate. A correction links to the earlier decision, so a reviewer can reconstruct the history.
-
-![Pending Common Sandpiper and Little Egret identifications in the review queue](../assets/identification-review.png)
-
-### Two views of the same flock
-
-Two birds are visible in one photograph. Three are visible in another, including the first two. Five boxes are correct for annotation, but the field record should count the three distinct birds. Here the reviewer can examine a proposed correction from five to three.
-
-<img src="../assets/count-correction.png" width="290" alt="Mobile form proposing a change from five birds to three because both views show the same flock">
-
-The correction is still a proposal. A reviewer must confirm the change. Each photograph retains its own boxes, and the observation carries the shared count.
-
-### Before a dataset release
-
-The [species workbench](../assets/ml-readiness.png) shows four company images and one external image with eight targets across three species. Seven have recorded box and species reviews. The Grey Plover row has one external target and no recorded review. Its presence in the catalogue alone does not settle eligibility.
-
-The six Common Sandpiper targets share a capture group. To explore a second kind of link that can cross encounters, explore the [split audit](../README.md#split-audit). It uses a separate five-photo example.
+The screens show separate states of the LAMS interface with synthetic data. The tour switches between recorded views. It never saves a schedule, approves a result or runs a detector. The [five-page PDF](../LADA-Showcase.pdf) offers a shorter overview.
 
 ## Quotations and scheduling
 
-Changing an approved quotation can affect both the printable document and the contract. When someone edits the underlying quotation and tries to print, LAMS pauses the action. Returning to the editor keeps the edits available.
+The [project schedule](../assets/package-schedule.png) places sampling alongside fieldwork and analysis. The [staff timeline](../assets/staff-schedule.png) shows when the same people move on to other projects.
+
+The North Inlet package has **three samples received** and **two of three tasks complete**. A coordinator can see the outstanding work without treating receipt of the last sample as completion of the project.
+
+![The open sampling package lists its three sites, sample counts, task progress, parameters and assigned staff.](../assets/package-detail.png)
+
+<details>
+<summary><strong>Inspect a one-day extension before saving</strong></summary>
+
+The coordinator moves the end of sampling from October 17 to October 18. The pending change retains both times. The coordinator can revert that edit or save the changes after checking the new window. The screenshot stops before saving.
+
+![The pending change shows the original and proposed end times for Inlet water samples.](../assets/schedule-change.png)
+
+[What happens if another planner has edited the booking?](engineering.md#booking-changes)
+
+</details>
+
+<details>
+<summary><strong>What happens to an edited quotation?</strong></summary>
+
+Changing approved terms can affect the printed quotation and the contract. LAMS pauses these actions until the revised terms have approval. Returning to the editor keeps the edits available.
 
 <img src="../assets/quote-warning.png" width="290" alt="Mobile warning requesting approval for edited quotation terms before download or contract creation">
 
-The project Gantt chart places the North Inlet sampling package alongside other projects. A coordinator can compare the planned dates with the bookings of individual staff.
-
-![Project Gantt chart showing the North Inlet Survey sampling window alongside three other field projects](../assets/package-schedule.png)
-
-The staff timeline shows where the same team is needed across projects. A proposed move can become stale while a second planner is working. The [scheduling checks](engineering.md#booking-changes) apply when the planner saves the changes.
-
-![Staff timeline showing the North Inlet Survey and assignments across the ecology team](../assets/staff-schedule.png)
+</details>
 
 ## Collection and laboratory review
 
-Sample **NI-04-S01** at East Pier has two containers. The 250 mL glass container is for coastal pH and conductivity. The 500 mL plastic container is for turbidity. A collector can confirm each container and record its condition on a phone.
+### Field collection
 
-<img src="../assets/field-collection.png" width="290" alt="Two collected containers with distinct volumes, materials and assigned parameters at East Pier">
+Sample **NI-04-S01** reaches the lab in two containers. The field team records one collection time for the sample and a separate condition for each container.
 
-On the analyst’s screen, the same sample identifier and container number appear in the received list. Version 3 of the pH results covers three samples and awaits lead review. The raw records still need to be delivered. Changing the tested sample list requires both submissions to be renewed.
+| Container | Assigned tests | Field condition |
+| --- | --- | --- |
+| 1 · 250 mL glass | Coastal pH and conductivity | Clear, colorless |
+| 2 · 500 mL plastic | Turbidity | Sealed, intact |
 
-![Laboratory delivery view showing version 3 of test results awaiting review and raw records still outstanding](../assets/result-review.png)
+The collector selects both containers at East Pier. After confirmation, the record preserves the 08:15 collection time and shows the 08:17 confirmation on each container.
 
-[Read the engineering notes](engineering.md) · [Run the audit in Python](../example/README.md)
+<img src="../assets/field-selection.png" width="300" alt="Before confirmation, both containers are selected with the shared time and their own condition notes"> <img src="../assets/field-collection.png" width="300" alt="After confirmation, both containers show Collected, the collector and the time of confirmation">
+
+### Laboratory review
+
+The analyst receives **NI-04-S01 / Container 1** for pH testing. Version 3 of the results covers three samples and awaits lead review. The original records are still due. Changing the tested sample list requires both submissions to be renewed.
+
+![The pH delivery screen shows a received glass bottle from East Pier, pending results and outstanding raw records.](../assets/result-review.png)
+
+<details>
+<summary><strong>Why does version 3 need its own review?</strong></summary>
+
+The package lead returned version 2 for a sample reference check. Version 3 uses the same sample list. The earlier feedback remains attached to version 2, and version 3 has no decision yet.
+
+![Expanded submission history showing the returned second version and a new third version.](../assets/lab-history.png)
+
+[How approval follows a version](engineering.md#versioned-approval)
+
+</details>
+
+## Species review
+
+The [identification queue](../assets/identification-review.png) separates pending, approved and returned submissions. An identification names the species. The observation records how many birds were present, and each image records where the visible birds were.
+
+### Which birds appear twice?
+
+**View A** shows two birds from a field count of three. The selected bird is on the right.
+
+![Two individually boxed Common Sandpipers in a close view. The field count remains three.](../assets/targets-a.png)
+
+**View B** includes the third bird. The bird selected in View A is now in the center. Across both images, the same three birds account for five boxes.
+
+![Three individually boxed Common Sandpipers in the wider view, with Individual 2 selected.](../assets/targets-b2.png)
+
+Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). In the offline tour, select the birds directly in View B. These illustrations use prefilled annotations. A matching number in two unrelated images would be insufficient to establish identity.
+
+<details>
+<summary><strong>What if the field record says five?</strong></summary>
+
+In this separate correction example, a contributor proposes changing five to three after spotting the repeated birds. The record keeps its existing count until a reviewer confirms the change. Each image retains its own boxes.
+
+<img src="../assets/count-correction.png" width="290" alt="A mobile correction form proposes changing the recorded count from five birds to three">
+
+[How counts, boxes and corrections are stored](engineering.md#the-unit-of-observation)
+
+</details>
+
+## Dataset preparation
+
+The workbench summarizes a larger set of records than the two illustrations above. It lists four company images, one external image and eight targets. Seven targets have a recorded box and species review. The external Grey Plover target has none.
+
+![Species summary with eight targets, seven reviews and one known capture group for each listed species.](../assets/ml-readiness.png)
+
+**Six reviewed sandpiper targets share one capture group.** They add detail to one encounter. A model tested on another view of that same encounter could benefit from a familiar individual or background.
+
+<details>
+<summary><strong>How do later releases keep the same test groups?</strong></summary>
+
+An evaluation cohort preserves the survey’s test groups across releases. The cohort screen shows eight locked evidence items. That number alone does not tell us how many independent encounters are available.
+
+![The North Inlet evaluation cohort lists its study group, checklist and locked evidence.](../assets/cohort.png)
+
+[How LADA checks for duplicate images and related scenes](engineering.md#dataset-releases)
+
+</details>
+
+The [interactive split audit](../README.md#split-audit) uses a separate five-photo example. Change the evidence for one image and see how an identity link carries a release restriction across two encounters. The [Python example](../example/README.md) reproduces the decision from a CSV file.
