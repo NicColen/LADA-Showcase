@@ -12,21 +12,21 @@
 body,h1,h2,p,figure{margin:0}
 header{background:#134e40;color:#fff}
 .wrap{margin:auto;width:min(1060px,92%)}
-header .wrap,.title,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header .wrap{min-height:56px;font-size:.83rem}
+header .wrap,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .wrap{min-height:51px;font-size:.83rem}
 .brand{letter-spacing:.05em;font-weight:750;font-size:1.15rem}
 .brand span{border-left:1px solid #73a295;margin-left:15px;padding-left:15px;font-weight:400;letter-spacing:0;font-size:.88rem;color:#eff8f4}
 header .tag{color:#e0ede6}
-main{padding:32px 0 0}
-.eyebrow,th,.label{font-weight:650;font-size:.73rem;letter-spacing:.085em;text-transform:uppercase}
+main{padding:25px 0 0}
+.eyebrow,thead th{font-weight:650;font-size:.73rem;letter-spacing:.085em;text-transform:uppercase}
 .eyebrow{color:var(--green)}
 h1{font:normal clamp(2rem,4vw,2.8rem)/1.17 Georgia,serif;letter-spacing:-.025em;margin:5px 0 10px}
-.intro{color:var(--muted);max-width:79ch;font-size:1rem}
-.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;margin:24px 0 16px}
+.intro{color:var(--muted);max-width:85ch;font-size:1rem}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;margin:20px 0 16px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px}
 .mainPanel,.controls{padding:19px 22px}
 h2{font-size:1.06rem;letter-spacing:-.012em}
-.muted,figcaption,footer{color:var(--muted);font-size:.85rem}
+.muted,figcaption,footer{color:var(--muted);font-size:.86rem}
 .graph{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:start;margin:22px 0 18px}
 .node{display:grid;justify-items:center;gap:3px;color:var(--muted);font-size:.8rem}
 .node strong{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#edf6ee;color:#17553f;border:1.5px solid #85b59e;font-size:1.1rem;margin:0 auto 2px}
@@ -43,32 +43,48 @@ h2{font-size:1.06rem;letter-spacing:-.012em}
 .result p{margin-top:4px;font-size:.91rem}
 .controls{display:flex;flex-direction:column}
 button,input,summary,label{cursor:pointer;touch-action:manipulation}
-button{color:var(--green);background:white;border:1px solid #bdd6c9;border-radius:7px;font-size:.84rem;font-family:inherit;font-weight:600;min-height:36px;padding:4px 13px}
+button{color:var(--green);background:white;border:1px solid #bdd6c9;border-radius:7px;font-size:.84rem;font-family:inherit;font-weight:600;min-height:38px;padding:4px 13px}
 button:hover{background:var(--light)}
 :focus-visible{outline:3px solid #3580af;outline-offset:4px}
-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:550;font-size:.93rem;padding:16px 0;min-height:62px;border-bottom:1px solid #e3ebe6}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:550;font-size:.93rem;padding:12px 0;min-height:54px;border-bottom:1px solid #e3ebe6}
 input{margin:0;appearance:none;width:42px;min-width:42px;height:24px;border:1px solid #748a82;border-radius:25px;background:#dae2df;position:relative}
 input:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;background:#4d655d;border-radius:50%}
 input:checked{background:var(--green);border-color:var(--green)}
 input:checked:after{background:#fff;left:21px}
 label:hover{color:var(--green)}
-.controls p{margin-top:auto;padding-top:15px}
+.controls p{margin-top:auto;padding-top:12px}
 .outcomes{overflow:hidden}
 .outcomes .row{padding:15px 22px;flex-wrap:wrap;gap:5px}
 table{font-size:.9rem;width:100%;border-collapse:collapse;text-align:left}
-th{background:#edf3ef;color:#466259;letter-spacing:.055em;font-size:.7rem}
+thead th{background:#edf3ef;color:#466259;letter-spacing:.055em;font-size:.7rem}
 th,td{padding:9px 22px}
 tr+tr{border-top:1px solid #e7eee9}
-td:nth-child(1){font-weight:650;color:#205743}
+tbody th{font-weight:650;color:#205743}
 td:nth-child(4){color:var(--muted)}
 .pill{font-size:.82rem;display:inline-block;font-weight:600;border-radius:5px;padding:2px 9px;color:#16523c;background:#e1f1e7}
 .validation{background:#f0ebf9;color:#644990}
 .train{background:#e9f1f8;color:#295979}
 .HOLD{background:#fff0d4;color:#824902}
-details{margin-top:16px;padding:15px 22px;font-size:.92rem}
-summary{font-weight:600;color:#235749}
+details{margin-top:16px;padding:12px 22px;font-size:.92rem}
+summary{font-weight:600;color:#235749;min-height:28px;line-height:28px}
 details p{max-width:82ch;margin-top:10px;color:#385550}
-footer{padding:20px 0 32px;flex-wrap:wrap;gap:6px}
+footer{padding:18px 0 24px;flex-wrap:wrap;gap:6px}
+#export{background:#196048;border-color:#196048;color:white;min-height:40px;padding:8px 14px}
+#export:hover{background:#124938}
+#exportNote{padding:11px 22px;border-top:1px solid var(--line);font-size:.81rem}
+.actions{gap:12px;justify-content:flex-end;margin-top:14px}.actions button{min-height:40px}
+#summary{font-variant-numeric:tabular-nums}
+label,button{-webkit-tap-highlight-color:rgba(22,99,73,.08)}
+tr.held{background:#fffbf2}
+tr.changed{background:#f5faf6}
+tbody th{font-size:inherit;letter-spacing:normal}
+.comparison{max-width:520px;margin-top:14px}
+.comparison>div{display:grid;grid-template-columns:auto 1fr 74px;align-items:center;gap:12px;margin:6px 0;font-size:.86rem;font-variant-numeric:tabular-nums}
+.comparison b{text-align:right}
+.track{display:block;height:9px;background:#e8eee9;border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;background:#8fae9d;border-radius:4px}
+.current .track span{background:#1b664e}
+.current{font-weight:650}
 @media(max-width:800px){
 .grid{grid-template-columns:1fr}.controls{grid-row:1}.controls p{padding-top:10px}
 main{padding-top:22px}.grid{margin-top:18px}
@@ -76,114 +92,215 @@ th,td{padding:10px 12px}.mainPanel,.controls{padding:15px 17px}
 }
 @media(max-width:560px){
 :root{font-size:15px}.wrap{width:93%}header .wrap{min-height:48px}.brand span{display:none}
-main{padding-top:19px}h1{font-size:2rem}.grid{gap:12px;margin:16px 0 12px}
+main{padding-top:15px}h1{font-size:clamp(1.58rem,7.8vw,2rem)}.grid{gap:12px;margin:16px 0 12px}
 .mainPanel,.controls,.outcomes .row,details{padding:14px}.graph{margin:15px 0}
 label{min-height:49px;padding:10px 0;font-size:.91rem}.node strong{width:37px;height:37px}
-.bridge{min-height:37px}.bridge span{font-size:.74rem;padding:1px 5px}.bridge:before{width:104%}
+.bridge{min-height:37px}.bridge span{font-size:.74rem;padding:1px 5px}.bridge:before{width:100%}
 .node b,.node{font-size:.75rem}.result{padding:10px 12px}.result p{font-size:.9rem}
 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 tbody{display:block}tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 14px;gap:4px 8px}
-td{display:block;padding:0}td:first-child{grid-column:1;grid-row:1}td:first-child:before{content:"Photo "}
+tbody th,td{display:block;padding:0}tbody th{grid-column:1;grid-row:1}tbody th:before{content:"Photo "}
 td:nth-child(2){grid-row:2;grid-column:1;font-size:.82rem;color:var(--muted)}
 td:nth-child(3){grid-column:1 / 3;grid-row:3;font-size:.83rem}
 td:nth-child(4){grid-column:2;grid-row:2;text-align:right;font-size:.8rem}
 td:nth-child(4):before{content:"Proposed · "}
 td:nth-child(5){grid-column:2;grid-row:1;text-align:right}
 tr:first-child{border-top:1px solid #e7eee9}
+#exportNote{padding:12px 14px}
+#export,#reset{min-height:44px}
+.actions{margin-top:10px}.eyebrow{font-size:.68rem;letter-spacing:.06em}
+.outcomes .row{align-items:start}
+.controls p{font-size:.85rem}
+.muted{line-height:1.4}
 }
-@media(forced-colors:active){input{appearance:auto}input:after{display:none}}
+@media(forced-colors:active){input{appearance:auto}input:after{display:none}.track{border:1px solid CanvasText}.track span{background:CanvasText}#export{border-color:ButtonText}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand">LADA<span>Ecological data</span></div><div class="tag">Offline demo · Synthetic data</div></div></header>
 <main class="wrap">
-<p class="eyebrow">North Inlet Survey &nbsp; / &nbsp; Dataset preparation</p>
+<p class="eyebrow">North Inlet Survey &nbsp; / &nbsp; ML datasets</p>
 <h1>Survey image split audit</h1>
-<p class="intro">Photo A belongs to a frozen test set. Two more photos may show the same birds. Change the evidence to see which images can enter the next release together.</p>
+<p class="intro">Photo A is in the test set. Can B and C go into other splits without reusing the same bird?</p>
 <noscript>Enable JavaScript to run this local example.</noscript>
 <div class="grid">
 <section class="panel mainPanel" aria-labelledby="links">
-<div class="row"><h2 id="links">Evidence links</h2><span class="muted">Photos A–C</span></div>
-<figure aria-label="Connected survey photographs">
-<div class="graph">
+<div class="row"><h2 id="links">Evidence links</h2><span class="muted" id="groupSize"></span></div>
+<figure>
+<div class="graph" aria-hidden="true">
 <div class="node"><strong>A</strong><b>Dawn</b>Frozen test</div>
 <div class="bridge"><span>Encounter</span></div>
 <div class="node"><strong>B</strong><b>Dawn</b>Bird 7</div>
 <div class="bridge" id="bridge"><span id="edge">Bird 7</span></div>
 <div class="node"><strong>C</strong><b>Noon</b><span id="bird">Bird 7</span></div>
 </div>
-<figcaption id="result" class="result" aria-live="polite" aria-atomic="true"><strong id="decision"></strong><p id="why"></p></figcaption>
+<figcaption id="result" class="result" role="status" aria-live="polite" aria-atomic="true"><strong id="decision"></strong><p id="why"></p></figcaption>
 </figure>
 </section>
 <section class="panel controls" aria-labelledby="inputs">
-<div class="row"><h2 id="inputs">Evidence for photo C</h2><button type="button" id="reset">Reset</button></div>
+<h2 id="inputs">Evidence for photo C</h2>
 <label for="link">B and C show the same bird<input id="link" type="checkbox" role="switch" checked></label>
 <label for="machine">Only the system has verified C<input id="machine" type="checkbox" role="switch"></label>
-<p class="muted">Only human-reviewed photos qualify for evaluation in this example. A held group needs review before release. The frozen test set stays unchanged.</p>
+<p class="muted">Only human-reviewed photos qualify for evaluation. Earlier releases stay frozen.</p>
+<div class="row actions"><button type="button" id="reset">Reset</button><button id="export" type="button" aria-describedby="exportNote">Download input CSV</button></div>
 </section>
 </div>
 <section class="panel outcomes" aria-labelledby="out">
-<div class="row"><h2 id="out">Proposed release</h2><p id="summary" class="muted"></p></div>
+<div class="row"><h2 id="out">Release decisions</h2><p id="summary" class="muted"></p></div>
 <table aria-label="Photo assignments before and after the audit">
 <thead><tr><th scope="col">Photo</th><th scope="col">Encounter</th><th scope="col">Evidence</th><th scope="col">Proposed</th><th scope="col">Decision</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
+<p id="exportNote" class="muted">Download the five input records to reproduce these decisions with the Python audit.</p>
 </section>
 <details class="panel"><summary>What if images were assigned independently?</summary>
 <p id="probability"></p>
-<p>For a group of size <i>n</i>, subtract the probability that all images land in a single partition from one. This counts every way the group can cross partitions, including training with validation alone.</p>
-<p>This hypothetical baseline assumes independent draws. The percentage describes this allocation rule alone.</p>
+<div class="comparison" aria-label="Probability of crossing partitions by group size">
+<div id="pair"><span>2 photos</span><span class="track"><span></span></span><b></b></div>
+<div id="trio"><span>3 photos</span><span class="track"><span></span></span><b></b></div>
+</div>
+<p>For a group of size <i>n</i>, the chance of crossing partitions is 1 − (0.70<sup>n</sup> + 0.15<sup>n</sup> + 0.15<sup>n</sup>). The three powers cover the cases where every photo lands in the same partition.</p>
+<p>These probabilities describe independent random assignment. The audit above uses known relationships and a fixed test set.</p>
 </details>
 </main>
-<footer class="wrap"><span>LADA &nbsp; / &nbsp; Standalone split audit</span><span>Five fictional photos · No uploads or saved changes</span></footer>
+<footer class="wrap"><span>LADA &nbsp; / &nbsp; Standalone split audit</span><span>Synthetic records · No network connection required</span></footer>
 <script>
 "use strict";
+
 const $ = id => document.getElementById(id);
-const label = key => ({test:"Test",train:"Train",validation:"Validation",HOLD:"Hold"})[key];
-function draw() {
-  const linked = $("link").checked, machine = $("machine").checked;
-  const rows = [
-    ["A","Dawn","Frozen test assignment","test"],
-    ["B","Dawn","Same encounter as A","train"],
-    ["C","Noon",(linked ? "Bird 7" : "No confirmed link") + (machine ? " · System only" : " · Human review"),"validation"],
-    ["D","Dusk","System only","train"],
-    ["E","Marsh","Independent review","validation"]
+const label = key => ({test: "Test", train: "Train", validation: "Validation", HOLD: "Hold"})[key];
+const crossingRisk = size => 1 - (0.70 ** size + 2 * 0.15 ** size);
+const percent = fraction => (fraction * 100).toFixed(3) + "%";
+
+function frames() {
+  const sameBird = $("link").checked, systemOnly = $("machine").checked;
+  return [
+    {photo: "A", encounter: "dawn", individuals: [], proposed: "test", frozen: "test", machine_only: false},
+    {photo: "B", encounter: "dawn", individuals: ["bird-7"], proposed: "train", frozen: "", machine_only: false},
+    {photo: "C", encounter: "noon", individuals: sameBird ? ["bird-7"] : [], proposed: "validation", frozen: "", machine_only: systemOnly},
+    {photo: "D", encounter: "dusk", individuals: [], proposed: "train", frozen: "", machine_only: true},
+    {photo: "E", encounter: "marsh", individuals: [], proposed: "validation", frozen: "", machine_only: false}
   ];
-  // Components for this fixed five-photo example. The Python version traverses arbitrary links.
-  const groups = linked ? [["A","B","C"],["D"],["E"]] : [["A","B"],["C"],["D"],["E"]];
-  const outcome = {};
-  for (const group of groups) {
-    const protectedTest = group.includes("A");
-    const trainOnly = group.includes("D") || (machine && group.includes("C"));
-    const choice = protectedTest ? (trainOnly ? "HOLD" : "test") : (trainOnly ? "train" : "validation");
-    for (const photo of group) outcome[photo] = choice;
+}
+
+// Expand each typed evidence link once. The input is the five local records above.
+function groupFrames(records) {
+  const links = frame => ["encounter:" + frame.encounter, ...frame.individuals.map(id => "individual:" + id)];
+  const index = new Map(), visited = new Set(), groups = [];
+  for (const frame of records) {
+    for (const key of links(frame)) {
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push(frame);
+    }
   }
-  const held = outcome.A === "HOLD";
+  for (const first of records) {
+    if (visited.has(first)) continue;
+    const group = [], work = [first];
+    while (work.length) {
+      const frame = work.pop();
+      if (visited.has(frame)) continue;
+      visited.add(frame);
+      group.push(frame);
+      for (const key of links(frame)) {
+        for (const neighbor of index.get(key) || []) work.push(neighbor);
+        index.delete(key);
+      }
+    }
+    groups.push(group);
+  }
+  return groups;
+}
+
+function resolve(group) {
+  const frozen = new Set(group.map(row => row.frozen).filter(Boolean));
+  const proposed = new Set(group.map(row => row.proposed));
+  if (frozen.size > 1) return "HOLD";
+  if (group.some(row => row.machine_only)) {
+    return frozen.size && !frozen.has("train") ? "HOLD" : "train";
+  }
+  if (frozen.size) return [...frozen][0];
+  return proposed.size === 1 ? [...proposed][0] : "HOLD";
+}
+
+function draw() {
+  const data = frames(), groups = groupFrames(data);
+  const decisions = new Map();
+  let crossings = 0, holds = 0;
+  for (const group of groups) {
+    if (new Set(group.map(row => row.proposed)).size > 1) crossings++;
+    const decision = resolve(group);
+    if (decision === "HOLD") holds++;
+    for (const frame of group) decisions.set(frame.photo, decision);
+  }
+  const linked = data[2].individuals.length > 0;
+  const held = decisions.get("A") === "HOLD";
+  const n = groups[0].length;
+  $("groupSize").textContent = n + " linked photos";
   $("edge").textContent = linked ? "Bird 7" : "No link";
   $("bird").textContent = linked ? "Bird 7" : "Unlinked";
-  $("bridge").classList.toggle("off",!linked);
-  $("result").classList.toggle("hold",held);
-  $("decision").textContent = held ? "Hold A, B and C for review" : linked ? "Keep A, B and C in test" : "Keep A and B in test";
-  $("why").textContent = held ? "C can enter training only. Its link to B connects it to A’s protected test group. Neither assignment can be used for the whole group." :
-    linked ? "A and B share an encounter. Bird 7 connects B to C across encounters, so A’s test assignment applies to all three." :
-    machine ? "C has no confirmed link to the pair. System-only verification moves it from validation to training." :
-    "C has no confirmed link to the pair. After human review, it can stay in the proposed validation set.";
-  $("summary").textContent = groups.length + " groups · 1 split conflict · " + (held ? "1 held" : "None held");
+  $("bridge").classList.toggle("off", !linked);
+  $("result").classList.toggle("hold", held);
+  $("decision").textContent = held ? "Hold A, B and C for review" :
+    linked ? "Keep A, B and C in test" :
+    decisions.get("C") === "train" ? "Keep A and B in test. Move C to training." : "Keep A and B in test. C stays in validation.";
+  $("why").textContent = held ? "Bird 7 links C to B, and B shares A’s encounter. C is restricted to training, which conflicts with A’s frozen test assignment." :
+    linked ? "A and B share an encounter. Bird 7 links B to C across encounters. The test assignment follows both links." :
+    data[2].machine_only ? "C has no confirmed link to the pair. Only the system has verified it, so it cannot enter validation." :
+    "A and B still share an encounter. C has human review and no confirmed link to either photo.";
+  $("summary").textContent = groups.length + " groups · " + crossings + " proposed split conflict · " + holds + " held";
+  const evidence = {
+    A: "Frozen test assignment", B: "Same encounter as A",
+    C: (linked ? "Bird 7" : "No confirmed link") + (data[2].machine_only ? " · System only" : " · Human review"),
+    D: "System only", E: "Independent review"
+  };
   $("rows").replaceChildren();
-  for (const [name,encounter,note,proposal] of rows) {
+  for (const item of data) {
+    const decision = decisions.get(item.photo);
     const tr = $("rows").insertRow();
-    for (const value of [name,encounter,note,label(proposal)]) tr.insertCell().textContent = value;
+    tr.className = decision === "HOLD" ? "held" : decision !== item.proposed ? "changed" : "";
+    const id = document.createElement("th");
+    id.scope = "row";
+    id.textContent = item.photo;
+    tr.append(id);
+    const encounter = item.encounter[0].toUpperCase() + item.encounter.slice(1);
+    for (const value of [encounter, evidence[item.photo], label(item.proposed)]) tr.insertCell().textContent = value;
     const tag = document.createElement("span");
-    tag.className = "pill " + outcome[name];
-    tag.textContent = label(outcome[name]);
+    tag.className = "pill " + decision;
+    tag.textContent = label(decision);
     tr.insertCell().append(tag);
   }
-  const n = groups[0].length, risk = 1 - 0.70**n - 2*0.15**n;
-  $("probability").textContent = "With a 70% training, 15% validation and 15% test split, the " + n +
-    " linked photos in A’s group have a " + (risk*100).toFixed(3) + "% chance of landing in more than one partition. The calculation is 1 − (0.70" + (n===3 ? "³ + 0.15³ + 0.15³)." : "² + 0.15² + 0.15²).");
+  $("probability").textContent = "If each photo independently had a 70% chance of training, 15% of validation and 15% of test, the " + n +
+    " photos in A’s group would have a " + percent(crossingRisk(n)) + " chance of landing in more than one partition.";
+  for (const [id, size] of [["pair", 2], ["trio", 3]]) {
+    const value = percent(crossingRisk(size));
+    $(id).classList.toggle("current", n === size);
+    $(id).querySelector("b").textContent = value;
+    $(id).querySelector(".track span").style.width = value;
+  }
 }
-for (const id of ["link","machine"]) $(id).addEventListener("change",draw);
-$("reset").addEventListener("click",()=>{ $("link").checked=true; $("machine").checked=false; draw(); });
+
+function downloadInputs() {
+  // Only the fixed synthetic identifiers and switch states are exported.
+  const columns = ["photo", "encounter", "individuals", "proposed", "frozen", "machine_only"];
+  const rows = frames().map(row => columns.map(key => key === "individuals" ? row[key].join("|") : row[key]).join(","));
+  const csv = [columns.join(","), ...rows].join("\n") + "\n";
+  const url = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "survey.csv";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+for (const id of ["link", "machine"]) $(id).addEventListener("change", draw);
+$("reset").addEventListener("click", () => {
+  $("link").checked = true;
+  $("machine").checked = false;
+  draw();
+});
+$("export").addEventListener("click", downloadInputs);
 draw();
 </script>
 </body>

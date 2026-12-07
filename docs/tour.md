@@ -24,7 +24,7 @@ The correction is still a proposal. A reviewer must confirm the change. Each pho
 
 The [species workbench](../assets/ml-readiness.png) shows four company images and one external image with eight targets across three species. Seven have recorded box and species reviews. The Grey Plover row has one external target and no recorded review. Its presence in the catalogue alone does not settle eligibility.
 
-The six Common Sandpiper targets share a capture group. To explore a second kind of link that can cross encounters, open the [standalone split audit](../LADA-Demo.html) locally. It uses a separate five-photo example.
+The six Common Sandpiper targets share a capture group. To explore a second kind of link that can cross encounters, explore the [split audit](../README.md#split-audit). It uses a separate five-photo example.
 
 ## Quotations and scheduling
 

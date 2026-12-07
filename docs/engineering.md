@@ -51,7 +51,27 @@ LADA can link scenes through survey encounters, confirmed individual identities,
 
 A detector finding no boxes does not establish that a scene is empty. Eligibility also depends on source permissions, review status and resolved taxonomy. A high image count can coexist with weak evaluation coverage.
 
-The [Python audit](../example/README.md) isolates the first three decisions with explicit links and proposed assignments. It uses a graph traversal and checks its probability calculation independently by enumeration. The application also assigns new groups within an evaluation cohort and checks image similarity, rights and class coverage.
+### When two uploads have the same pixels
+
+Two survey teams can upload the same frame under different filenames. A byte comparison may miss a copy saved with different file metadata. LADA also hashes the dimensions and decoded RGB pixels after applying image orientation. For a pixel match, the release compares the taxon, box coordinates, label and classification eligibility of every annotation, independent of annotation order.
+
+| Evidence for the two uploads | Export decision |
+| --- | --- |
+| Identical pixels and matching annotations | Export one scene and its eligible crops. Retain both source records in the manifest and mark the duplicate with `duplicate_of`. |
+| Identical pixels and matching boxes, but only one record permits a classification crop | Block the release until the conflicting evidence is reconciled. Silently choosing either record could change the training data. |
+| Visually similar frames with different pixels | Keep qualifying near-duplicates in the same partition. Both may contribute images. |
+
+**Finding similar frames.** A 64-bit difference hash describes local brightness changes in a small grayscale view. LADA divides the hash into five disjoint bands. If at most four bits differ, at least one band must match exactly. Shared bands yield candidate pairs. The full Hamming distance then determines whether the pair meets the four-bit threshold.
+
+The guarantee applies to that hash threshold. A shared band alone says little about the images, and even a close hash cannot establish the identity of a bird. In a collection full of similar frames, many pairs can still require comparison.
+
+### What survives a new release
+
+The release builder combines current evidence with earlier group assignments in the same evaluation cohort. If two photos were frozen together and someone later gives their encounters different names, the saved relationship still keeps the photos together. If new evidence joins two groups that were frozen in different partitions, the release stops for review.
+
+For a new group with no protected assignment, a stable hash of the cohort and group selects a bucket. The allocation targets 70% training, 15% validation and 15% test before restrictions. Whole groups vary in size, so the image counts can deviate from those proportions. Scarce classes are flagged for inspection.
+
+The standalone [CSV audit](../example/README.md#audit-a-csv-file) starts with explicit identifiers and proposed partitions. It checks connected groups, protected assignments and training restrictions. It leaves image decoding, similarity search, licensing checks and cohort allocation to the application. In the audit, an unprotected group with conflicting proposals is held for review.
 
 ### Evaluation limits
 

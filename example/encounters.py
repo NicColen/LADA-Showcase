@@ -5,10 +5,17 @@ Run with Python 3.10+ using only the standard library.
 """
 
 import argparse
+import csv
 import json
 from collections import defaultdict
 from dataclasses import dataclass, replace
 from fractions import Fraction
+from pathlib import Path
+from typing import TextIO
+
+
+HEADER = ("photo", "encounter", "individuals", "proposed", "frozen", "machine_only")
+PARTITIONS = {"train", "validation", "test"}
 
 
 @dataclass(frozen=True)
@@ -28,6 +35,36 @@ FRAMES = (
     Frame("D", "dusk", "train", machine_only=True),
     Frame("E", "marsh", "validation"),
 )
+
+
+def read_survey(source: TextIO) -> tuple[Frame, ...]:
+    """Read one photo per CSV row. Reject ambiguous evidence before grouping."""
+    rows = csv.reader(source, strict=True)
+    if tuple(next(rows, ())) != HEADER:
+        raise ValueError("Expected CSV header " + ",".join(HEADER))
+    frames = []
+    seen = set()
+    for row in rows:
+        where = f"CSV line {rows.line_num}"
+        if len(row) != len(HEADER):
+            raise ValueError(f"{where} needs {len(HEADER)} fields.")
+        photo, encounter, ids, proposed, frozen, machine = (field.strip() for field in row)
+        if not photo or not encounter or photo in seen:
+            raise ValueError(f"{where} needs a unique photo and a nonempty encounter.")
+        individuals = tuple(token.strip() for token in ids.split("|")) if ids else ()
+        if not all(individuals) or len(set(individuals)) != len(individuals):
+            raise ValueError(f"{where} contains an empty or repeated individual ID.")
+        if not all(value.isprintable() for value in (photo, encounter, *individuals)):
+            raise ValueError(f"{where} contains a control character in an identifier.")
+        if proposed not in PARTITIONS or (frozen and frozen not in PARTITIONS):
+            raise ValueError(f"{where} contains an unknown proposed or frozen split.")
+        if machine not in {"true", "false"}:
+            raise ValueError(f"{where} requires true or false for machine_only.")
+        frames.append(Frame(photo, encounter, proposed, individuals, frozen or None, machine == "true"))
+        seen.add(photo)
+    if not frames:
+        raise ValueError("The survey needs at least one photo.")
+    return tuple(frames)
 
 
 def connected_frames(frames: tuple[Frame, ...]) -> list[tuple[Frame, ...]]:
@@ -69,9 +106,8 @@ def resolve(group: tuple[Frame, ...]) -> str:
     """Preserve a protected partition and hold inconsistent evidence for review."""
     if not group:
         raise ValueError("A group needs a photo.")
-    partitions = {"train", "validation", "test"}
-    if any(f.proposed not in partitions or
-           (f.frozen is not None and f.frozen not in partitions) for f in group):
+    if any(f.proposed not in PARTITIONS or
+           (f.frozen is not None and f.frozen not in PARTITIONS) for f in group):
         raise ValueError("Unknown partition.")
     protected = {f.frozen for f in group if f.frozen is not None}
     if len(protected) > 1:
@@ -113,13 +149,23 @@ def audit(frames: tuple[Frame, ...]) -> list[dict]:
     ]
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, metavar="CSV", help="read a survey instead of the demo")
     parser.add_argument("--unlink", action="store_true", help="remove C's identity link to B")
     parser.add_argument("--machine", action="store_true", help="make C training-only")
     parser.add_argument("--json", action="store_true", help="return machine-readable groups")
-    args = parser.parse_args()
-    frames = scenario(linked=not args.unlink, machine=args.machine)
+    args = parser.parse_args(argv)
+    if args.input is None:
+        frames = scenario(linked=not args.unlink, machine=args.machine)
+    else:
+        if args.unlink or args.machine:
+            parser.error("--unlink and --machine apply only to the built-in demo.")
+        try:
+            with args.input.open(encoding="utf-8-sig", newline="") as source:
+                frames = read_survey(source)
+        except (OSError, ValueError, csv.Error) as exc:
+            parser.error(f"Cannot read survey CSV. {exc}")
     groups = audit(frames)
     if args.json:
         print(json.dumps(groups, indent=2))
