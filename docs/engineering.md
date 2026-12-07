@@ -4,6 +4,8 @@
 
 LAMS serves laboratory and field teams through a Django application. PostgreSQL stores the relationships between projects, observations, reviews and releases. Image processing and detector jobs run outside the web request.
 
+This page describes application design. The [standalone Python audit](../example/encounters.py) makes the connected-group and split-decision rules inspectable in this repository. [Validation and scope](validation.md) separates its reproducible checks from the private application's verification record.
+
 ```mermaid
 flowchart TD
     UI["LAMS web interface"] --> D["Django views and services"]
@@ -89,6 +91,19 @@ Suppose the lab offers two methods, M1 and M2, for a parameter P. M1 accepts ins
 
 The extra joins preserve the difference between available choices and historical project selections. A useful regression case changes the selection to M2, which requires a different instrument type. T7 must not carry over silently.
 
+## From a sampling plan to analysis
+
+Suppose a coordinator plans a survey whose samples need both routine laboratory analysis and ecological analysis. Saving the sampling package creates the required downstream analysis packages and initial working groups for work that has not already been assigned. The generated plans belong to the same contract workflow as their source.
+
+| Event | Result |
+| --- | --- |
+| The planner and periodic generator reach the same source together | Contract locks and a database uniqueness constraint allow one generated package per source and analysis type. |
+| Creating the second analysis package fails | The transaction rolls back the generated pair. A retry starts from the saved state. |
+| The coordinator changes the workflow's required finish | Generated packages still using the previous finish inherit the new value. A separately rescheduled package with a different finish keeps it. |
+| A later workflow is planned while the first remains open | Planning is available, but operational actions wait for the preceding workflows to complete. An empty workflow stays open. |
+
+These rules connect automation to editable plans. The source relationship records why an analysis package exists; the saved schedule distinguishes an inherited deadline from a different finish chosen by a coordinator. The private source includes regression cases for concurrent generation, rollback, retained manual schedules and sequential handover. [Validation](validation.md#private-application-verification) describes the scope of the reported check run.
+
 ## Versioned approval
 
 The quotation approval records a digest of the relevant terms and catalogue inputs. Before reusing that approval, the system checks the current values. A changed catalogue input can invalidate the earlier decision even when the quotation still displays an approved status. The print editor handles descriptive wording separately from the reviewed figures.
@@ -105,4 +120,4 @@ Viewing a catalogue item, amending an identification, reviewing it and accessing
 
 Nested editors save independently so a change in one panel leaves another draft alone. The interface loads bounded result sets and updates the affected region. Expensive media processing runs in background jobs.
 
-[Follow the screen tour](tour.md) · [Inspect the standalone tests](../example/test_audit.py)
+[Follow the screen tour](tour.md) · [Inspect the standalone tests](../example/test_audit.py) · [Validation and scope](validation.md)
