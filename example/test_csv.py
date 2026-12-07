@@ -62,6 +62,14 @@ class SurveyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "line 3"):
             read_survey(StringIO(HEADER + duplicates))
 
+    def test_nul_errors_report_the_physical_line(self):
+        for line, data in (
+            (1, HEADER.replace("photo", "pho\x00to")),
+            (3, HEADER + 'A,"east\npier\x00",,train,,false\n'),
+        ):
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, f"line {line} contains a NUL"):
+                read_survey(StringIO(data))
+
     def test_machine_only_is_a_strict_boolean(self):
         for value in ("", "FALSE", "yes", "0", "1", "True"):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "machine_only"):

@@ -8,6 +8,7 @@ import argparse
 import csv
 import json
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from pathlib import Path
@@ -37,9 +38,17 @@ FRAMES = (
 )
 
 
+def _checked_lines(source: TextIO) -> Iterator[str]:
+    """Reject NULs before version-specific CSV handling loses the line number."""
+    for line_number, text in enumerate(source, start=1):
+        if "\x00" in text:
+            raise ValueError(f"CSV line {line_number} contains a NUL character.")
+        yield text
+
+
 def read_survey(source: TextIO) -> tuple[Frame, ...]:
     """Read one photo per CSV row. Reject ambiguous evidence before grouping."""
-    rows = csv.reader(source, strict=True)
+    rows = csv.reader(_checked_lines(source), strict=True)
     if tuple(next(rows, ())) != HEADER:
         raise ValueError("Expected CSV header " + ",".join(HEADER))
     frames = []
