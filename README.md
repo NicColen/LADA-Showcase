@@ -1,80 +1,72 @@
-# LADA · Environmental testing and ecological data
+# LADA · Environmental workflows and ML data integrity
 
-LADA helps environmental laboratories trace a sample from collection to review and prepare wildlife photographs for machine learning. Field staff, analysts and dataset curators work in the same web interface, **LAMS**.
+LADA is a Django and PostgreSQL application for environmental testing and ecological data. Its web interface, **LAMS**, connects sample collection, laboratory review, staff scheduling and reviewed wildlife images.
 
-**[Explore the survey](docs/tour.md)** · [Product walkthrough (PDF)](LADA-Showcase.pdf) · [Split audit](#split-audit) · [Python example](example/README.md) · [Engineering notes](docs/engineering.md)
+This repository contains **synthetic product walkthroughs and a runnable Python example of dataset split rules**. The operational application, original photographs and laboratory records remain private.
 
-## One flock, two views
+**[Run the Python audit](example/README.md)** · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
 
-At low tide, a field observer counts three Common Sandpipers. A close view shows two of them. A wider view shows all three. LAMS keeps the **three-bird count** on the observation and **five boxes** on the images. That distinction matters when the same survey supplies both an ecological report and training data.
+## Two ways to inspect the work
 
-[![North Inlet Survey product tour showing three individually boxed sandpipers, with the center bird selected.](assets/tour-preview.png)](docs/tour.md#species-review)
+| Focus | Engineering question | Evidence to explore |
+| --- | --- | --- |
+| ML data engineering | How should related images, prior test assignments and machine-only evidence constrain a new dataset release? | [Python implementation](example/encounters.py), [constraint tests](example/test_encounters.py), [CSV tests](example/test_csv.py) and [release design](docs/engineering.md#dataset-releases) |
+| Application engineering | How can a laboratory preserve approvals, coordinate work and reject stale or conflicting edits? | [Workflow sequencing and generated analysis plans](docs/engineering.md#from-a-sampling-plan-to-analysis), [atomic booking changes](docs/engineering.md#booking-changes) and the [screen tour](docs/tour.md) |
 
-**[Follow the survey on GitHub](docs/tour.md)** to compare the two views, inspect a proposed schedule change and trace a water sample through a returned result.
+**Stack:** Python, Django, PostgreSQL and JavaScript. The application uses background workers for image processing and detector jobs; browser checks use Playwright. The standalone audit below uses only Python's standard library.
 
-**Run the interactive tour offline.** Choose **Code → Download ZIP** on the repository page, extract the folder and open [LADA-Tour.html](LADA-Tour.html) in a browser. Under **Species review**, choose **View B** and select any bird. **Full view** opens the original LAMS screen. The tour uses local images and needs no account or server.
+## My role
+
+I define laboratory workflow and interface requirements, and develop and debug LADA with ChatGPT/Codex assistance. I evaluate changes through regression tests and task-based browser checks. The notes explain the domain rules, implementation decisions and limitations that guide that work.
 
 ## Split audit
 
-A survey team photographs the same bird at dawn and noon. If one photo enters training and another enters the test set, a model could recognize the individual or the background. LADA follows shared encounters and confirmed identities to keep related images together.
+A survey photographs the same bird at dawn and noon. A and B share an encounter; B and C share a confirmed individual identity. All three belong to one connected group, although A and C have no direct link.
 
-![Five-photo demo. A shares a dawn encounter with B. Bird 7 links B to C at noon, so all three stay in test.](assets/split-audit.png)
-
-<details>
-<summary><strong>What changes if only the system has verified photo C?</strong></summary>
-
-**The next release holds all three photos for review.** C can enter training only, and A already belongs to a protected test set. The link through B means neither assignment works for the entire group. The previous release stays intact.
-
-![The same connected group goes on hold when C has system verification only.](assets/release-hold.png)
-
-</details>
-
-<details>
-<summary><strong>What if B and C have no confirmed identity link?</strong></summary>
-
-A and B still share an encounter. C is now independent of that group under the available evidence.
-
-| Verification of C | A and B | C |
-| --- | --- | --- |
-| Human review | Test | Validation |
-| System only | Test | Train |
-
-These are alternate inputs for a new release. A link recorded in an earlier frozen release remains protected.
-
-</details>
-
-### Run it locally
-
-1. Open [LADA-Demo.html](LADA-Demo.html), select **Download raw file** on GitHub, then open the saved file in a browser. The demo works offline.
-2. Change the evidence for photo C. Select **Download input CSV** to save the five records for that scenario.
-3. From a local copy of this repository, run the audit with Python 3.10 or newer. The first command uses the [included sample](example/survey.csv). To check your download, replace `example/survey.csv` with its path.
+From a repository checkout, use Python 3.10 or newer:
 
 ```sh
 python example/encounters.py --input example/survey.csv --json
+python example/encounters.py --machine --json
 python -m unittest discover -s example -v
 ```
 
-The [CSV guide](example/README.md#audit-a-csv-file) covers additional surveys, multiple individual IDs per photo and invalid inputs. The Python example uses only the standard library.
+The first command preserves A's earlier test assignment for A, B and C. The second changes C to system-only verification in the built-in scenario. That group is then held for review: training-only evidence conflicts with its protected test assignment. The earlier release remains intact.
 
-## Inside the laboratory
+![Five-photo example linking A and B by encounter and B and C by individual identity.](assets/split-audit.png)
 
-| Workflow | What the team can check |
+| Evidence in the new release | A and B | C |
+| --- | --- | --- |
+| B and C linked; C human-reviewed | Test | Test |
+| B and C linked; C system-only | Hold | Hold |
+| No B–C identity link; C human-reviewed | Test | Validation |
+| No B–C identity link; C system-only | Test | Train |
+
+These are alternate inputs for a new release. Historical links that must remain protected need to be supplied to the standalone audit.
+
+For an interactive version, download [LADA-Demo.html](LADA-Demo.html) using GitHub's **Download raw file**, then open it locally. Change C's evidence and export the input CSV. The [CSV guide](example/README.md#audit-a-csv-file) covers additional records, multiple individual IDs and invalid inputs.
+
+The audit demonstrates grouping and release decisions. Image decoding, duplicate detection, rights checks and cohort allocation belong to the private application. Its [evaluation limits](docs/engineering.md#evaluation-limits) explain why known-group protection alone does not establish model generalization.
+
+## Follow the application workflow
+
+At low tide, an observer counts three Common Sandpipers. A close view shows two; a wider view shows all three. LAMS keeps a **three-bird observation count** and **five image boxes**. Repeated views provide more evidence without creating more birds.
+
+[![Synthetic North Inlet Survey tour with three individually boxed sandpipers and the center bird selected.](assets/tour-preview.png)](docs/tour.md#species-review)
+
+| Workflow | Decision to inspect |
 | --- | --- |
-| [Quotations and schedules](docs/tour.md#quotations-and-scheduling) | Which terms were approved and where the same staff are already booked |
-| [Field collection and results](docs/tour.md#collection-and-laboratory-review) | Which container reached the analyst and which original records are still due |
-| [Species review](docs/tour.md#species-review) | Why five boxes across two views can represent a flock of three |
-| [Dataset releases](docs/engineering.md#dataset-releases) | Which scenes and crops qualify for export and how earlier splits constrain a new release |
+| [Quotations and scheduling](docs/tour.md#quotations-and-scheduling) | Whether approval still matches current inputs, and whether a proposed team booking conflicts |
+| [Workflow sequencing and analysis planning](docs/engineering.md#from-a-sampling-plan-to-analysis) | When downstream work becomes available and how generated plans preserve manual edits |
+| [Collection and laboratory review](docs/tour.md#collection-and-laboratory-review) | Which container reached the analyst and whether results and original records both passed review |
+| [Species review](docs/tour.md#species-review) | How count corrections, individual boxes and review history stay connected |
+| [Dataset releases](docs/engineering.md#dataset-releases) | Which scenes and crops qualify, and how earlier splits constrain a new release |
 
-### Six annotations, one encounter
+Choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) for the offline tour. It uses local images and needs no account or server. The screens show recorded synthetic states, with an illustrated flock.
 
-The North Inlet workbench lists six Common Sandpiper targets in **one known capture group**. All six have recorded reviews. More annotations improve the description of this encounter, but they add no new encounter for evaluation.
+## Validation and scope
 
-![LAMS workbench showing four company images, one external image, eight targets and seven recorded reviews.](assets/ml-readiness.png)
+The [showcase workflow](.github/workflows/audit.yml) runs **23 Python tests** and checks that the sample CSV produces the same JSON as the built-in survey. Tests cover transitive links, protected-split conflicts, input ordering, malformed CSVs and the illustrative probability calculation.
 
-[How duplicate images are handled](docs/engineering.md#when-two-uploads-have-the-same-pixels) · [How approval follows a version](docs/engineering.md#versioned-approval) · [How booking conflicts are resolved](docs/engineering.md#booking-changes)
+The private application has separate Django/PostgreSQL and browser checks, including English and Simplified Chinese at desktop and two mobile widths. [Validation notes](docs/validation.md) describe the checked revision and the boundary between the runnable example and the application.
 
-## Implementation and scope
-
-LADA uses Django, PostgreSQL and JavaScript. Background workers process images and run detector jobs. The application also supports laboratory capability reviews, equipment purchase and repair approvals, staff messaging and document preparation. Supported interface languages include English and Simplified Chinese.
-
-The operational application, original photographs and laboratory records remain private. The tour uses LAMS screens with synthetic records and an illustrated flock. The separate five-photo demo and Python audit illustrate a subset of the release rules.
