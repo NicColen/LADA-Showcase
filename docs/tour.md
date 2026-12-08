@@ -6,17 +6,19 @@ At East Pier, a team collects water samples and records shorebirds. Follow a gla
 
 [Schedule](#quotations-and-scheduling) · [Collect](#field-collection) · [Review results](#laboratory-review) · [Identify birds](#species-review) · [Prepare ML data](#dataset-preparation)
 
-**[Play the animated tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**
+**[Watch the LAMS screen replay · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**
 
 Follow 16 scenes or jump straight to [a booking change](https://niccolen.github.io/LADA-Showcase/#extension), [sample collection](https://niccolen.github.io/LADA-Showcase/#selected), [review history](https://niccolen.github.io/LADA-Showcase/#history), [bird annotation](https://niccolen.github.io/LADA-Showcase/#view-b) or [capture groups](https://niccolen.github.io/LADA-Showcase/#groups).
 
-Pause, replay a scene, drag the timeline or change playback speed. Select a bird to pause and inspect its box. **Screens** opens the original LAMS views, with **Full view** for zooming. The tour starts in Screens mode when your device requests reduced motion. Choose **Animation** to play it.
+**LAMS replay** follows the actual interface as fields change, panels open and a reviewer draws annotation boxes. Pause, drag the timeline, change speed or replay a scene. In View B, select a bird to inspect its box. **Full view** opens the current capture, and **Actual size** shows it at its original resolution.
+
+Switch to [Animation](https://niccolen.github.io/LADA-Showcase/?mode=animation) for a simplified illustration of the same workflow, or [Screens](https://niccolen.github.io/LADA-Showcase/?mode=screens) to browse still images. Devices that request reduced motion start in Screens. Select **LAMS replay** to start playback manually.
 
 Use the left and right arrows to move between scenes. When the timeline has focus, the same keys adjust playback time.
 
-For offline use, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside the `tour` and `assets` folders.
+For offline use, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside the `actual`, `tour` and `assets` folders.
 
-The browser recreates selected operations using synthetic survey records and illustrated birds. The animations simplify the interface for small screens. The tour has no connection to the operational application and cannot save a schedule, approve a result or run a detector. The [five-page PDF](../LADA-Showcase.pdf) offers a shorter overview.
+The replay combines browser captures of LAMS with timed captions, pointer movements and zooms. The frames load by scene and share unchanged image regions. The survey records, bird illustrations and server responses used during capture are synthetic. The public player runs entirely in the browser and cannot save a schedule, approve a result or run a detector. The [five-page PDF](../LADA-Showcase.pdf) offers a shorter overview.
 
 ## Quotations and scheduling
 
@@ -92,7 +94,7 @@ The [identification queue](../assets/identification-review.png) separates pendin
 
 ![Three individually boxed Common Sandpipers in the wider view, with Individual 2 selected.](../assets/targets-b2.png)
 
-Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). [Open View B](https://niccolen.github.io/LADA-Showcase/#view-b) to select the birds directly. The animation traces the illustrative annotations stored in the example screens. A matching number in two unrelated images would be insufficient to establish identity.
+Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). [Open View B](https://niccolen.github.io/LADA-Showcase/#view-b) to select the birds directly. The replay shows the reviewer drawing the third box and switching between individuals. A matching number in two unrelated images would be insufficient to establish identity.
 
 <details>
 <summary><strong>What if the field record says five?</strong></summary>
@@ -128,7 +130,7 @@ The [interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo
 
 ## Check the player
 
-The [Pages workflow](../.github/workflows/pages.yml) runs [browser checks](../tests/tour.cjs) on the staged site at widths of 1440, 390 and 320 pixels. The checks cover all 16 scenes, pause and replay, seeking, bird selection, the original screen viewer, reduced motion and the split audit link.
+The [Pages workflow](../.github/workflows/pages.yml) runs [browser checks](../tests/tour.cjs) on the staged site at widths of 1440, 390 and 320 pixels. The checks cover each captured step, all 16 illustrated scenes, pause and replay, seeking, bird selection, full-size viewing, reduced motion and the split audit link.
 
 To repeat these checks with Node.js 20 or later and Google Chrome installed, run the following from the repository root. Playwright Core is only needed for tests.
 

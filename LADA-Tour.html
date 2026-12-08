@@ -131,7 +131,7 @@ body:has(dialog[open]) { overflow:hidden }
 }
 @media(prefers-reduced-motion:no-preference) { button,.link { transition:background-color .14s,border-color .14s } }
 </style>
-<link rel="stylesheet" href="tour/player.css">
+<link rel="stylesheet" href="tour/player.css?v=5">
 </head>
 <body>
 <header><div class="wrap">
@@ -145,11 +145,12 @@ body:has(dialog[open]) { overflow:hidden }
   <section class="evidence" aria-label="LAMS screen">
     <div class="bar scene-bar">
       <div id="modes" role="group" aria-label="Tour format" hidden>
-        <button id="animate" aria-pressed="true">Animation</button>
+        <button id="replay" aria-pressed="true">LAMS replay</button>
+        <button id="animate" aria-pressed="false">Animation</button>
         <button id="screens" aria-pressed="false">Screens</button>
       </div>
       <span id="source"></span>
-      <button id="inspect" aria-haspopup="dialog" title="Inspect the original LAMS screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5M1 10v5h5m4 0h5v-5"/></svg>Full view</button>
+      <button id="inspect" aria-haspopup="dialog" aria-label="Full view" title="Inspect the full LAMS screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5M1 10v5h5m4 0h5v-5"/></svg><span>Full view</span></button>
     </div>
     <div id="player" hidden>
       <div class="well"><div class="stage" id="stage" role="group" aria-label="Animated operation"></div></div>
@@ -179,12 +180,12 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
   </aside>
 </main>
-<footer><span>LAMS simulation · Synthetic records</span><button id="reset">Restart tour</button></footer>
+<footer><span>LAMS interface · Synthetic records</span><button id="reset">Restart tour</button></footer>
 <noscript>Enable JavaScript for the tour or <a href="https://github.com/NicColen/LADA-Showcase/blob/main/docs/tour.md">read the illustrated walkthrough on GitHub</a>.</noscript>
 </div>
 <dialog id="viewer" aria-label="Original LAMS screen">
   <div class="bar"><span id="caption"></span><div class="tools"><button id="zoom" aria-pressed="false">Actual size</button><button id="close" autofocus>Close</button></div></div>
-  <div id="viewport" tabindex="0" aria-label="Scrollable screen"><img id="large" alt=""></div>
+  <div id="viewport" tabindex="0" aria-label="Scrollable screen"><img id="large" alt=""><canvas id="fullFrame" hidden></canvas></div>
 </dialog>
 <script>
 "use strict";
@@ -354,9 +355,22 @@ get("reset").onclick=()=>{
 get("inspect").onclick=()=>{
   movie?.pause();
   get("caption").textContent=scene[1];
-  get("large").src=asset(scene);
-  get("large").alt=desc(scene);
-  get("large").className="";
+  const frame=get("stage").querySelector("canvas[data-frame]");
+  const captured=movie?.format==="replay" && frame;
+  get("large").hidden=!!captured;
+  get("fullFrame").hidden=!captured;
+  if (captured) {
+    const full=get("fullFrame");
+    full.width=frame.width;
+    full.height=frame.height;
+    full.getContext("2d").drawImage(frame,0,0);
+    full.setAttribute("aria-label",get("line").textContent);
+    full.className="";
+  } else {
+    get("large").src=asset(scene);
+    get("large").alt=desc(scene);
+    get("large").className="";
+  }
   get("zoom").setAttribute("aria-pressed","false");
   get("zoom").textContent="Actual size";
   viewer.showModal();
@@ -364,10 +378,10 @@ get("inspect").onclick=()=>{
 };
 get("close").onclick=()=>viewer.close();
 get("zoom").onclick=()=>{
-  const actual=get("large").classList.toggle("actual");
+  const actual=(get("fullFrame").hidden?get("large"):get("fullFrame")).classList.toggle("actual");
   get("zoom").textContent=actual?"Fit screen":"Actual size";
   get("zoom").setAttribute("aria-pressed",String(actual));
-  const [x,y,w,h]=scene[small.matches?6:5],port=get("viewport");
+  const [x,y,w,h]=get("fullFrame").hidden?scene[small.matches?6:5]:movie.focus,port=get("viewport");
   port.scrollTo(actual?x+(w-port.clientWidth)/2:0,actual?y+(h-port.clientHeight)/2:0);
 };
 document.addEventListener("keydown",event=>{
@@ -383,7 +397,9 @@ document.addEventListener("keydown",event=>{
 window.addEventListener("hashchange",fromHash);
 window.addEventListener("resize",()=>show(scene,false,true));
 </script>
-<script src="tour/player.js"></script>
+<script src="tour/player.js?v=5"></script>
+<script src="actual/frames.js"></script>
+<script src="tour/replay.js"></script>
 <script src="tour/plan.js"></script>
 <script src="tour/field-lab.js"></script>
 <script src="tour/species.js"></script>

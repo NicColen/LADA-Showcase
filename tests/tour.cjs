@@ -31,6 +31,36 @@ async function run(browser, width) {
     await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await el("seek").inputValue(), stopped);
     const seconds = Number(await el("seek").getAttribute("max")) / names.length;
+    assert.equal(await el("replay").getAttribute("aria-pressed"), "true");
+    for (const [i,name] of names.entries()) {
+      const cues = await p.evaluate(id => captures[id].cues, name);
+      const frames = new Set();
+      for (const {at,frame,caption} of cues) {
+        await seek((i + at + .008) * seconds);
+        const picture = p.locator("#stage canvas[data-frame='" + frame + "']");
+        await picture.waitFor({state:"visible"});
+        assert.equal(await picture.getAttribute("aria-label"),caption);
+        assert.equal(await el("position").innerText(), (i+1) + " of " + names.length);
+        assert(await picture.evaluate(c => c.width >= 390 && document.documentElement.scrollWidth <= innerWidth));
+        frames.add(frame);
+      }
+      assert(frames.size >= 2, name + " needs multiple captured states");
+    }
+    await seek(12.96 * seconds);
+    await p.locator("#stage canvas[data-frame]").waitFor();
+    for (const [bird,frame] of [[1,11],[3,10],[2,12]]) {
+      const select = p.locator('#stage [data-individual="' + bird + '"]');
+      await select.click();
+      assert.equal(await select.getAttribute("aria-pressed"),"true");
+      assert.equal(await p.locator("#stage canvas").getAttribute("data-frame"),String(frame));
+    }
+    await act("inspect");
+    assert.equal(await el("fullFrame").evaluate(e => e.width),1440);
+    await act("zoom");
+    assert.equal(await el("zoom").getAttribute("aria-pressed"),"true");
+    await act("close");
+    await act("animate");
+    await act("play");
     for (const [i,name] of names.entries()) {
       const states = [];
       for (const fraction of [.05,.50,.95]) {
@@ -95,7 +125,7 @@ async function run(browser, width) {
     await el("machine").check();
     assert.match(await el("decision").innerText(), /hold/i);
     assert.deepEqual(errors, []);
-    console.log(width + " px passed all 16 scenes, playback, original screens and audit");
+    console.log(width + " px passed all 16 scenes in replay and animation, original screens and audit");
   } finally {
     await context.close();
   }

@@ -91,3 +91,25 @@ nav button { min-height:46px }
   .well { padding:8px }
 }
 @media(prefers-reduced-motion:reduce) { .tracer { display:none } }
+
+/* The replay keeps the native browser frame intact behind the moving viewport. */
+#player.captured .well { padding:0; background:#e7efea }
+#player.captured .stage { height:clamp(440px,52vh,565px); border-radius:0; background:#e7efea; box-shadow:none }
+.capture-window { position:absolute; inset:0; display:grid; place-items:center; overflow:clip }
+.capture-page { position:absolute; top:0; left:0; transform-origin:0 0; will-change:transform; box-shadow:0 0 0 1px #153e351a,0 4px 12px #143c3214 }
+.capture-page canvas { display:block }
+.capture-loading { z-index:1; padding:14px; color:var(--sub) }
+.capture-bird { position:absolute; background:transparent; padding:0; border:0; border-radius:1px }
+.capture-bird:hover,.capture-bird:focus-visible { background:#efb04d14; outline:3px solid #ad610a; outline-offset:2px }
+#fullFrame { display:block; max-width:100%; max-height:calc(94dvh - 80px); margin:auto; object-fit:contain }
+#fullFrame.actual { max-width:none; max-height:none }
+@media(max-width:1170px) { #modes:not([hidden]) + #source { display:none } }
+@media(max-width:880px) {
+  #player.captured .stage { height:clamp(302px,42dvh,420px) }
+  #modes button { padding-inline:8px }
+}
+@media(max-width:450px) {
+  #inspect span { display:none }
+  #inspect { justify-content:center; width:36px; height:36px; padding:0 }
+  #modes button { padding-inline:7px; font-size:12px }
+}
