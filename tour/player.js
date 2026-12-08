@@ -43,18 +43,23 @@ function createPlayer() {
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const stage=get("stage"), slider=get("seek"), playButton=get("play");
   const duration=9, total=all.length*duration;
-  let active=!reduce.matches, playing=active, time=0, mounted=-1, lastTick=null, frame=0;
+  const hasReplay=typeof capturedScenes!=="undefined" && all.every(item=>capturedScenes.has(item[0]));
+  const preferred=new URL(location.href).searchParams.get("mode");
+  let format=reduce.matches || preferred==="screens" ? "screens" : preferred==="animation" || !hasReplay ? "animate" : "replay";
+  let active=format!=="screens", playing=active, time=0, mounted=-1, lastTick=null, frame=0;
+  const operation=()=> (format==="replay"?capturedScenes:operations).get(all[mounted][0]);
   let visible=true, previousBeat=-1;
   const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
   const indexAt=s=>Math.min(all.length-1,Math.floor(s/duration));
   const pointer='<div class="tracer" aria-hidden="true"><i></i><svg width="24" height="28" viewBox="0 0 24 28" fill="#123c35" stroke="white" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2l18 13-8 .8 4.4 8-4.7 2.2-4-8L3 23Z"/></svg></div>';
   slider.max=total;
+  get("replay").hidden=!hasReplay;
   get("modes").hidden=false;
   function setMode() {
     get("player").hidden=!active;
     canvas.hidden=active;
-    get("animate").setAttribute("aria-pressed",String(active));
-    get("screens").setAttribute("aria-pressed",String(!active));
+    for (const name of ["replay","animate","screens"]) get(name).setAttribute("aria-pressed",String(name===format));
+    get("player").classList.toggle("captured",format==="replay");
   }
   function buttonState() {
     const label=playing?"Pause tour":time>=total?"Replay tour":"Play tour";
@@ -63,9 +68,10 @@ function createPlayer() {
     get("glyph").setAttribute("d",playing?"M4 3h4v14H4zM12 3h4v14h-4z":"M5 2L18 10 5 18Z");
   }
   function render() {
-    const op=operations.get(all[mounted][0]);
+    const op=operation();
     const t=Math.min(1,Math.max(0,time/duration-mounted));
     op.render(stage,t);
+    if (format==="replay" && t>.62 && mounted+1<all.length) capturedScenes.get(all[mounted+1][0]).prepare();
     let beat=0;
     while (beat+1<op.steps.length && op.steps[beat+1][0]<=t) beat++;
     if (beat!==previousBeat) {
@@ -93,8 +99,9 @@ function createPlayer() {
       mounted=index;
       previousBeat=-1;
       delete stage.dataset.selected;
-      stage.innerHTML=operations.get(all[index][0]).html+pointer;
-      stage.setAttribute("aria-label",all[index][1]+" simulation");
+      delete stage.dataset.waiting;
+      stage.innerHTML=operation().html+pointer;
+      stage.setAttribute("aria-label",all[index][1]+(format==="replay"?" screen replay":" simulation"));
     }
     render();
     buttonState();
@@ -108,7 +115,7 @@ function createPlayer() {
   function tick(now) {
     frame=0;
     if (!playing || !visible || document.hidden) return;
-    if (lastTick===null) lastTick=now;
+    if (lastTick===null || stage.dataset.waiting) lastTick=now;
     // Limit DOM updates on high-refresh screens. Long stalls never skip a scene.
     if (now-lastTick>=1000/30-1) {
       move(time+Math.min(200,now-lastTick)*Number(get("speed").value)/1000);
@@ -125,22 +132,30 @@ function createPlayer() {
   function pause() { playing=false; schedule(); buttonState(); }
   function play() {
     if (!active) return;
+    if (stage.dataset.selected) previousBeat=-1;
     delete stage.dataset.selected;
     if (time>=total) move(0);
     playing=true;
     buttonState();
     schedule();
   }
-  function mode(animate) {
-    if (animate===active) return;
+  function mode(next) {
+    if (next===format) return;
     pause();
-    active=animate;
+    format=next;
+    active=format!=="screens";
+    mounted=-1;
+    stage.replaceChildren();
+    delete stage.dataset.waiting;
+    const url=new URL(location.href);
+    if (next==="replay") url.searchParams.delete("mode");
+    else url.searchParams.set("mode",next==="animate"?"animation":"screens");
+    if (location.protocol!=="file:") history.replaceState(null,"",url);
     setMode();
     show(scene,false);
     if (active) play();
   }
-  get("screens").onclick=()=>mode(false);
-  get("animate").onclick=()=>mode(true);
+  for (const name of ["replay","animate","screens"]) get(name).onclick=()=>mode(name);
   playButton.onclick=()=>playing?pause():play();
   get("again").onclick=()=>{
     delete stage.dataset.selected;
@@ -161,7 +176,6 @@ function createPlayer() {
     stage.dataset.selected=target.dataset.individual;
     if (scene[0]==="view-b") individual=Number(target.dataset.individual);
     move((mounted+1)*duration-.05);
-    previousBeat=-1;
     get("line").textContent="Bird "+target.dataset.individual+" selected. Inspect its position and box size";
   }
   stage.addEventListener("click",choose);
@@ -184,5 +198,6 @@ function createPlayer() {
   reduce.addEventListener("change",()=>{ if (reduce.matches) pause(); });
   setMode();
   schedule();
-  return {get active(){ return active; }, mount, play, pause};
+  return {get active(){ return active; }, get format(){ return format; },
+    get focus(){ return operation().focus; }, mount, play, pause};
 }

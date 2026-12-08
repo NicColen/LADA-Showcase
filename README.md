@@ -4,7 +4,7 @@ LADA is a Django and PostgreSQL application for environmental testing and ecolog
 
 This repository contains **synthetic product walkthroughs and a runnable Python example of dataset split rules**. The operational application, original photographs and laboratory records remain private.
 
-**[Play the animated tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)** · **[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)**
+**[Watch the LAMS screen replay · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)** · **[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)**
 
 [Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
 
@@ -17,9 +17,7 @@ This repository contains **synthetic product walkthroughs and a runnable Python 
 
 **Stack:** Python, Django, PostgreSQL and JavaScript. The application uses background workers for image processing and detector jobs; browser checks use Playwright. The standalone audit below uses only Python's standard library.
 
-## My role
-
-I define laboratory workflow and interface requirements, and develop and debug LADA with ChatGPT/Codex assistance. I evaluate changes through regression tests and task-based browser checks. The notes explain the domain rules, implementation decisions and limitations that guide that work.
+Development uses ChatGPT and Codex assistance. Regression tests and task-based browser checks cover changes to laboratory workflows and the interface.
 
 ## Split audit
 
@@ -64,9 +62,9 @@ At low tide, an observer counts three Common Sandpipers. A close view shows two;
 | [Species review](docs/tour.md#species-review) | How count corrections, individual boxes and review history stay connected |
 | [Dataset releases](docs/engineering.md#dataset-releases) | Which scenes and crops qualify, and how earlier splits constrain a new release |
 
-[Play all 16 scenes](https://niccolen.github.io/LADA-Showcase/) or jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). Watch a coordinator extend a booking, a collector check two containers and a reviewer draw boxes around individual birds. The animations recreate operations with synthetic data. Choose **Screens** to inspect the original LAMS views.
+[Play all 16 scenes](https://niccolen.github.io/LADA-Showcase/) or jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). Watch a coordinator change a booking, a collector record the condition of each container and a reviewer draw boxes around individual birds. **LAMS replay** follows these actions on captured application screens with synthetic records. Pause and choose **Full view** to inspect the current frame. The [illustrated animation](https://niccolen.github.io/LADA-Showcase/?mode=animation) and [still screens](https://niccolen.github.io/LADA-Showcase/?mode=screens) are also available.
 
-To explore offline, choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) beside the `tour` and `assets` folders.
+To explore offline, choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) beside the `actual`, `tour` and `assets` folders.
 
 ## Validation and scope
 

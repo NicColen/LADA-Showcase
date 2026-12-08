@@ -22,10 +22,12 @@ jobs:
       - name: Stage the tour, split audit and their images
         shell: bash
         run: |
-          mkdir -p _site/assets _site/tour
+          mkdir -p _site/assets _site/tour _site/actual
           cp LADA-Tour.html _site/index.html
           cp LADA-Demo.html _site/
-          cp tour/{player.css,player.js,plan.js,field-lab.js,species.js,datasets.js} _site/tour/
+          cp tour/{player.css,player.js,replay.js,plan.js,field-lab.js,species.js,datasets.js} _site/tour/
+          cp actual/frames.js _site/actual/
+          cp actual/{schedule,staff,collect,laboratory,flock-a,flock-b,queue,count,review,groups,cohort}.webp _site/actual/
           cp assets/{package-schedule,staff-schedule,package-detail,schedule-change}.png _site/assets/
           cp assets/{field-selection,field-collection,result-review,lab-history}.png _site/assets/
           cp assets/{identification-review,count-correction,targets-a,targets-b1,targets-b2,targets-b3}.png _site/assets/
