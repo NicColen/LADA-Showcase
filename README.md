@@ -4,7 +4,7 @@ LADA is a Django and PostgreSQL application for environmental testing and ecolog
 
 This repository contains **synthetic product walkthroughs and a runnable Python example of dataset split rules**. The operational application, original photographs and laboratory records remain private.
 
-**[Launch the interactive tour](https://niccolen.github.io/LADA-Showcase/)** · **[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)**
+**[Play the animated tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)** · **[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)**
 
 [Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
 
@@ -64,9 +64,9 @@ At low tide, an observer counts three Common Sandpipers. A close view shows two;
 | [Species review](docs/tour.md#species-review) | How count corrections, individual boxes and review history stay connected |
 | [Dataset releases](docs/engineering.md#dataset-releases) | Which scenes and crops qualify, and how earlier splits constrain a new release |
 
-[Start the 16-view tour](https://niccolen.github.io/LADA-Showcase/) or jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). The tour uses recorded screens with synthetic data and an illustrated flock. No sign-in is required.
+[Play all 16 scenes](https://niccolen.github.io/LADA-Showcase/) or jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). Watch a coordinator extend a booking, a collector check two containers and a reviewer draw boxes around individual birds. The animations recreate operations with synthetic data. Choose **Screens** to inspect the original LAMS views.
 
-To explore offline, choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) beside the `assets` folder.
+To explore offline, choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) beside the `tour` and `assets` folders.
 
 ## Validation and scope
 

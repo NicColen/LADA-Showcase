@@ -6,13 +6,17 @@ At East Pier, a team collects water samples and records shorebirds. Follow a gla
 
 [Schedule](#quotations-and-scheduling) · [Collect](#field-collection) · [Review results](#laboratory-review) · [Identify birds](#species-review) · [Prepare ML data](#dataset-preparation)
 
-**[Launch the interactive tour](https://niccolen.github.io/LADA-Showcase/)**
+**[Play the animated tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**
 
-Choose any chapter or move through 16 views with **Next** and **Back**. On a keyboard, use the left and right arrows. **Full view** opens the complete screen with a zoom control.
+Follow 16 scenes or jump straight to [a booking change](https://niccolen.github.io/LADA-Showcase/#extension), [sample collection](https://niccolen.github.io/LADA-Showcase/#selected), [review history](https://niccolen.github.io/LADA-Showcase/#history), [bird annotation](https://niccolen.github.io/LADA-Showcase/#view-b) or [capture groups](https://niccolen.github.io/LADA-Showcase/#groups).
 
-For offline use, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside the `assets` folder.
+Pause, replay a scene, drag the timeline or change playback speed. Select a bird to pause and inspect its box. **Screens** opens the original LAMS views, with **Full view** for zooming. The tour starts in Screens mode when your device requests reduced motion. Choose **Animation** to play it.
 
-The screens show separate states of the LAMS interface with synthetic data. The tour switches between recorded views. It never saves a schedule, approves a result or runs a detector. The [five-page PDF](../LADA-Showcase.pdf) offers a shorter overview.
+Use the left and right arrows to move between scenes. When the timeline has focus, the same keys adjust playback time.
+
+For offline use, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside the `tour` and `assets` folders.
+
+The browser recreates selected operations using synthetic survey records and illustrated birds. The animations simplify the interface for small screens. The tour has no connection to the operational application and cannot save a schedule, approve a result or run a detector. The [five-page PDF](../LADA-Showcase.pdf) offers a shorter overview.
 
 ## Quotations and scheduling
 
@@ -88,7 +92,7 @@ The [identification queue](../assets/identification-review.png) separates pendin
 
 ![Three individually boxed Common Sandpipers in the wider view, with Individual 2 selected.](../assets/targets-b2.png)
 
-Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). [Open View B](https://niccolen.github.io/LADA-Showcase/#view-b) to select the birds directly. These illustrations use prefilled annotations. A matching number in two unrelated images would be insufficient to establish identity.
+Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). [Open View B](https://niccolen.github.io/LADA-Showcase/#view-b) to select the birds directly. The animation traces the illustrative annotations stored in the example screens. A matching number in two unrelated images would be insufficient to establish identity.
 
 <details>
 <summary><strong>What if the field record says five?</strong></summary>
@@ -121,3 +125,14 @@ An evaluation cohort preserves the survey’s test groups across releases. The c
 </details>
 
 The [interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) uses a separate five-photo example. Change the evidence for one image and see how an identity link carries a release restriction across two encounters. The [Python example](../example/README.md) reproduces the decision from a CSV file.
+
+## Check the player
+
+The [Pages workflow](../.github/workflows/pages.yml) runs [browser checks](../tests/tour.cjs) on the staged site at widths of 1440, 390 and 320 pixels. The checks cover all 16 scenes, pause and replay, seeking, bird selection, the original screen viewer, reduced motion and the split audit link.
+
+To repeat these checks with Node.js 20 or later and Google Chrome installed, run the following from the repository root. Playwright Core is only needed for tests.
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.62.1
+node tests/tour.cjs
+```

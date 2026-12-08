@@ -131,6 +131,7 @@ body:has(dialog[open]) { overflow:hidden }
 }
 @media(prefers-reduced-motion:no-preference) { button,.link { transition:background-color .14s,border-color .14s } }
 </style>
+<link rel="stylesheet" href="tour/player.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -142,7 +143,25 @@ body:has(dialog[open]) { overflow:hidden }
 <nav id="chapters" aria-label="Workflows"></nav>
 <main>
   <section class="evidence" aria-label="LAMS screen">
-    <div class="bar"><span id="source"></span><button id="inspect" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5M6 15H1v-5"/></svg>Full view</button></div>
+    <div class="bar scene-bar">
+      <div id="modes" role="group" aria-label="Tour format" hidden>
+        <button id="animate" aria-pressed="true">Animation</button>
+        <button id="screens" aria-pressed="false">Screens</button>
+      </div>
+      <span id="source"></span>
+      <button id="inspect" aria-haspopup="dialog" title="Inspect the original LAMS screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5M1 10v5h5m4 0h5v-5"/></svg>Full view</button>
+    </div>
+    <div id="player" hidden>
+      <div class="well"><div class="stage" id="stage" role="group" aria-label="Animated operation"></div></div>
+      <div class="narration"><span id="beat"></span><span id="line"></span></div>
+      <div id="transport">
+        <button id="play" aria-label="Play tour" title="Play tour"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path id="glyph" d="M5 2L18 10 5 18Z"/></svg></button>
+        <button id="again" aria-label="Replay this scene" title="Replay this scene"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7.2 7.2 0 1 1 1.2 7"/></svg></button>
+        <input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Tour timeline">
+        <span id="elapsed"></span>
+        <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </div>
+    </div>
     <div id="canvas"></div>
     <div id="pick" class="switch" role="group" aria-label="Select an individual in view B" hidden>Individual
       <button aria-label="Individual 1">1</button><button aria-label="Individual 2">2</button><button aria-label="Individual 3">3</button>
@@ -160,7 +179,7 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
   </aside>
 </main>
-<footer><span>LAMS screens with synthetic data</span><button id="reset">Restart tour</button></footer>
+<footer><span>LAMS simulation · Synthetic records</span><button id="reset">Restart tour</button></footer>
 <noscript>Enable JavaScript for the tour or <a href="https://github.com/NicColen/LADA-Showcase/blob/main/docs/tour.md">read the illustrated walkthrough on GitHub</a>.</noscript>
 </div>
 <dialog id="viewer" aria-label="Original LAMS screen">
@@ -202,7 +221,7 @@ const all = chapters.flatMap(c=>c[2]);
 const small = matchMedia("(max-width:880px)");
 const canvas = get("canvas"), viewer = get("viewer");
 const remembered = chapters.map(c=>c[2][0]);
-let scene, chapter, individual=2, drawID=0;
+let scene, chapter, individual=2, drawID=0, movie;
 const asset = item => "assets/"+(item[0]==="view-b" ? "targets-b"+individual : item[4])+".png";
 const desc = item => item[7]+(item[0]==="view-b" ? " Individual "+individual+" selected." : "");
 function control(text, fn) {
@@ -279,7 +298,7 @@ function selectBird(n) {
     group.forEach((button,j)=>button.setAttribute("aria-pressed",String(n===j+1)));
 }
 [...get("pick").children].forEach((b,i)=>b.onclick=()=>selectBird(i+1));
-function show(item,write=true) {
+function show(item,write=true,fromPlayer=false) {
   const index=all.indexOf(item);
   if (index<0) return;
   const nextChapter=chapters.findIndex(c=>c[2].includes(item));
@@ -306,10 +325,17 @@ function show(item,write=true) {
   get("back").disabled=index===0;
   get("next").hidden=final;
   get("audit").hidden=!final;
-  get("pick").hidden=scene[0]!=="view-b";
+  get("pick").hidden=scene[0]!=="view-b" || !!movie?.active;
   if (final&&focused===get("next")) get("audit").focus({preventScroll:true});
   if ((!index&&focused===get("back"))||(!final&&focused===get("audit"))) get("next").focus({preventScroll:true});
   if (write && location.hash!=="#"+scene[0]) history.replaceState(null,"","#"+scene[0]);
+  if (movie?.active) {
+    ++drawID;
+    canvas.replaceChildren();
+    get("inspect").disabled=false;
+    movie.mount(index,fromPlayer);
+    return;
+  }
   draw();
   if (!get("pick").hidden) selectBird(individual);
 }
@@ -321,10 +347,12 @@ get("reset").onclick=()=>{
   chapters.forEach((c,i)=>remembered[i]=c[2][0]);
   individual=2;
   show(all[0]);
+  if (movie?.active) movie.play();
   get("chapters").firstChild.focus({preventScroll:true});
   window.scrollTo(0,0);
 };
 get("inspect").onclick=()=>{
+  movie?.pause();
   get("caption").textContent=scene[1];
   get("large").src=asset(scene);
   get("large").alt=desc(scene);
@@ -343,7 +371,7 @@ get("zoom").onclick=()=>{
   port.scrollTo(actual?x+(w-port.clientWidth)/2:0,actual?y+(h-port.clientHeight)/2:0);
 };
 document.addEventListener("keydown",event=>{
-  if (viewer.open || event.target.tagName==="SELECT" || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (viewer.open || event.target.matches("select,input") || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
   const index=all.indexOf(scene);
   const dest={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:all.length-1}[event.key];
   if (!Number.isInteger(dest)) return;
@@ -353,7 +381,15 @@ document.addEventListener("keydown",event=>{
   if (!oldFocus.isConnected) (small.matches?get("chooser"):get("views").querySelector("[aria-current]")).focus({preventScroll:true});
 });
 window.addEventListener("hashchange",fromHash);
-window.addEventListener("resize",()=>show(scene,false));
+window.addEventListener("resize",()=>show(scene,false,true));
+</script>
+<script src="tour/player.js"></script>
+<script src="tour/plan.js"></script>
+<script src="tour/field-lab.js"></script>
+<script src="tour/species.js"></script>
+<script src="tour/datasets.js"></script>
+<script>
+if (typeof createPlayer==="function") movie=createPlayer();
 fromHash();
 </script>
 </body>

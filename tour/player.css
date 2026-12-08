@@ -1,0 +1,93 @@
+/* Player chrome and shared layout for the simulated operations. */
+header .wrap { min-height:60px }
+h1 { font-size:clamp(29px,3.1vw,40px); margin:18px 0 14px }
+nav { margin-bottom:16px }
+nav button { min-height:46px }
+.scene-bar { padding:7px 14px; min-height:53px; gap:12px }
+.scene-bar #source { margin-right:auto; font-size:13px }
+#modes { display:flex; gap:2px; background:#e7efe9; border-radius:9px; padding:3px }
+#modes button { background:transparent; border:0; min-height:34px; padding:5px 13px; color:#46665e; border-radius:6px }
+#modes [aria-pressed=true] { background:white; color:#104f40; box-shadow:0 1px 4px #224e3824 }
+#modes button:hover { color:#08352b; box-shadow:0 0 0 1px #bed5ca }
+#player { display:flex; flex:1; flex-direction:column; background:#f8fbf9 }
+.well { flex:1; display:grid; align-items:center; padding:16px; background:radial-gradient(#87aa9a42 .9px,transparent 1px) 0 0/16px 16px,#e7f0eb }
+.stage { width:100%; min-width:0; height:420px; margin:auto; position:relative; isolation:isolate; container-type:inline-size; overflow:hidden; background:white; border-radius:11px; box-shadow:0 0 0 1px #284f4021,0 6px 14px #1235270c; font-size:14px; line-height:1.4; user-select:none }
+.stage .sheet { background:white; height:100%; display:flex; flex-direction:column; gap:14px; padding:18px; min-width:0 }
+.stage .sheet-head,.stage .row { display:flex; align-items:center; gap:8px }
+.stage .sheet-head { justify-content:space-between }
+.stage .sheet-title { font-weight:700; color:#143e36; font-size:17px; line-height:1.25; letter-spacing:-.02em }
+.stage .sheet-sub,.stage .muted { color:#506e65 }
+.stage .sheet-sub { font-size:13px }
+.stage .accent { color:var(--green); font-weight:650 }
+.stage .pill,.stage .primary { display:inline-flex; align-items:center; justify-content:center; font-weight:650; line-height:1.3 }
+.stage .pill { color:#105c45; background:#e3f2e9; padding:5px 10px; border-radius:20px; font-size:12px }
+.stage .primary { background:#12634e; color:white; padding:8px 13px; border-radius:7px; font-size:13px }
+@container(max-width:480px) {
+  .stage .sheet { padding:12px; gap:10px }
+  .stage .sheet-title { font-size:16px }
+  .stage .sheet-sub { font-size:12px }
+  .stage .pill { padding:4px 8px; font-size:11px }
+}
+.tracer { position:absolute; left:0; top:0; width:0; height:0; overflow:visible; z-index:50; pointer-events:none; will-change:transform }
+.tracer svg { position:absolute; left:-3px; top:-3px; filter:drop-shadow(0 1px 2px #082a2880) }
+.tracer i { position:absolute; width:38px; height:38px; border-radius:50%; top:-19px; left:-19px; background:#e3a84440; border:2px solid #b06a0d }
+.narration { background:#123f35; color:#fff; font-size:14px; font-weight:500; line-height:1.35; min-height:49px; padding:10px 18px; display:flex; align-items:center; gap:12px }
+#beat { color:#c7ecda; font:600 12px/1.4 ui-monospace,monospace; border-right:1px solid #ffffff45; white-space:nowrap; padding-right:12px }
+#transport { display:flex; align-items:center; gap:9px; min-height:60px; padding:9px 15px; background:white }
+#transport button,#speed { flex:none; display:grid; place-items:center; padding:0; width:38px; height:38px; min-height:38px; background:transparent; color:var(--green); border:1px solid transparent }
+#transport #play { background:var(--green); color:white; border-radius:50% }
+#transport #play:hover { background:#083e32 }
+#transport #again:hover,#speed:hover { background:var(--wash) }
+#speed { width:67px; padding-left:7px; border-color:var(--line); font-size:13px; font-variant-numeric:tabular-nums }
+#elapsed { color:#36564f; font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums }
+#seek { appearance:none; cursor:pointer; flex:1; min-width:24px; margin:0 7px; width:0; height:36px; background:transparent; --played:0%; --track:linear-gradient(90deg,var(--green) var(--played),#dce9e2 var(--played)) }
+#seek::-webkit-slider-runnable-track { background:var(--track); height:6px; border-radius:3px }
+#seek::-moz-range-track { background:var(--track); height:6px; border-radius:3px }
+#seek::-webkit-slider-thumb { appearance:none; background:#12634e; box-shadow:0 0 0 2px white,0 1px 6px #0a352557; width:14px; height:14px; border-radius:50%; margin-top:-4px }
+#seek::-moz-range-thumb { background:#12634e; width:14px; height:14px; border:2px solid white; border-radius:50% }
+@media(min-width:881px) and (max-height:810px) {
+  header .wrap { min-height:50px }
+  h1 { font-size:30px; margin:9px 0 7px }
+  nav { margin-bottom:10px }
+  nav button { min-height:39px }
+  .well { padding:11px }
+  .scene-bar { padding-block:4px; min-height:47px }
+  #transport { min-height:51px; padding-block:6px }
+  .narration { min-height:42px; padding-block:7px }
+  aside { padding:18px }
+  #views { margin:15px 0 }
+}
+@media(max-width:1080px) { #modes:not([hidden]) + #source { display:none } }
+@media(max-width:880px) {
+  header .wrap { min-height:48px }
+  h1 { margin:9px 0; font-size:26px }
+  nav { margin-bottom:9px }
+  nav button { min-height:42px }
+  .scene-bar { padding:4px 9px; min-height:44px; gap:5px }
+  #modes { padding:2px }
+  #modes button { padding:4px 10px; min-height:34px }
+  .well { padding:10px }
+  .stage { height:354px; border-radius:8px }
+  #transport { padding:5px 10px; gap:5px; min-height:49px }
+  #transport button,#speed { width:36px; height:36px; min-height:36px }
+  #speed { width:58px; padding-left:4px; font-size:12px }
+  #elapsed { font-size:12px }
+  .narration { min-height:52px; font-size:13px; padding:7px 12px; gap:9px }
+  #beat { padding-right:9px; font-size:11px }
+  #seek { margin:0 6px }
+  main:has(#player:not([hidden])) aside { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; padding:10px 13px 13px }
+  main:has(#player:not([hidden])) .controls { order:-1; padding:0; margin:0; border:none }
+  main:has(#player:not([hidden])) .controls button, main:has(#player:not([hidden])) .controls .link { min-height:39px }
+  main:has(#player:not([hidden])) h2 { margin-top:0 }
+}
+@media(max-width:380px) {
+  h1 { font-size:24px; margin:8px 0 }
+  #modes button { padding-inline:8px; font-size:12px }
+  #inspect { font-size:12px; padding-inline:6px; gap:4px }
+  #transport { gap:2px; padding-inline:7px }
+  #elapsed { margin-right:4px; font-size:11px }
+  #speed { width:52px; padding-left:2px }
+  .narration { padding-inline:10px; font-size:12px; gap:7px }
+  .well { padding:8px }
+}
+@media(prefers-reduced-motion:reduce) { .tracer { display:none } }
