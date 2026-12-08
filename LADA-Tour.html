@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>North Inlet Survey · LADA product tour</title>
+<meta name="description" content="Follow an environmental survey from field collection and laboratory review to wildlife annotation and ML dataset preparation in 16 interactive views.">
+<meta property="og:title" content="North Inlet Survey · LADA product tour">
+<meta property="og:image" content="https://niccolen.github.io/LADA-Showcase/assets/tour-preview.png">
+<meta property="og:image:alt" content="The LADA tour with one of three illustrated Common Sandpipers selected.">
 <style>
 :root { --ink:#143e36; --sub:#46665e; --line:#ccded6; --green:#12634e; --wash:#e4f1e9; --paper:#f5f8f5; }
 * { box-sizing:border-box }
@@ -156,8 +160,8 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
   </aside>
 </main>
-<footer><span>LAMS screens with synthetic data · Offline tour</span><button id="reset">Restart tour</button></footer>
-<noscript>Enable JavaScript for the tour or open the illustrated walkthrough in LADA-Showcase.pdf.</noscript>
+<footer><span>LAMS screens with synthetic data</span><button id="reset">Restart tour</button></footer>
+<noscript>Enable JavaScript for the tour or <a href="https://github.com/NicColen/LADA-Showcase/blob/main/docs/tour.md">read the illustrated walkthrough on GitHub</a>.</noscript>
 </div>
 <dialog id="viewer" aria-label="Original LAMS screen">
   <div class="bar"><span id="caption"></span><div class="tools"><button id="zoom" aria-pressed="false">Actual size</button><button id="close" autofocus>Close</button></div></div>
@@ -246,7 +250,9 @@ function draw() {
       if (id!==drawID) return;
       const p=document.createElement("p");
       p.id="missing";
-      p.textContent="This screen is missing. Extract the full repository ZIP and keep the assets folder beside LADA-Tour.html.";
+      p.textContent=location.protocol==="file:"
+        ? "This screen is missing. Extract the full repository ZIP and keep the assets folder beside LADA-Tour.html."
+        : "This screen could not load. Reload the page or choose another view.";
       canvas.replaceChildren(p);
       get("inspect").disabled=true;
     };

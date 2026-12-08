@@ -4,7 +4,9 @@ LADA is a Django and PostgreSQL application for environmental testing and ecolog
 
 This repository contains **synthetic product walkthroughs and a runnable Python example of dataset split rules**. The operational application, original photographs and laboratory records remain private.
 
-**[Run the Python audit](example/README.md)** · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
+**[Launch the interactive tour](https://niccolen.github.io/LADA-Showcase/)** · **[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)**
+
+[Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
 
 ## Two ways to inspect the work
 
@@ -44,7 +46,7 @@ The first command preserves A's earlier test assignment for A, B and C. The seco
 
 These are alternate inputs for a new release. Historical links that must remain protected need to be supplied to the standalone audit.
 
-For an interactive version, download [LADA-Demo.html](LADA-Demo.html) using GitHub's **Download raw file**, then open it locally. Change C's evidence and export the input CSV. The [CSV guide](example/README.md#audit-a-csv-file) covers additional records, multiple individual IDs and invalid inputs.
+[Open the split audit in your browser](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html), change C's evidence and export the input CSV. For offline use, open [LADA-Demo.html](LADA-Demo.html) on GitHub and choose **Download raw file**. The [CSV guide](example/README.md#audit-a-csv-file) covers additional records, multiple individual IDs and invalid inputs.
 
 The audit demonstrates grouping and release decisions. Image decoding, duplicate detection, rights checks and cohort allocation belong to the private application. Its [evaluation limits](docs/engineering.md#evaluation-limits) explain why known-group protection alone does not establish model generalization.
 
@@ -52,7 +54,7 @@ The audit demonstrates grouping and release decisions. Image decoding, duplicate
 
 At low tide, an observer counts three Common Sandpipers. A close view shows two; a wider view shows all three. LAMS keeps a **three-bird observation count** and **five image boxes**. Repeated views provide more evidence without creating more birds.
 
-[![Synthetic North Inlet Survey tour with three individually boxed sandpipers and the center bird selected.](assets/tour-preview.png)](docs/tour.md#species-review)
+[![Synthetic North Inlet Survey tour with three individually boxed sandpipers and the center bird selected.](assets/tour-preview.png)](https://niccolen.github.io/LADA-Showcase/#view-b)
 
 | Workflow | Decision to inspect |
 | --- | --- |
@@ -62,7 +64,9 @@ At low tide, an observer counts three Common Sandpipers. A close view shows two;
 | [Species review](docs/tour.md#species-review) | How count corrections, individual boxes and review history stay connected |
 | [Dataset releases](docs/engineering.md#dataset-releases) | Which scenes and crops qualify, and how earlier splits constrain a new release |
 
-Choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) for the offline tour. It uses local images and needs no account or server. The screens show recorded synthetic states, with an illustrated flock.
+[Start the 16-view tour](https://niccolen.github.io/LADA-Showcase/) or jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). The tour uses recorded screens with synthetic data and an illustrated flock. No sign-in is required.
+
+To explore offline, choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) beside the `assets` folder.
 
 ## Validation and scope
 

@@ -6,7 +6,11 @@ At East Pier, a team collects water samples and records shorebirds. Follow a gla
 
 [Schedule](#quotations-and-scheduling) · [Collect](#field-collection) · [Review results](#laboratory-review) · [Identify birds](#species-review) · [Prepare ML data](#dataset-preparation)
 
-For the interactive version, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside its assets folder. Choose any chapter or move through 16 views with **Next** and **Back**. On a keyboard, use the left and right arrows. **Full view** opens the complete screen with a zoom control.
+**[Launch the interactive tour](https://niccolen.github.io/LADA-Showcase/)**
+
+Choose any chapter or move through 16 views with **Next** and **Back**. On a keyboard, use the left and right arrows. **Full view** opens the complete screen with a zoom control.
+
+For offline use, extract the repository ZIP and open [LADA-Tour.html](../LADA-Tour.html) beside the `assets` folder.
 
 The screens show separate states of the LAMS interface with synthetic data. The tour switches between recorded views. It never saves a schedule, approves a result or runs a detector. The [five-page PDF](../LADA-Showcase.pdf) offers a shorter overview.
 
@@ -84,7 +88,7 @@ The [identification queue](../assets/identification-review.png) separates pendin
 
 ![Three individually boxed Common Sandpipers in the wider view, with Individual 2 selected.](../assets/targets-b2.png)
 
-Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). In the offline tour, select the birds directly in View B. These illustrations use prefilled annotations. A matching number in two unrelated images would be insufficient to establish identity.
+Inspect the same editor with [the left bird selected](../assets/targets-b1.png) or [the right bird selected](../assets/targets-b3.png). [Open View B](https://niccolen.github.io/LADA-Showcase/#view-b) to select the birds directly. These illustrations use prefilled annotations. A matching number in two unrelated images would be insufficient to establish identity.
 
 <details>
 <summary><strong>What if the field record says five?</strong></summary>
@@ -116,4 +120,4 @@ An evaluation cohort preserves the survey’s test groups across releases. The c
 
 </details>
 
-The [interactive split audit](../README.md#split-audit) uses a separate five-photo example. Change the evidence for one image and see how an identity link carries a release restriction across two encounters. The [Python example](../example/README.md) reproduces the decision from a CSV file.
+The [interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) uses a separate five-photo example. Change the evidence for one image and see how an identity link carries a release restriction across two encounters. The [Python example](../example/README.md) reproduces the decision from a CSV file.
