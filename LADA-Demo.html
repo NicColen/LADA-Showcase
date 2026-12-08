@@ -17,6 +17,7 @@ header .wrap{min-height:51px;font-size:.83rem}
 .brand{letter-spacing:.05em;font-weight:750;font-size:1.15rem}
 .brand span{border-left:1px solid #73a295;margin-left:15px;padding-left:15px;font-weight:400;letter-spacing:0;font-size:.88rem;color:#eff8f4}
 header .tag{color:#e0ede6}
+header .tag a{color:white;margin-left:14px;font-weight:600;text-underline-offset:3px}
 main{padding:25px 0 0}
 .eyebrow,thead th{font-weight:650;font-size:.73rem;letter-spacing:.085em;text-transform:uppercase}
 .eyebrow{color:var(--green)}
@@ -117,7 +118,7 @@ tr:first-child{border-top:1px solid #e7eee9}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">LADA<span>Ecological data</span></div><div class="tag">Offline demo · Synthetic data</div></div></header>
+<header><div class="wrap"><div class="brand">LADA<span>Ecological data</span></div><div class="tag">Synthetic data<a hidden id="tourLink" href="./">Product tour →</a></div></div></header>
 <main class="wrap">
 <p class="eyebrow">North Inlet Survey &nbsp; / &nbsp; ML datasets</p>
 <h1>Survey image split audit</h1>
@@ -163,11 +164,12 @@ tr:first-child{border-top:1px solid #e7eee9}
 <p>These probabilities describe independent random assignment. The audit above uses known relationships and a fixed test set.</p>
 </details>
 </main>
-<footer class="wrap"><span>LADA &nbsp; / &nbsp; Standalone split audit</span><span>Synthetic records · No network connection required</span></footer>
+<footer class="wrap"><span>LADA &nbsp; / &nbsp; Standalone split audit</span><span>Synthetic records · Calculations run in your browser</span></footer>
 <script>
 "use strict";
 
 const $ = id => document.getElementById(id);
+if (location.protocol === "https:" || location.protocol === "http:") $("tourLink").hidden = false;
 const label = key => ({test: "Test", train: "Train", validation: "Validation", HOLD: "Hold"})[key];
 const crossingRisk = size => 1 - (0.70 ** size + 2 * 0.15 ** size);
 const percent = fraction => (fraction * 100).toFixed(3) + "%";

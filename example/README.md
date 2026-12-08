@@ -16,7 +16,9 @@ A and B share an encounter. B and C share an individual. Together, A, B and C fo
 
 ## Run the audit
 
-On GitHub, open [LADA-Demo.html](../LADA-Demo.html), choose **Download raw file** and open the saved file in a browser, or run these commands from the repository root with Python 3.10 or newer. The example uses only the standard library.
+[Try the split audit in your browser](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html). For offline use, open [LADA-Demo.html](../LADA-Demo.html) on GitHub and choose **Download raw file**.
+
+To run the same audit in Python, use these commands from the repository root with Python 3.10 or newer. The example uses only the standard library.
 
 ```sh
 python example/encounters.py
