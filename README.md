@@ -8,6 +8,12 @@ This repository contains **synthetic product walkthroughs and a runnable Python 
 
 [Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
 
+## Quotation workflow for partners
+
+Follow a CNY 1,200 water-testing quotation from a capability spreadsheet to an issued client PDF. This English recording uses fictional prices in Chinese yuan. It shows imported methods and prices filling the form, a manager approving the quotation, and a salesperson editing the printable wording.
+
+[Watch the quotation workflow](https://niccolen.github.io/LADA-Showcase/quotation/) · [How LADA preserves a reviewed quotation](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html)
+
 ## Two ways to inspect the work
 
 | Focus | Engineering question | Evidence to explore |

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143f35">
+  <meta name="description" content="Watch the LADA quotation workflow on real application screens, from laboratory capability import to an approved quotation and printable PDF.">
+  <link rel="canonical" href="https://niccolen.github.io/LADA-Showcase/quotation/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LADA Partner Showcase">
+  <meta property="og:title" content="The quotation workflow · LADA">
+  <meta property="og:description" content="Follow a CNY 1,200 water-testing quotation from the laboratory’s price list to the issued PDF on real English LADA screens.">
+  <meta property="og:url" content="https://niccolen.github.io/LADA-Showcase/quotation/">
+  <meta property="og:image" content="https://niccolen.github.io/LADA-Showcase/quotation/share-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="From price list to issued PDF. The sample North Inlet Survey quotation shows a total of CNY 1,200.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Quotation workflow · LADA</title>
+  <link rel="stylesheet" href="player.css">
+  <script defer src="scenes.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tour">Skip to tour</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <span class="brand">LADA</span><span class="masthead-label">Partner showcase</span>
+      <a class="repository" href="https://github.com/NicColen/LADA-Showcase">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <h1>The quotation workflow</h1>
+      <p>Follow a CNY 1,200 water-testing quotation for North Inlet Survey, from the laboratory’s price list to the client PDF.</p>
+    </header>
+    <div class="layout" id="tour">
+      <section class="player" aria-label="Quotation screen replay">
+        <div class="stage">
+          <img id="frame" alt="" decoding="async">
+          <p id="image-error" role="status" hidden>This screen could not be loaded.</p>
+          <button id="enlarge" class="expand" type="button" title="Open the full-size screen" disabled><span aria-hidden="true">⤢</span> Enlarge</button>
+        </div>
+        <div class="transport" role="group" aria-label="Playback controls">
+          <button id="play" class="play" type="button" disabled><i aria-hidden="true"></i><span>Play tour</span></button>
+          <div class="step-nav">
+            <button id="previous" class="direction" aria-label="Previous step" title="Previous step" type="button" disabled>←</button>
+            <span id="step-number" class="number" aria-label="Step number"></span>
+            <button id="next" class="direction" aria-label="Next step" title="Next step" type="button" disabled>→</button>
+          </div>
+        </div>
+        <div id="progress" aria-hidden="true"><span></span></div>
+        <noscript>Enable JavaScript to play this tour.</noscript>
+      </section>
+      <div class="rail">
+        <section class="description" aria-labelledby="step-title">
+          <p id="active-chapter" class="eyebrow"></p>
+          <h2 id="step-title">Loading the tour…</h2>
+          <p id="caption"></p>
+          <a id="document" class="document" hidden></a>
+        </section>
+        <h2 id="chapters-title">Chapters</h2>
+        <nav id="chapters" aria-label="Tour chapters and steps"></nav>
+        <details id="engineering" hidden>
+          <summary>Engineering note</summary>
+          <p id="engineering-text"></p>
+        </details>
+      </div>
+    </div>
+    <footer><span>Recorded in the English LADA interface using fictional project data.</span><nav class="tour-links" aria-label="Tour resources"><a href="quotation-workflow.mp4" download>Download captioned video</a><a href="engineering.html">Engineering notes</a></nav></footer>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-top">
+      <h2 id="viewer-title">Full-size screen</h2>
+      <div class="viewer-actions">
+        <button id="zoom" type="button" aria-pressed="false">Actual size</button>
+        <button id="close-viewer" type="button" autofocus>Close</button>
+      </div>
+    </div>
+    <div id="viewer-scroll" tabindex="0" aria-label="Scrollable screen image"><img id="viewer-image" alt=""></div>
+  </dialog>
+  <p id="announce" class="sr-only" role="status" aria-atomic="true"></p>
+</body>
+</html>
