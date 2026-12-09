@@ -1,18 +1,17 @@
 # LADA · Environmental workflows and ML data integrity
 
-LADA is a Django and PostgreSQL application for environmental testing and ecological data. Its web interface, **LAMS**, connects sample collection, laboratory review, staff scheduling and reviewed wildlife images.
+LADA is a Django and PostgreSQL application for environmental testing and ecological data. Teams use its web interface, **LAMS**, to prepare client quotations, schedule staff, track samples, review laboratory results and curate wildlife images for machine learning.
 
-This repository contains **synthetic product walkthroughs and a runnable Python example of dataset split rules**. The operational application, original photographs and laboratory records remain private.
+**[Watch the main LAMS tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**  
+Follow the North Inlet Survey from staff scheduling and field collection through laboratory review to a reviewed image dataset.
 
-**[Watch the LAMS screen replay · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)** · **[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)**
+[Watch the partner quotation demo · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/)  
+See how methods and prices from a capability spreadsheet fill a fictional CNY 1,200 quotation. A manager approves it, then a salesperson edits the PDF draft and issues the client copy.  
+Demo address · <https://niccolen.github.io/LADA-Showcase/quotation/>
 
-[Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
+[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
 
-## Quotation workflow for partners
-
-Follow a CNY 1,200 water-testing quotation from a capability spreadsheet to an issued client PDF. This English recording uses fictional prices in Chinese yuan. It shows imported methods and prices filling the form, a manager approving the quotation, and a salesperson editing the printable wording.
-
-[Watch the quotation workflow](https://niccolen.github.io/LADA-Showcase/quotation/) · [How LADA preserves a reviewed quotation](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html)
+This repository contains synthetic product walkthroughs and a runnable Python example of dataset split rules. The operational application, original photographs and laboratory records remain private.
 
 ## Two ways to inspect the work
 
@@ -62,7 +61,7 @@ At low tide, an observer counts three Common Sandpipers. A close view shows two;
 
 | Workflow | Decision to inspect |
 | --- | --- |
-| [Quotations and scheduling](docs/tour.md#quotations-and-scheduling) | Whether approval still matches current inputs, and whether a proposed team booking conflicts |
+| [Quotation workflow](https://niccolen.github.io/LADA-Showcase/quotation/) · [Review and PDF issuance](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html) · [Scheduling](docs/tour.md#quotations-and-scheduling) | Whether approval still matches current inputs, and whether a proposed team booking conflicts |
 | [Workflow sequencing and analysis planning](docs/engineering.md#from-a-sampling-plan-to-analysis) | When downstream work becomes available and how generated plans preserve manual edits |
 | [Collection and laboratory review](docs/tour.md#collection-and-laboratory-review) | Which container reached the analyst and whether results and original records both passed review |
 | [Species review](docs/tour.md#species-review) | How count corrections, individual boxes and review history stay connected |
