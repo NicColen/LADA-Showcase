@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143f35">
+  <title>How LADA preserves a quotation | Engineering notes</title>
+  <link rel="stylesheet" href="player.css">
+  <style>
+    .notes {max-width: 49rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: #223b32;}
+    .notes h1 {max-width: 18ch; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -.045em; margin: 1.5rem 0 1rem;}
+    .notes h2 {font-size: clamp(1.3rem, 2.5vw, 1.65rem); letter-spacing: -.02em; margin: 0 0 .5rem;}
+    .notes p {max-width: 66ch; margin: 0; line-height: 1.65;}
+    .notes section {border-top: 1px solid #cfdbd3; padding: 1.4rem 0;}
+    .notes header {padding: 0 0 1.8rem;}
+    .notes a {color: #225748; text-underline-offset: .22em;}
+    .notes .example {margin-top: .75rem; font-variant-numeric: tabular-nums;}
+  </style>
+</head>
+<body>
+  <main class="notes">
+    <header>
+      <nav aria-label="Tour navigation"><a href="index.html">← Quotation tour</a></nav>
+      <h1>What exactly did the reviewer approve?</h1>
+      <p>A laboratory can change its price list after sending a quotation. A salesperson can also change how a project is described on the PDF. LADA treats those changes differently at each stage.</p>
+    </header>
+    <section>
+      <h2>Keep the method a customer was quoted</h2>
+      <p>The workbook describes the complete active catalogue. Before confirmation, staff can inspect additions, field changes and capabilities due for retirement. LADA checks the preview against the current catalogue and commits the changes together. When an existing quotation uses a capability, a catalogue update can create a new version and preserve the original reference.</p>
+    </section>
+    <section>
+      <h2>Show where the price came from</h2>
+      <p>Selecting a parameter narrows the method choices and can fill the preferred method and reference price. A method can supply a testing frequency. Compatible rows can carry over the location count. The salesperson can inspect those inputs, and the server recomputes the submitted total using decimal arithmetic.</p>
+      <p class="example">In the tour, two sites and three rounds give six tests per parameter. Six pH tests at CNY 80 and six conductivity tests at CNY 120 give <strong>CNY 1,200</strong>. The capability workbook, pricing rules and issued PDF in this edition use Chinese yuan.</p>
+    </section>
+    <section>
+      <h2>Bind a decision to its commercial terms</h2>
+      <p>LADA checks both the revision and a fingerprint of the quotation, including its line items, selected methods and prices. After a commercial change, the earlier approval cannot authorize printing or conversion to a contract. That check also runs on the server when someone requests the output.</p>
+    </section>
+    <section>
+      <h2>Issue the document the reviewer can see</h2>
+      <p>The print editor stores private wording and layout changes separately from the agreed amounts. It renders an actual PDF for preview. Issuing an edition archives those same bytes, so a later download reproduces that edition even after the draft or the generator changes. Repeating the issue request does not create a second edition.</p>
+    </section>
+  </main>
+</body>
+</html>
