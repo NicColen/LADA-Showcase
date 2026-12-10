@@ -11,7 +11,21 @@
   const stepLink = document.querySelector("#step-link");
   const play = document.querySelector("#play-pause");
   const status = document.querySelector("#video-error");
-  const legacyChapters = { capabilities: "capabilities", quotation: "create-quotation", review: "approve-quotation", pdf: "pdf-draft" };
+  const legacyChapters = {
+    "quotation": "project-brief",
+    "review": "approve-quotation",
+    "pdf": "pdf-draft",
+    "import-workbook": "capabilities",
+    "inspect-catalogue": "capabilities",
+    "submit-catalogue": "capabilities",
+    "create-quotation": "project-brief",
+    "set-quantity": "select-capability",
+    "review-pricing": "inherit-fields",
+    "submit-quotation": "fees-total",
+    "edit-wording": "pdf-draft",
+    "preview": "pdf-draft",
+    "complete": "issue"
+  };
   let active = -1;
   let pendingChapter = null;
 
@@ -74,8 +88,9 @@
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); }
     catch { return; }
-    if (id.includes("/")) id = legacyChapters[id.split("/")[0]] || id;
-    const chapter = chapters.find(item => item.id === id);
+    const section = id.split("/")[0];
+    const destination = legacyChapters[section] || section;
+    const chapter = chapters.find(item => item.id === destination);
     if (chapter) seek(chapter);
   }
 
@@ -86,7 +101,7 @@
 
   function mediaReady() {
     if (Number.isFinite(video.duration)) {
-      document.querySelector("#video-duration").textContent = `${timeLabel(video.duration)} · English`;
+      document.querySelector("#video-duration").textContent = `${timeLabel(Math.round(video.duration))} · English`;
     }
     status.hidden = true;
     document.querySelector("#transport").hidden = false;

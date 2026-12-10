@@ -1,5 +1,6 @@
 // Pass the staged quotation/index.html to check exactly what Pages will publish.
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const { fileURLToPath, pathToFileURL } = require("node:url");
@@ -29,7 +30,9 @@ async function verifyAssets(page) {
     const poster = new Image();
     poster.src = video.getAttribute("poster");
     await poster.decode();
-    if (!poster.naturalWidth || !poster.naturalHeight) throw new Error("The video poster is empty");
+    if (poster.naturalWidth !== video.videoWidth || poster.naturalHeight !== video.videoHeight) {
+      throw new Error("The poster must match the native dimensions of the tour");
+    }
     const shareImage = document.querySelector('meta[property="og:image"]').content;
     const canonical = document.querySelector('link[rel="canonical"]').href;
     if (!shareImage.startsWith(canonical) || shareImage.slice(canonical.length) !== video.getAttribute("poster")) {
@@ -49,7 +52,12 @@ async function verifyAssets(page) {
     assert.equal(asset.protocol, "file:", "The video and sample document are available offline");
     const bytes = readFileSync(fileURLToPath(asset));
     assert.ok(bytes.length > 100, `Empty supporting file: ${path}`);
-    if (/\.pdf$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 0, 5), "%PDF-");
+    if (path === assets.pdf) {
+      // Match the edition downloaded from issue history, including its letterhead and charges.
+      assert.equal(createHash("sha256").update(bytes).digest("hex"),
+        "04d80a090fed3e87f18435d0f08fc57dcf901b621f515bf834a31a54ebe0c23d",
+        "The downloadable PDF matches the issued copy with the custom sediment test and assessment report");
+    }
     if (/\.mp4$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
   }
 }
@@ -80,8 +88,10 @@ async function exerciseTour(browser, width) {
     const chapters = await page.evaluate(() => window.quotationVideo.chapters);
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
     assert.equal(await page.evaluate(() => window.quotationVideo.currency), "USD");
-    assert.equal(await page.evaluate(() => window.quotationVideo.total), "1350.00");
-    assert.ok(chapters.length >= 16, "The recording covers the detailed import-to-PDF workflow");
+    assert.equal(await page.evaluate(() => window.quotationVideo.total), "3080.00");
+    const workflow = ["capabilities", "approve-catalogue", "project-brief", "select-capability", "inherit-fields",
+      "survey-scope", "custom-row", "fees-total", "approve-quotation", "pdf-draft", "issue"];
+    assert.deepEqual(chapters.map(chapter => chapter.id), workflow, "Each demonstrated decision has a chapter");
     assert.equal(new Set(chapters.map(chapter => chapter.id)).size, chapters.length);
     for (let index = 0; index < chapters.length; index += 1) {
       const chapter = chapters[index];
@@ -95,8 +105,13 @@ async function exerciseTour(browser, width) {
       autoplay: element.autoplay, paused: element.paused, controls: element.controls,
       playsInline: element.playsInline,
     }));
-    assert.ok(metadata.width >= 1280 && metadata.height >= 720, "The recording has readable HD source frames");
+    assert.deepEqual([metadata.width, metadata.height], [1440, 1020]);
+    assert.ok(Math.abs(metadata.duration - 298.12) < 0.02, "The player contains the approved 4:58 tour");
     assert.ok(metadata.duration > chapters.at(-1).seconds + 1, "The final chapter is inside the video");
+    const playerBox = await video.boundingBox();
+    const nativeRatio = metadata.width / metadata.height;
+    assert.ok(Math.abs(playerBox.width / playerBox.height - nativeRatio) < 0.02,
+      "The embedded player preserves the native video proportions");
     assert.equal(metadata.autoplay, false);
     assert.equal(metadata.paused, true, "The viewer chooses when playback starts");
     assert.equal(metadata.controls, true, "Native seeking, volume and fullscreen controls are available");
@@ -131,9 +146,13 @@ async function exerciseTour(browser, width) {
     await seekReached(page, target);
 
     // Existing links to the old chapter player still reach the corresponding video section.
-    await page.goto(`${url}#pdf/1`);
-    await ready(page);
-    await seekReached(page, chapters.find(chapter => chapter.id === "pdf-draft"));
+    for (const [shared, current] of [["pdf/1", "pdf-draft"], ["quotation/1", "project-brief"],
+      ["create-quotation", "project-brief"],
+      ["review-pricing", "inherit-fields"], ["complete", "issue"]]) {
+      await page.goto(`${url}#${shared}`);
+      await ready(page);
+      await seekReached(page, chapters.find(chapter => chapter.id === current));
+    }
 
     if (!mobile) {
       const keyboardTarget = chapters[2];
@@ -178,7 +197,7 @@ async function exerciseTour(browser, width) {
     await page.getByRole("link", { name: "Engineering notes", exact: true }).click();
     assert.match(new URL(page.url()).pathname, /\/engineering\.html$/);
     assert.ok(await page.getByRole("heading", { level: 1 }).isVisible());
-    assert.match(await page.locator("main").innerText(), /USD 1,350/);
+    assert.match(await page.locator("main").innerText(), /USD 3,080/);
     await page.getByRole("link", { name: /Quotation tour/ }).click();
     await ready(page);
     assert.deepEqual(errors, []);
