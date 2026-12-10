@@ -2,9 +2,11 @@
 
 # Keep related images together as a dataset changes
 
-**Focus: ML data engineering.** A second photograph of the same bird can cross a train/test boundary even when its filename and encounter differ. LADA connects recorded relationships and checks new evidence against earlier release decisions.
+A bird can appear in several photographs from the same survey. Those related views need to stay connected when images are divided between training and evaluation. LADA checks recorded relationships and earlier dataset decisions as new evidence arrives.
 
-[Try the interactive audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Run the Python example](../../example/README.md) · [Inspect the implementation](../../example/encounters.py)
+**[▶ Watch image review and dataset preparation](https://niccolen.github.io/LADA-Showcase/#view-b)** in the North Inlet Survey. The scenes show the same three birds across two views and then follow the evidence into dataset preparation. A dedicated ML video tour is planned for later.
+
+[Try the interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) without installing anything. For a technical review, [run the Python example](../../example/README.md) or [inspect the implementation](../../example/encounters.py).
 
 ## Start with one decision
 

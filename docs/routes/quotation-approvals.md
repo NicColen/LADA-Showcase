@@ -2,9 +2,11 @@
 
 # Carry reviewed terms through to an issued document
 
-**Focus: business systems and application engineering.** A laboratory's capabilities and prices can change while quotations and PDF drafts are being prepared. This route follows the relationship between catalogue data, a manager's approval and the document issued to a client.
+A laboratory's capabilities and prices can change while quotations and PDF drafts are being prepared. Follow the process from importing the available tests and prices to obtaining a manager's approval and issuing the client document.
 
-[Watch the quotation demo · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/) · [Read the engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html)
+**[▶ Watch the quotation tour · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
+
+The currently published tour uses a fictional CNY quotation. An English USD edition is being prepared; this link will continue to show the current tour until the replacement has been reviewed. [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html) provide additional detail.
 
 ## Follow one quotation
 
