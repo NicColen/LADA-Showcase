@@ -81,7 +81,9 @@ async function exerciseTour(browser, width) {
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
     assert.equal(await page.evaluate(() => window.quotationVideo.currency), "USD");
     assert.equal(await page.evaluate(() => window.quotationVideo.total), "1350.00");
-    assert.ok(chapters.length >= 16, "The recording covers the detailed import-to-PDF workflow");
+    const workflow = ["capabilities", "approve-catalogue", "select-capability", "inherit-fields",
+      "fees-total", "approve-quotation", "pdf-draft", "issue"];
+    assert.deepEqual(chapters.map(chapter => chapter.id), workflow, "Each demonstrated decision has a chapter");
     assert.equal(new Set(chapters.map(chapter => chapter.id)).size, chapters.length);
     for (let index = 0; index < chapters.length; index += 1) {
       const chapter = chapters[index];
@@ -97,6 +99,10 @@ async function exerciseTour(browser, width) {
     }));
     assert.ok(metadata.width >= 1280 && metadata.height >= 720, "The recording has readable HD source frames");
     assert.ok(metadata.duration > chapters.at(-1).seconds + 1, "The final chapter is inside the video");
+    const playerBox = await video.boundingBox();
+    const nativeRatio = metadata.width / metadata.height;
+    assert.ok(Math.abs(playerBox.width / playerBox.height - nativeRatio) < 0.02,
+      "The embedded player preserves the native video proportions");
     assert.equal(metadata.autoplay, false);
     assert.equal(metadata.paused, true, "The viewer chooses when playback starts");
     assert.equal(metadata.controls, true, "Native seeking, volume and fullscreen controls are available");
@@ -131,9 +137,12 @@ async function exerciseTour(browser, width) {
     await seekReached(page, target);
 
     // Existing links to the old chapter player still reach the corresponding video section.
-    await page.goto(`${url}#pdf/1`);
-    await ready(page);
-    await seekReached(page, chapters.find(chapter => chapter.id === "pdf-draft"));
+    for (const [shared, current] of [["pdf/1", "pdf-draft"], ["create-quotation", "select-capability"],
+      ["review-pricing", "inherit-fields"], ["complete", "issue"]]) {
+      await page.goto(`${url}#${shared}`);
+      await ready(page);
+      await seekReached(page, chapters.find(chapter => chapter.id === current));
+    }
 
     if (!mobile) {
       const keyboardTarget = chapters[2];
