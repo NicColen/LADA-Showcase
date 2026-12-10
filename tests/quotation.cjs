@@ -154,8 +154,9 @@ async function exerciseTour(browser, width) {
     }, before);
     assert.equal(await page.locator("#play-pause").innerText(), "Pause video");
     await activate("#play-pause");
-    assert.equal(await video.evaluate(element => element.paused), true);
-    assert.equal(await page.locator("#play-pause").innerText(), "Play video");
+    // Media properties change before their queued pause/ended events update the controls.
+    await page.waitForFunction(() => document.querySelector("#quotation-video").paused &&
+      document.querySelector("#play-pause").textContent === "Play video");
 
     // Seeking with the native timeline also updates the active chapter and description.
     await video.evaluate((element, seconds) => { element.currentTime = seconds; }, target.seconds);
@@ -163,8 +164,8 @@ async function exerciseTour(browser, width) {
     if (!mobile) {
       await video.evaluate(element => { element.currentTime = element.duration - 0.2; });
       await activate("#play-pause");
-      await page.waitForFunction(() => document.querySelector("#quotation-video").ended);
-      assert.equal(await page.locator("#play-pause").innerText(), "Replay video");
+      await page.waitForFunction(() => document.querySelector("#quotation-video").ended &&
+        document.querySelector("#play-pause").textContent === "Replay video");
       await activate("#play-pause");
       await page.waitForFunction(() => {
         const element = document.querySelector("#quotation-video");
