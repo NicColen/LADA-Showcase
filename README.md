@@ -17,7 +17,7 @@ Each route explores a different part of the same LADA application. Start with a 
 | --- | --- | --- |
 | **1 · ML dataset integrity** | **[Watch image review and dataset scenes](https://niccolen.github.io/LADA-Showcase/#view-b)** in the North Inlet tour · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) | How repeated views of the same birds stay connected when preparing datasets. A dedicated ML video tour is planned for later. |
 | **2 · Reliable laboratory workflows** | **[Watch the current collection and laboratory scenes](https://niccolen.github.io/LADA-Showcase/#selected)** · **[Full workflow tour: planned](docs/plans/laboratory-showcase.md)** | The current survey covers selected handoffs. The full tour will follow scheduling, locations, samples and containers through the analysis workbench and submissions, after the interface refurbishment. |
-| **3 · Quotation and approval automation** | **[▶ Watch the quotation tour · 2 min 35 s](https://niccolen.github.io/LADA-Showcase/quotation/)** | From capability and unit-price import to a manager's approval and an issued PDF. The English USD example follows a fictional USD 1,350 quotation. |
+| **3 · Quotation and approval automation** | **[▶ Watch the quotation tour · 2 min 55 s](https://niccolen.github.io/LADA-Showcase/quotation/)** | From capability and unit-price import to a manager's approval and an issued PDF. The English USD example follows a fictional USD 1,350 quotation. |
 
 [ML case study](docs/routes/ml-data-integrity.md) · [Laboratory case study](docs/routes/laboratory-workflows.md) · [Quotation case study](docs/routes/quotation-approvals.md)
 
@@ -33,7 +33,7 @@ A dedicated walkthrough will follow the interface refurbishment. The [storyboard
 
 [Watch the quotation tour](https://niccolen.github.io/LADA-Showcase/quotation/). Methods and prices from a capability spreadsheet fill a fictional USD 1,350 quotation, including a USD 150 reporting fee. A manager approves it, then a salesperson edits the PDF draft and issues the client copy.
 
-Watch the first test fill from the approved catalogue, then see the second test inherit the survey locations. The [quotation case study](docs/routes/quotation-approvals.md) explains how the approval and the issued PDF stay tied to the agreed terms.
+The tour follows the project brief into the pricing table, where the approved method fills the first row and a second test inherits the survey locations. The [quotation case study](docs/routes/quotation-approvals.md) explains how the approval and the issued PDF stay tied to the agreed terms.
 
 ## Follow the application workflow
 

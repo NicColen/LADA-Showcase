@@ -4,51 +4,57 @@ window.quotationVideo = {
   "chapters": [
     {
       "id": "capabilities",
-      "seconds": 0,
       "title": "Propose the workbook",
-      "body": "Alex compares two Coastal water methods and their USD prices, then submits the proposed catalogue."
+      "body": "Alex previews the two coastal-water tests, checks their USD prices and submits the workbook for review.",
+      "seconds": 0
     },
     {
       "id": "approve-catalogue",
-      "seconds": 21.92,
       "title": "Release the catalogue",
-      "body": "Morgan reviews the proposed methods. Approval makes them available to the quotation form."
+      "body": "Morgan checks the proposed capabilities and releases the methods and prices for quotation use.",
+      "seconds": 19.8
+    },
+    {
+      "id": "project-brief",
+      "title": "Set up the quotation",
+      "body": "Enter the client contact, read the project scope and set the contract start date before choosing tests.",
+      "seconds": 31
     },
     {
       "id": "select-capability",
-      "seconds": 33.72,
       "title": "Price the first test",
-      "body": "Selecting pH fills its method, USD 80 price and three-round frequency. Two locations produce six tests and a USD 480 subtotal."
+      "body": "The table offers catalogue and custom items. Selecting pH fills its method, unit price and frequency. Two sites produce six tests.",
+      "seconds": 53.08
     },
     {
       "id": "inherit-fields",
-      "seconds": 53.64,
       "title": "Add a related test",
-      "body": "The conductivity row inherits the two locations. Its approved method supplies the USD 120 price, producing a USD 720 subtotal."
+      "body": "The next row starts with the same category. Selecting conductivity brings its own USD price and carries over the two sites.",
+      "seconds": 81.76
     },
     {
       "id": "fees-total",
-      "seconds": 73.48,
       "title": "Reconcile and submit",
-      "body": "The tests total USD 1,200. Alex adds a USD 150 reporting fee and submits the USD 1,350 quotation."
+      "body": "Apply one reporting fee, check the USD 1,350 total and submit the saved quotation to Morgan.",
+      "seconds": 98.88
     },
     {
       "id": "approve-quotation",
-      "seconds": 89.04,
       "title": "Approve the terms",
-      "body": "Morgan opens the submitted quotation and approves the recorded terms. The decision enables the print editor."
+      "body": "Morgan checks the submitted USD 1,350 total and approves the quotation for issue.",
+      "seconds": 116
     },
     {
       "id": "pdf-draft",
-      "seconds": 107.88,
       "title": "Edit the PDF wording",
-      "body": "Alex selects the title on the preview and saves a private wording draft. The English Edited marker identifies the revised field."
+      "body": "Select the title on the PDF, edit its linked wording field, check the revised preview and save a private print draft.",
+      "seconds": 131.4
     },
     {
       "id": "issue",
-      "seconds": 133.64,
       "title": "Issue the client PDF",
-      "body": "The ready preview becomes an archived PDF. The client copy shows the revised title and the reviewed USD 1,350 total."
+      "body": "Issue the ready preview, reopen the archived edition and verify its revised title, test lines and final USD total.",
+      "seconds": 154.12
     }
   ]
 };

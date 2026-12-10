@@ -30,6 +30,9 @@ async function verifyAssets(page) {
     poster.src = video.getAttribute("poster");
     await poster.decode();
     if (!poster.naturalWidth || !poster.naturalHeight) throw new Error("The video poster is empty");
+    if (poster.naturalWidth * video.videoHeight !== poster.naturalHeight * video.videoWidth) {
+      throw new Error("The poster and video must fit the same player frame");
+    }
     const shareImage = document.querySelector('meta[property="og:image"]').content;
     const canonical = document.querySelector('link[rel="canonical"]').href;
     if (!shareImage.startsWith(canonical) || shareImage.slice(canonical.length) !== video.getAttribute("poster")) {
@@ -81,7 +84,7 @@ async function exerciseTour(browser, width) {
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
     assert.equal(await page.evaluate(() => window.quotationVideo.currency), "USD");
     assert.equal(await page.evaluate(() => window.quotationVideo.total), "1350.00");
-    const workflow = ["capabilities", "approve-catalogue", "select-capability", "inherit-fields",
+    const workflow = ["capabilities", "approve-catalogue", "project-brief", "select-capability", "inherit-fields",
       "fees-total", "approve-quotation", "pdf-draft", "issue"];
     assert.deepEqual(chapters.map(chapter => chapter.id), workflow, "Each demonstrated decision has a chapter");
     assert.equal(new Set(chapters.map(chapter => chapter.id)).size, chapters.length);
@@ -137,7 +140,8 @@ async function exerciseTour(browser, width) {
     await seekReached(page, target);
 
     // Existing links to the old chapter player still reach the corresponding video section.
-    for (const [shared, current] of [["pdf/1", "pdf-draft"], ["create-quotation", "select-capability"],
+    for (const [shared, current] of [["pdf/1", "pdf-draft"], ["quotation/1", "project-brief"],
+      ["create-quotation", "project-brief"],
       ["review-pricing", "inherit-fields"], ["complete", "issue"]]) {
       await page.goto(`${url}#${shared}`);
       await ready(page);

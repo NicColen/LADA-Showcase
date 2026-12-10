@@ -12,13 +12,13 @@
   const play = document.querySelector("#play-pause");
   const status = document.querySelector("#video-error");
   const legacyChapters = {
-    "quotation": "select-capability",
+    "quotation": "project-brief",
     "review": "approve-quotation",
     "pdf": "pdf-draft",
     "import-workbook": "capabilities",
     "inspect-catalogue": "capabilities",
     "submit-catalogue": "capabilities",
-    "create-quotation": "select-capability",
+    "create-quotation": "project-brief",
     "set-quantity": "select-capability",
     "review-pricing": "inherit-fields",
     "submit-quotation": "fees-total",

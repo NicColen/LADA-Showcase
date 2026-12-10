@@ -49,12 +49,14 @@ The probability calculation in the example assumes independent random split assi
 
 [Inspect the algorithm](../example/encounters.py) · [Read the engineering notes](engineering.md) · [Explore the survey](tour.md)
 
-## English USD quotation recording
+## English USD quotation replay
 
-This 2 min 35 s tour uses eight chapters of real application recordings made with fictional names, catalogue prices and quotation records. The 1440 × 1024 video runs at 25 frames per second. Each shot follows the visible pointer acting on the interface. A separate caption area leaves form controls and PDF amounts unobstructed.
+The nine-chapter, 1440 × 900 replay uses captures of the English LADA interface with a fictional client, staff and prices. An animated pointer and camera trace a path across the captured screens. The quotation sequence opens with the project brief before moving into test selection and inherited quantities.
 
 The workbook preview shows pH and conductivity at their own USD prices. On the quotation form, six pH tests at USD 80 and six conductivity tests at USD 120 produce USD 1,200 in testing. The saved quotation records USD 1,350 after the reporting fee. Approval opens the document editor. The PDF sequence uses the English **Edited** label from application revision `71a3693` and follows a title change through to the archived two-page PDF.
 
-The [issued sample PDF](../quotation/north-inlet-quotation-usd.pdf) is the archived edition shown at the end of the tour. Its SHA-256 digest is `a041356a531624a0dbf8295c7d41b863ff7176df4f47a0d26543271d9f1f4cee`.
+The fictional salesperson has permission to add custom quotation items. On application revision `71a3693`, the **Add custom item** control appeared in English and Chinese when the profile had that permission. At desktop and phone widths, the button added an editable test row.
+
+The [issued sample PDF](../quotation/north-inlet-quotation-usd.pdf) is the archived client edition shown in the closing pan. Its bytes match the ready preview and history download. Its SHA-256 digest is `8131f08db46d3610576d5c6ac73af2f78781433d20f78b57b359c1f36923d0a9`.
 
 The [recording plan](plans/quotation-workflow.md) identifies the evidence in each chapter. The [public player checks](../tests/quotation.cjs) exercise each chapter, older shared links, keyboard and touch navigation, video decoding and desktop and phone layout.

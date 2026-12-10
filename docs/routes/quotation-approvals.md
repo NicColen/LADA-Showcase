@@ -4,18 +4,19 @@
 
 A laboratory's capabilities and prices can change while quotations and PDF drafts are being prepared. Follow the process from importing the available tests and prices to obtaining a manager's approval and issuing the client document.
 
-**[▶ Watch the quotation tour · 2 min 35 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
+**[▶ Watch the quotation tour · 2 min 55 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
 
-Eight chapters follow a fictional USD 1,350 quotation. On English application screens, watch an approved method populate the form, a new test inherit the location count and an edited title appear on the issued document. [Recording plan](../plans/quotation-workflow.md) · [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html)
+Nine chapters follow a fictional USD 1,350 quotation. Watch the project brief take shape, a second test inherit the location count and an edited title appear on the issued document. [Recording plan](../plans/quotation-workflow.md) · [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html)
 
 ## Follow one quotation
 
 1. Inspect a capability spreadsheet and its proposed catalogue changes.
-2. Select pH to fill its method, USD 80 price and three-round frequency. Enter two locations, then add conductivity. Its row inherits the two locations and draws its own USD 120 price from the catalogue. Six tests of each type total USD 1,200. A USD 150 reporting fee brings the quotation to USD 1,350.
-3. Submit the quotation for a manager's review and approval.
-4. Edit the PDF draft's wording, preview it and issue the client copy.
+2. Enter the client contact and contract start date. Follow the project brief into the test table, where Alex opens and removes a custom item.
+3. Select pH to fill its method, USD 80 price and three-round frequency. Enter two locations, then add conductivity. Its row inherits the two locations and draws its own USD 120 price from the catalogue. Six tests of each type total USD 1,200. A USD 150 reporting fee brings the quotation to USD 1,350.
+4. Submit the quotation for a manager's review and approval.
+5. Edit the PDF draft's wording, preview it and issue the client copy.
 
-The demo uses synthetic records and captured interface states. It does not issue a real quotation or connect to a live customer account.
+The replay uses screens captured from LADA with fictional records. An animated pointer and camera guide viewers through the form.
 
 ## Inspect the engineering
 
