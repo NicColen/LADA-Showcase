@@ -48,3 +48,15 @@ The [tour](tour.md) switches between recorded states using synthetic records and
 The probability calculation in the example assumes independent random split assignment. It is not a measured leakage rate or model result. Grouping can enforce known relationships while leaving unknown identities, recurring backgrounds and site correlations unresolved. The [evaluation limits](engineering.md#evaluation-limits) explain what a broader study would need to investigate.
 
 [Inspect the algorithm](../example/encounters.py) · [Read the engineering notes](engineering.md) · [Explore the survey](tour.md)
+
+## English USD quotation recording
+
+The quotation movie was recorded on 10 December 2026 from application revision `65d0aaa` with English quotation-editor localization fixes applied. It follows real operations in an isolated environment with fictional people, projects and independently entered USD prices. The 6 min 7 s video retains continuous application frames at 1920 × 1080 and 25 frames per second; pointer highlights, camera motion and captions make those operations easier to follow.
+
+The recorded workflow includes capability import and manager catalogue approval, quotation drafting and review, wording edits, both PDF preview pages, issuance and issued-document history. State checks after recording confirmed a current manager approval, a USD 1,350 total, one issued edition, and byte-for-byte equality between the final preview and issued PDF. The issued English PDF has two pages.
+
+A capture guard checked visible interface text, input values, selected options and CSS-generated labels at 83 checkpoints. It reported no Chinese text in those inspected surfaces; a separate scan of the PDF text also passed. The quotation editor's **Edited** badge was checked in English at desktop (1440 pixels) and mobile (390 pixels), with no horizontal overflow in either view. The guard's own checks confirmed detection of CSS-generated labels, input values, newly visible text and selected options, while ignoring hidden, offscreen and clipped text and unselected options. These checks describe the recorded path and inspected states, rather than every screen in LADA.
+
+A separate integration preflight exercised 16 application HTTP steps, including repeat issuance without a duplicate edition. Its business changes were rolled back. These checks concern this synthetic quotation workflow; they do not establish production usage or model performance.
+
+The public [video player checks](../tests/quotation.cjs) cover media loading, chapter seeking, play/pause, deep links and desktop/mobile layout. Video playback checks remain separate from the private application's business-state checks.

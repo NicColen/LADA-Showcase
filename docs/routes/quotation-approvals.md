@@ -4,14 +4,14 @@
 
 A laboratory's capabilities and prices can change while quotations and PDF drafts are being prepared. Follow the process from importing the available tests and prices to obtaining a manager's approval and issuing the client document.
 
-**[▶ Watch the quotation tour · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
+**[▶ Watch the quotation tour · 6 min 7 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
 
-The currently published tour uses a fictional CNY quotation. An English USD edition is being prepared; this link will continue to show the current tour until the replacement has been reviewed. [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html) provide additional detail.
+The tour records a fictional USD 1,350 quotation through real application operations, with a moving pointer, focused zooms and on-screen explanations. [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html) provide additional detail.
 
 ## Follow one quotation
 
 1. Inspect a capability spreadsheet and its proposed catalogue changes.
-2. Select methods and reference prices for a fictional survey. Two sites and three rounds produce six tests per parameter: six at CNY 80 and six at CNY 120 total CNY 1,200.
+2. Select methods and reference prices for a fictional survey. Two sites and three rounds produce six tests per parameter: six at USD 80 and six at USD 120 total USD 1,200. A USD 150 reporting fee brings the quotation to USD 1,350.
 3. Submit the quotation for a manager's review and approval.
 4. Edit the PDF draft's wording, preview it and issue the client copy.
 

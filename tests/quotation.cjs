@@ -1,4 +1,4 @@
-// Pass the staged quotation/index.html to exercise exactly what Pages will publish.
+// Pass the staged quotation/index.html to check exactly what Pages will publish.
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
@@ -7,37 +7,48 @@ const { chromium } = require("playwright-core");
 
 const url = pathToFileURL(resolve(process.argv[2] || "quotation/index.html")).href;
 
-async function verifyAssets(page) {
-  const paths = await page.evaluate(async () => {
-    const images = new Set();
-    const documents = new Set();
-    for (const chapter of window.quotationTour) {
-      for (const step of chapter.steps) {
-        images.add(step.image);
-        for (const frame of step.frames || []) images.add(frame.image);
-        if (step.document) documents.add(step.document.href);
-      }
-    }
-    for (const link of document.querySelectorAll("a[download]")) {
-      documents.add(link.getAttribute("href"));
-    }
-    const shareImage = new URL(document.querySelector('meta[property="og:image"]').content);
-    const canonical = document.querySelector('link[rel="canonical"]').href;
-    if (!shareImage.href.startsWith(canonical)) throw new Error("Expected a quotation-specific sharing image");
-    images.add(shareImage.href.slice(canonical.length));
-    for (const src of images) {
-      const image = new Image();
-      image.src = src;
-      await image.decode();
-      if (!image.naturalWidth || !image.naturalHeight) throw new Error("Empty frame: " + src);
-    }
-    return Array.from(documents);
+async function ready(page) {
+  await page.waitForFunction(() => {
+    const video = document.querySelector("#quotation-video");
+    return window.quotationVideo?.chapters.length && video?.readyState >= 1 &&
+      Number.isFinite(video.duration) && !document.querySelector("#transport").hidden;
   });
-  for (const path of paths) {
+}
+
+async function seekReached(page, chapter) {
+  await page.waitForFunction(({ seconds, id }) => {
+    const video = document.querySelector("#quotation-video");
+    return !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - seconds) < 0.2 &&
+      document.querySelector(`#chapters button[data-chapter="${id}"]`)?.getAttribute("aria-current") === "step";
+  }, chapter);
+}
+
+async function verifyAssets(page) {
+  const assets = await page.evaluate(async () => {
+    const video = document.querySelector("#quotation-video");
+    const poster = new Image();
+    poster.src = video.getAttribute("poster");
+    await poster.decode();
+    if (!poster.naturalWidth || !poster.naturalHeight) throw new Error("The video poster is empty");
+    const shareImage = document.querySelector('meta[property="og:image"]').content;
+    const canonical = document.querySelector('link[rel="canonical"]').href;
+    if (!shareImage.startsWith(canonical) || shareImage.slice(canonical.length) !== video.getAttribute("poster")) {
+      throw new Error("The sharing image must match the USD video poster");
+    }
+    return {
+      video: video.querySelector("source").getAttribute("src"),
+      pdf: document.querySelector("a.document").getAttribute("href"),
+      poster: video.getAttribute("poster"),
+      downloads: [...document.querySelectorAll("a[download]")].map(link => link.getAttribute("href")),
+    };
+  });
+  assert.equal(assets.video, "quotation-usd-english.mp4");
+  assert.equal(assets.pdf, "north-inlet-quotation-usd.pdf");
+  for (const path of new Set([assets.video, assets.pdf, assets.poster, ...assets.downloads])) {
     const asset = new URL(path, url);
-    assert.equal(asset.protocol, "file:", "Downloadable evidence is available offline");
+    assert.equal(asset.protocol, "file:", "The video and sample document are available offline");
     const bytes = readFileSync(fileURLToPath(asset));
-    assert.ok(bytes.length, `Empty supporting file: ${path}`);
+    assert.ok(bytes.length > 100, `Empty supporting file: ${path}`);
     if (/\.pdf$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 0, 5), "%PDF-");
     if (/\.mp4$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
   }
@@ -55,83 +66,122 @@ async function exerciseTour(browser, width) {
   });
   try {
     const page = await context.newPage();
-    page.setDefaultTimeout(7000);
+    page.setDefaultTimeout(12000);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    page.on("requestfailed", request => errors.push(request.url()));
+    page.on("requestfailed", request => {
+      // Navigating away from a media stream may cancel an outstanding read.
+      if (request.failure()?.errorText !== "net::ERR_ABORTED") errors.push(`${request.url()}: ${request.failure()?.errorText}`);
+    });
     await page.goto(url);
-
+    await ready(page);
     const activate = selector => mobile ? page.locator(selector).tap() : page.locator(selector).click();
-    const play = page.locator("#play");
-    await page.waitForFunction(() => document.querySelector("#frame")?.naturalWidth > 0);
-    assert.match(await page.locator("html").getAttribute("lang"), /^en\b/);
-    if (!mobile) await verifyAssets(page);
+    const video = page.locator("#quotation-video");
+    const chapters = await page.evaluate(() => window.quotationVideo.chapters);
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    assert.equal(await page.evaluate(() => window.quotationVideo.currency), "USD");
+    assert.equal(await page.evaluate(() => window.quotationVideo.total), "1350.00");
+    assert.ok(chapters.length >= 16, "The recording covers the detailed import-to-PDF workflow");
+    assert.equal(new Set(chapters.map(chapter => chapter.id)).size, chapters.length);
+    for (let index = 0; index < chapters.length; index += 1) {
+      const chapter = chapters[index];
+      assert.match(chapter.id, /^[a-z][a-z0-9-]+$/);
+      assert.ok(chapter.title.trim() && chapter.body.trim());
+      assert.ok(Number.isFinite(chapter.seconds) && chapter.seconds >= 0);
+      if (index) assert.ok(chapter.seconds > chapters[index - 1].seconds, "Chapter times follow the recording order");
+    }
+    const metadata = await video.evaluate(element => ({
+      width: element.videoWidth, height: element.videoHeight, duration: element.duration,
+      autoplay: element.autoplay, paused: element.paused, controls: element.controls,
+      playsInline: element.playsInline,
+    }));
+    assert.ok(metadata.width >= 1280 && metadata.height >= 720, "The recording has readable HD source frames");
+    assert.ok(metadata.duration > chapters.at(-1).seconds + 1, "The final chapter is inside the video");
+    assert.equal(metadata.autoplay, false);
+    assert.equal(metadata.paused, true, "The viewer chooses when playback starts");
+    assert.equal(metadata.controls, true, "Native seeking, volume and fullscreen controls are available");
+    assert.equal(metadata.playsInline, true);
     assert.equal(await page.evaluate(() => innerWidth), width);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true,
       `Horizontal overflow at ${width}px`);
+    assert.equal(await page.locator("#chapters button").count(), chapters.length);
+    if (!mobile) await verifyAssets(page);
 
-    const chapters = page.locator("#chapters button[data-chapter]");
-    assert.ok(await chapters.count() >= 4, "Import, quotation, review and PDF chapters are available");
-    const chapterHashes = [];
-    for (const chapter of await chapters.all()) {
-      if (mobile) await chapter.tap();
-      else await chapter.click();
-      await page.waitForFunction(() => document.querySelector("#frame")?.naturalWidth > 0);
-      const hash = new URL(page.url()).hash;
-      assert.match(hash, /^#[a-z0-9-]+\/1$/);
-      chapterHashes.push(hash);
-      assert.ok((await page.locator("#step-title").innerText()).trim());
-      assert.ok((await page.locator("#caption").innerText()).trim());
+    for (const chapter of chapters) {
+      const button = page.locator(`#chapters button[data-chapter="${chapter.id}"]`);
+      if (mobile) {
+        assert.ok((await button.boundingBox()).height >= 44, "Chapter controls meet the touch target height");
+        await button.tap();
+      } else await button.click();
+      await seekReached(page, chapter);
+      assert.equal(new URL(page.url()).hash, `#${chapter.id}`);
+      assert.equal(await page.locator("#step-title").innerText(), chapter.title);
+      assert.equal(await page.locator("#step-description").innerText(), chapter.body);
+      assert.equal(await page.locator("#step-link").getAttribute("href"), `#${chapter.id}`);
+      assert.equal(await video.evaluate(element => element.paused), true, "Choosing a step does not autoplay");
     }
-    assert.equal(new Set(chapterHashes).size, chapterHashes.length);
 
-    // A partner opening a shared link lands on the same chapter and still frame.
-    const title = await page.locator("#step-title").innerText();
+    // A shared link and a reload preserve the selected step.
+    const target = chapters[Math.floor(chapters.length / 2)];
+    await page.goto(`${url}#${target.id}`);
+    await ready(page);
+    await seekReached(page, target);
     await page.reload();
-    await page.waitForFunction(() => document.querySelector("#frame")?.naturalWidth > 0);
-    assert.equal(await page.locator("#step-title").innerText(), title);
-    await activate("#enlarge");
-    assert.equal(await page.locator("#viewer").isVisible(), true);
-    await activate("#zoom");
-    if (mobile) await activate("#close-viewer");
-    else await page.keyboard.press("Escape");
-    assert.equal(await page.locator("#viewer").isVisible(), false);
+    await ready(page);
+    await seekReached(page, target);
 
-    await page.goto(url + chapterHashes[0]);
-    const initial = await page.locator("#step-title").innerText();
-    await activate("#next");
-    assert.notEqual(await page.locator("#step-title").innerText(), initial);
-    await activate("#previous");
-    assert.equal(await page.locator("#step-title").innerText(), initial);
-    const getPlayLabel = () => play.evaluate(button => button.getAttribute("aria-label") || button.innerText);
-    assert.match(await getPlayLabel(), /play/i);
-    await activate("#play");
-    assert.match(await getPlayLabel(), /pause/i);
-    const startingImage = await page.locator("#frame").getAttribute("src");
-    await page.waitForFunction(src => {
-      const frame = document.querySelector("#frame");
-      return frame?.getAttribute("src") !== src && frame?.naturalWidth > 0;
-    }, startingImage, { timeout: 15000 });
-    await activate("#play");
-    assert.match(await getPlayLabel(), /play/i);
+    // Existing links to the old chapter player still reach the corresponding video section.
+    await page.goto(`${url}#pdf/1`);
+    await ready(page);
+    await seekReached(page, chapters.find(chapter => chapter.id === "pdf-draft"));
+
     if (!mobile) {
-      await chapters.last().click();
-      await page.locator("#chapters button[data-step]:visible").last().click();
-      assert.equal(await page.locator("#next").isDisabled(), true);
-      await activate("#play");
-      await page.waitForFunction(() => document.querySelector("#play")?.innerText.trim() === "Replay",
-        null, { timeout: 30000 });
-      await activate("#play");
-      assert.equal(await page.locator("#step-title").innerText(), initial);
-      await activate("#play");
+      const keyboardTarget = chapters[2];
+      await page.locator(`[data-chapter="${keyboardTarget.id}"]`).focus();
+      await page.keyboard.press("Enter");
+      await seekReached(page, keyboardTarget);
     }
+
+    // Decode advancing video frames, rather than just swapping a poster or changing a label.
+    await activate(`[data-chapter="${chapters[0].id}"]`);
+    await seekReached(page, chapters[0]);
+    const before = await video.evaluate(element => ({ time: element.currentTime, frames: element.getVideoPlaybackQuality().totalVideoFrames }));
+    await activate("#play-pause");
+    await page.waitForFunction(({ time, frames }) => {
+      const element = document.querySelector("#quotation-video");
+      return !element.paused && element.currentTime > time + 0.7 &&
+        element.getVideoPlaybackQuality().totalVideoFrames >= frames + 8;
+    }, before);
+    assert.equal(await page.locator("#play-pause").innerText(), "Pause video");
+    await activate("#play-pause");
+    assert.equal(await video.evaluate(element => element.paused), true);
+    assert.equal(await page.locator("#play-pause").innerText(), "Play video");
+
+    // Seeking with the native timeline also updates the active chapter and description.
+    await video.evaluate((element, seconds) => { element.currentTime = seconds; }, target.seconds);
+    await seekReached(page, target);
+    if (!mobile) {
+      await video.evaluate(element => { element.currentTime = element.duration - 0.2; });
+      await activate("#play-pause");
+      await page.waitForFunction(() => document.querySelector("#quotation-video").ended);
+      assert.equal(await page.locator("#play-pause").innerText(), "Replay video");
+      await activate("#play-pause");
+      await page.waitForFunction(() => {
+        const element = document.querySelector("#quotation-video");
+        return !element.paused && element.currentTime < 2;
+      });
+      await activate("#play-pause");
+    }
+    assert.equal(await page.locator("#video-error").isVisible(), false);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.getByRole("link", { name: "Engineering notes", exact: true }).click();
     assert.match(new URL(page.url()).pathname, /\/engineering\.html$/);
     assert.ok(await page.getByRole("heading", { level: 1 }).isVisible());
+    assert.match(await page.locator("main").innerText(), /USD 1,350/);
     await page.getByRole("link", { name: /Quotation tour/ }).click();
-    await page.waitForFunction(() => document.querySelector("#frame")?.naturalWidth > 0);
+    await ready(page);
     assert.deepEqual(errors, []);
-    console.log(`Quotation playback, chapter links and enlarged frames passed at ${width}px`);
+    console.log(`USD quotation video metadata, ${chapters.length} chapter seeks, playback, deep links and layout passed at ${width}px`);
   } finally {
     await context.close();
   }
