@@ -101,7 +101,7 @@
 
   function mediaReady() {
     if (Number.isFinite(video.duration)) {
-      document.querySelector("#video-duration").textContent = `${timeLabel(video.duration)} · English`;
+      document.querySelector("#video-duration").textContent = `${timeLabel(Math.round(video.duration))} · English`;
     }
     status.hidden = true;
     document.querySelector("#transport").hidden = false;

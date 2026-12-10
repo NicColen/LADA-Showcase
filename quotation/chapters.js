@@ -1,60 +1,66 @@
 window.quotationVideo = {
   "currency": "USD",
-  "total": "1350.00",
+  "total": "3080.00",
   "chapters": [
     {
       "id": "capabilities",
       "title": "Propose the workbook",
-      "body": "Alex previews the two coastal-water tests, checks their USD prices and submits the workbook for review.",
+      "body": "Alex proposes prices for two coastal-water tests to add to the approved methods available for the survey.",
       "seconds": 0
     },
     {
       "id": "approve-catalogue",
       "title": "Release the catalogue",
-      "body": "Morgan checks the proposed capabilities and releases the methods and prices for quotation use.",
-      "seconds": 19.8
+      "body": "Morgan opens the proposed workbook, reviews the changes and releases the catalogue.",
+      "seconds": 22.8
     },
     {
       "id": "project-brief",
       "title": "Set up the quotation",
-      "body": "Enter the client contact, read the project scope and set the contract start date before choosing tests.",
-      "seconds": 31
+      "body": "Alex enters the client contact and contract start date for water and sediment sampling at East Pier and Marsh Point.",
+      "seconds": 38.36
     },
     {
       "id": "select-capability",
       "title": "Price the first test",
-      "body": "The table offers catalogue and custom items. Selecting pH fills its method, unit price and frequency. Two sites produce six tests.",
-      "seconds": 53.08
+      "body": "The test table supports catalogue and custom items. Selecting pH fills its method, USD price and frequency.",
+      "seconds": 65.68
     },
     {
       "id": "inherit-fields",
       "title": "Add a related test",
-      "body": "The next row starts with the same category. Selecting conductivity brings its own USD price and carries over the two sites.",
-      "seconds": 81.76
+      "body": "Conductivity carries over the two locations. Its own catalogue price brings the two test lines to USD 1,200.",
+      "seconds": 94.36
+    },
+    {
+      "id": "survey-scope",
+      "title": "Review the seven test rows",
+      "body": "Add dissolved oxygen under Water chemistry, then review the completed seven-row scope across Coastal water, Water chemistry and Surface sediment.",
+      "seconds": 111.48
     },
     {
       "id": "fees-total",
-      "title": "Reconcile and submit",
-      "body": "Apply one reporting fee, check the USD 1,350 total and submit the saved quotation to Morgan.",
-      "seconds": 98.88
+      "title": "Price the field visit",
+      "body": "Two sampling staff and one vehicle cover the field day. Alex adds the report and checks the USD 3,080 total.",
+      "seconds": 140.08
     },
     {
       "id": "approve-quotation",
       "title": "Approve the terms",
-      "body": "Morgan checks the submitted USD 1,350 total and approves the quotation for issue.",
-      "seconds": 116
+      "body": "Morgan reviews the seven test lines, field charges and USD 3,080 total, then approves the quotation for printing.",
+      "seconds": 171.24
     },
     {
       "id": "pdf-draft",
       "title": "Edit the PDF wording",
-      "body": "Select the title on the PDF, edit its linked wording field, check the revised preview and save a private print draft.",
-      "seconds": 131.4
+      "body": "Alex adjusts the client-facing title on the laboratory letterhead and saves a private draft for the partner.",
+      "seconds": 201.16
     },
     {
       "id": "issue",
       "title": "Issue the client PDF",
-      "body": "Issue the ready preview, reopen the archived edition and verify its revised title, test lines and final USD total.",
-      "seconds": 154.12
+      "body": "Download the complete quotation, read all seven tests and the USD 3,080 total, and reopen the same edition from print history.",
+      "seconds": 235.04
     }
   ]
 };

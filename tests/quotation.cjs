@@ -1,5 +1,6 @@
 // Pass the staged quotation/index.html to check exactly what Pages will publish.
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const { fileURLToPath, pathToFileURL } = require("node:url");
@@ -52,7 +53,12 @@ async function verifyAssets(page) {
     assert.equal(asset.protocol, "file:", "The video and sample document are available offline");
     const bytes = readFileSync(fileURLToPath(asset));
     assert.ok(bytes.length > 100, `Empty supporting file: ${path}`);
-    if (/\.pdf$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 0, 5), "%PDF-");
+    if (path === assets.pdf) {
+      // Match the edition downloaded from issue history, including its letterhead and charges.
+      assert.equal(createHash("sha256").update(bytes).digest("hex"),
+        "977e8cd2d662a441d954867f150ace5e7c091fae5d2311bd4beea511b5f262a3",
+        "The downloadable PDF matches the issued USD 3,080 client copy");
+    }
     if (/\.mp4$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
   }
 }
@@ -83,9 +89,9 @@ async function exerciseTour(browser, width) {
     const chapters = await page.evaluate(() => window.quotationVideo.chapters);
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
     assert.equal(await page.evaluate(() => window.quotationVideo.currency), "USD");
-    assert.equal(await page.evaluate(() => window.quotationVideo.total), "1350.00");
+    assert.equal(await page.evaluate(() => window.quotationVideo.total), "3080.00");
     const workflow = ["capabilities", "approve-catalogue", "project-brief", "select-capability", "inherit-fields",
-      "fees-total", "approve-quotation", "pdf-draft", "issue"];
+      "survey-scope", "fees-total", "approve-quotation", "pdf-draft", "issue"];
     assert.deepEqual(chapters.map(chapter => chapter.id), workflow, "Each demonstrated decision has a chapter");
     assert.equal(new Set(chapters.map(chapter => chapter.id)).size, chapters.length);
     for (let index = 0; index < chapters.length; index += 1) {
@@ -191,7 +197,7 @@ async function exerciseTour(browser, width) {
     await page.getByRole("link", { name: "Engineering notes", exact: true }).click();
     assert.match(new URL(page.url()).pathname, /\/engineering\.html$/);
     assert.ok(await page.getByRole("heading", { level: 1 }).isVisible());
-    assert.match(await page.locator("main").innerText(), /USD 1,350/);
+    assert.match(await page.locator("main").innerText(), /USD 3,080/);
     await page.getByRole("link", { name: /Quotation tour/ }).click();
     await ready(page);
     assert.deepEqual(errors, []);
