@@ -23,44 +23,50 @@ window.quotationVideo = {
     {
       "id": "select-capability",
       "title": "Price the first test",
-      "body": "The test table supports catalogue and custom items. Selecting pH fills its method, USD price and frequency.",
+      "body": "Choose pH from the catalogue and price testing at two sites.",
       "seconds": 65.68
     },
     {
       "id": "inherit-fields",
       "title": "Add a related test",
       "body": "Conductivity carries over the two locations. Its own catalogue price brings the two test lines to USD 1,200.",
-      "seconds": 94.36
+      "seconds": 87.04
     },
     {
       "id": "survey-scope",
       "title": "Review the seven test rows",
-      "body": "Add dissolved oxygen under Water chemistry, then review the completed seven-row scope across Coastal water, Water chemistry and Surface sediment.",
-      "seconds": 111.48
+      "body": "Add dissolved oxygen, then see the expanded table of seven catalogue tests.",
+      "seconds": 104.16
+    },
+    {
+      "title": "Replace a catalogue test",
+      "id": "custom-row",
+      "body": "Remove Organic matter and enter Sediment ash content as a custom test at USD 85 per site.",
+      "seconds": 121.24
     },
     {
       "id": "fees-total",
       "title": "Price the field visit",
-      "body": "Two sampling staff and one vehicle cover the field day. Alex adds the report and checks the USD 3,080 total.",
-      "seconds": 140.08
+      "body": "Price two sampling staff, check the assessment report and enter USD 150.",
+      "seconds": 151.08
     },
     {
       "id": "approve-quotation",
       "title": "Approve the terms",
       "body": "Morgan reviews the seven test lines, field charges and USD 3,080 total, then approves the quotation for printing.",
-      "seconds": 171.24
+      "seconds": 177.12
     },
     {
       "id": "pdf-draft",
       "title": "Edit the PDF wording",
       "body": "Alex adjusts the client-facing title on the laboratory letterhead and saves a private draft for the partner.",
-      "seconds": 201.16
+      "seconds": 207.04
     },
     {
       "id": "issue",
       "title": "Issue the client PDF",
-      "body": "Download the complete quotation, read all seven tests and the USD 3,080 total, and reopen the same edition from print history.",
-      "seconds": 235.04
+      "body": "Read the custom USD 170 test and USD 150 report fee in the issued USD 3,080 quotation.",
+      "seconds": 240.92
     }
   ]
 };

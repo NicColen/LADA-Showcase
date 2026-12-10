@@ -30,9 +30,8 @@ async function verifyAssets(page) {
     const poster = new Image();
     poster.src = video.getAttribute("poster");
     await poster.decode();
-    if (!poster.naturalWidth || !poster.naturalHeight) throw new Error("The video poster is empty");
-    if (poster.naturalWidth * video.videoHeight !== poster.naturalHeight * video.videoWidth) {
-      throw new Error("The poster and video must fit the same player frame");
+    if (poster.naturalWidth !== video.videoWidth || poster.naturalHeight !== video.videoHeight) {
+      throw new Error("The poster must match the native dimensions of the tour");
     }
     const shareImage = document.querySelector('meta[property="og:image"]').content;
     const canonical = document.querySelector('link[rel="canonical"]').href;
@@ -56,8 +55,8 @@ async function verifyAssets(page) {
     if (path === assets.pdf) {
       // Match the edition downloaded from issue history, including its letterhead and charges.
       assert.equal(createHash("sha256").update(bytes).digest("hex"),
-        "977e8cd2d662a441d954867f150ace5e7c091fae5d2311bd4beea511b5f262a3",
-        "The downloadable PDF matches the issued USD 3,080 client copy");
+        "04d80a090fed3e87f18435d0f08fc57dcf901b621f515bf834a31a54ebe0c23d",
+        "The downloadable PDF matches the issued copy with the custom sediment test and assessment report");
     }
     if (/\.mp4$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
   }
@@ -91,7 +90,7 @@ async function exerciseTour(browser, width) {
     assert.equal(await page.evaluate(() => window.quotationVideo.currency), "USD");
     assert.equal(await page.evaluate(() => window.quotationVideo.total), "3080.00");
     const workflow = ["capabilities", "approve-catalogue", "project-brief", "select-capability", "inherit-fields",
-      "survey-scope", "fees-total", "approve-quotation", "pdf-draft", "issue"];
+      "survey-scope", "custom-row", "fees-total", "approve-quotation", "pdf-draft", "issue"];
     assert.deepEqual(chapters.map(chapter => chapter.id), workflow, "Each demonstrated decision has a chapter");
     assert.equal(new Set(chapters.map(chapter => chapter.id)).size, chapters.length);
     for (let index = 0; index < chapters.length; index += 1) {
@@ -106,7 +105,8 @@ async function exerciseTour(browser, width) {
       autoplay: element.autoplay, paused: element.paused, controls: element.controls,
       playsInline: element.playsInline,
     }));
-    assert.ok(metadata.width >= 1280 && metadata.height >= 720, "The recording has readable HD source frames");
+    assert.deepEqual([metadata.width, metadata.height], [1440, 1020]);
+    assert.ok(Math.abs(metadata.duration - 298.12) < 0.02, "The player contains the approved 4:58 tour");
     assert.ok(metadata.duration > chapters.at(-1).seconds + 1, "The final chapter is inside the video");
     const playerBox = await video.boundingBox();
     const nativeRatio = metadata.width / metadata.height;

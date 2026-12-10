@@ -32,7 +32,7 @@ a { color: var(--green); text-underline-offset: .18em; }
 .intro > p:last-child { margin-top: .6em; max-width: 83ch; font-size: clamp(.97rem, 1.2vw, 1.1rem); line-height: 1.5; color: var(--muted); }
 .layout { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) clamp(245px, 24%, 330px); gap: clamp(20px, 3vw, 40px); }
 .player { min-width: 0; }
-video { display: block; width: 100%; aspect-ratio: 16/10; background: #14241f; object-fit: contain; border: 1px solid #b5c2b6; border-radius: 7px 7px 0 0; }
+video { display: block; width: 100%; aspect-ratio: 1440 / 1020; background: #14241f; object-fit: contain; border: 1px solid #b5c2b6; border-radius: 7px 7px 0 0; }
 .transport { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 10px; min-height: 54px; background: var(--green); color: #f5f8f1; border-radius: 0 0 7px 7px; }
 .transport button { color: inherit; min-height: 44px; min-width: 110px; padding: 9px 12px; border: 1px solid #799b89; background: transparent; border-radius: 4px; font-weight: 650; font-size: .92rem; }
 .transport button:hover { background: #ffffff18; }
