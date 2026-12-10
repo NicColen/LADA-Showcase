@@ -4,7 +4,7 @@
 
 A laboratory's capabilities and prices can change while quotations and PDF drafts are being prepared. Follow the process from importing the available tests and prices to obtaining a manager's approval and issuing the client document.
 
-**[▶ Watch the quotation tour · 6 min 7 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
+**[▶ Watch the quotation tour · 6 min 7 s](https://niccolen.github.io/LADA-Showcase/quotation/?v=usd-20261210)** · [Download the video](https://niccolen.github.io/LADA-Showcase/quotation/quotation-usd-english.mp4)
 
 The tour records a fictional USD 1,350 quotation through real application operations, with a moving pointer, focused zooms and on-screen explanations. [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html) provide additional detail.
 
@@ -31,3 +31,4 @@ The demo uses synthetic records and captured interface states. It does not issue
 The quotation is one entry into the same LADA application. Continue to [laboratory workflow engineering](laboratory-workflows.md) for scheduling and sample handoffs, or to [ML dataset integrity](ml-data-integrity.md) for the runnable Python case study.
 
 [All three routes](../../README.md#choose-a-route)
+

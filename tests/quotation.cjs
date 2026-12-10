@@ -1,8 +1,9 @@
 // Pass the staged quotation/index.html to check exactly what Pages will publish.
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { readFileSync, existsSync } = require("node:fs");
 const { resolve } = require("node:path");
 const { fileURLToPath, pathToFileURL } = require("node:url");
+const { createHash } = require("node:crypto");
 const { chromium } = require("playwright-core");
 
 const url = pathToFileURL(resolve(process.argv[2] || "quotation/index.html")).href;
@@ -44,6 +45,14 @@ async function verifyAssets(page) {
   });
   assert.equal(assets.video, "quotation-usd-english.mp4");
   assert.equal(assets.pdf, "north-inlet-quotation-usd.pdf");
+  for (const [legacy, current] of [
+    ["quotation-workflow.mp4", assets.video],
+    ["north-inlet-quotation.pdf", assets.pdf],
+    ["share-preview.png", assets.poster],
+  ]) {
+    const digest = name => createHash("sha256").update(readFileSync(fileURLToPath(new URL(name, url)))).digest("hex");
+    assert.equal(digest(legacy), digest(current), `Saved ${legacy} links must serve the approved USD asset`);
+  }
   for (const path of new Set([assets.video, assets.pdf, assets.poster, ...assets.downloads])) {
     const asset = new URL(path, url);
     assert.equal(asset.protocol, "file:", "The video and sample document are available offline");
@@ -73,6 +82,22 @@ async function exerciseTour(browser, width) {
       // Navigating away from a media stream may cancel an outstanding read.
       if (request.failure()?.errorText !== "net::ERR_ABORTED") errors.push(`${request.url()}: ${request.failure()?.errorText}`);
     });
+    // Start from both established showcase entry points, not only the new player URL.
+    const overview = existsSync(fileURLToPath(new URL("../index.html", url))) ? "../index.html" : "../LADA-Tour.html";
+    for (const entry of [overview, "../LADA-Demo.html"]) {
+      await page.goto(new URL(entry, url).href);
+      const link = page.locator("[data-quotation-tour]");
+      assert.ok(await link.isVisible(), `Quotation navigation is visible from ${entry}`);
+      assert.ok(await link.getByText("USD · 6:07", { exact: true }).isVisible(), "The current tour duration remains visible on mobile");
+      assert.ok((await link.boundingBox()).height >= 44);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      if (mobile) await link.tap(); else await link.click();
+      await ready(page);
+      assert.equal(new URL(page.url()).searchParams.get("v"), "usd-20261210");
+      assert.match(await page.locator("#quotation-video source").getAttribute("src"), /quotation-usd-english\.mp4$/);
+      assert.equal(await page.locator("#quotation-video").evaluate(element => Math.round(element.duration)), 367);
+    }
+
     await page.goto(url);
     await ready(page);
     const activate = selector => mobile ? page.locator(selector).tap() : page.locator(selector).click();
@@ -196,3 +221,4 @@ async function exerciseTour(browser, width) {
     await browser.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
+

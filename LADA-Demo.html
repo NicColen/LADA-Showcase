@@ -115,10 +115,17 @@ tr:first-child{border-top:1px solid #e7eee9}
 .muted{line-height:1.4}
 }
 @media(forced-colors:active){input{appearance:auto}input:after{display:none}.track{border:1px solid CanvasText}.track span{background:CanvasText}#export{border-color:ButtonText}}
+
+.showcase-links { display:flex; margin:12px auto 0; gap:8px; }
+.showcase-links a { display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px; min-height:44px; padding:9px 13px; border:1px solid #adcbb8; border-radius:8px; background:#e5f2e9; color:#175a48; font-size:14px; text-decoration:none; }
+.showcase-links a:hover { background:#d9ecdf; }
+.showcase-links a:focus-visible { outline:3px solid #b36819; outline-offset:3px; }
+.showcase-links span { display:inline; font-size:12px; }
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand">LADA<span>Ecological data</span></div><div class="tag">Synthetic data<a hidden id="tourLink" href="./">Product tour →</a></div></div></header>
+<nav class="showcase-links wrap" aria-label="Showcase tours"><a data-quotation-tour href="quotation/index.html?v=usd-20261210"><strong>Quotation tour</strong><span>USD · 6:07</span><span aria-hidden="true">→</span></a></nav>
 <main class="wrap">
 <p class="eyebrow">North Inlet Survey &nbsp; / &nbsp; ML datasets</p>
 <h1>Survey image split audit</h1>
@@ -307,3 +314,4 @@ draw();
 </script>
 </body>
 </html>
+

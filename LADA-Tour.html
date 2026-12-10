@@ -130,6 +130,12 @@ body:has(dialog[open]) { overflow:hidden }
   #story { font-size:14px }
 }
 @media(prefers-reduced-motion:no-preference) { button,.link { transition:background-color .14s,border-color .14s } }
+
+.showcase-links { display:flex; margin:12px auto 0; gap:8px; }
+.showcase-links a { display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px; min-height:44px; padding:9px 13px; border:1px solid #adcbb8; border-radius:8px; background:#e5f2e9; color:#175a48; font-size:14px; text-decoration:none; }
+.showcase-links a:hover { background:#d9ecdf; }
+.showcase-links a:focus-visible { outline:3px solid #b36819; outline-offset:3px; }
+.showcase-links span { display:inline; font-size:12px; }
 </style>
 <link rel="stylesheet" href="tour/player.css?v=5">
 </head>
@@ -138,6 +144,7 @@ body:has(dialog[open]) { overflow:hidden }
   <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12634e"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 16 14 8l8 9M20 15l4-4 5 6"/><path d="M7 21q5-3 11 0t11 0M7 26q5-3 11 0t11 0"/></g></svg>LADA<span>Product tour</span></div>
   <div class="tools"><small>Synthetic survey records</small><a class="link" href="LADA-Demo.html">Split audit <span aria-hidden="true">→</span></a></div>
 </div></header>
+<nav class="showcase-links wrap" aria-label="Showcase tours"><a data-quotation-tour href="quotation/index.html?v=usd-20261210"><strong>Quotation tour</strong><span>USD · 6:07</span><span aria-hidden="true">→</span></a></nav>
 <div class="wrap">
 <h1>North Inlet Survey</h1>
 <nav id="chapters" aria-label="Workflows"></nav>
@@ -410,3 +417,4 @@ fromHash();
 </script>
 </body>
 </html>
+
