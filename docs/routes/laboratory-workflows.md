@@ -4,9 +4,11 @@
 
 A laboratory coordinates people, locations, samples, containers and analysis assignments. Receiving a sample is one milestone; completing its analysis and reviewing the submitted evidence are separate decisions.
 
-This route focuses on the CS and IT engineering behind that coordination: relational data, workflow state, transactional changes and versioned submissions.
+**[▶ Watch collection and laboratory review](https://niccolen.github.io/LADA-Showcase/#selected)** in the North Inlet Survey. Follow a sample's containers from the field to the laboratory, then inspect a submitted result and its review history.
 
-**Start with the [engineering decisions](#engineering-decisions), then inspect the [existing laboratory screens](../tour.md#collection-and-laboratory-review).** A dedicated tour of the complete laboratory workflow is planned after the interface refurbishment. The current survey replay demonstrates selected steps rather than the full route below.
+**The [full laboratory workflow tour](../plans/laboratory-showcase.md) is planned after the interface refurbishment.** The current survey replay demonstrates selected steps rather than the complete route below.
+
+For a technical review, the [engineering decisions](#engineering-decisions) explain how LADA coordinates changes, preserves relationships and keeps reviews attached to the right submission version.
 
 ## From assignment to submission
 
