@@ -1,5 +1,7 @@
 [LADA](../README.md) / Product tour
 
+[ML dataset integrity](routes/ml-data-integrity.md) · [Laboratory workflows](routes/laboratory-workflows.md) · [Quotation and approvals](routes/quotation-approvals.md)
+
 # North Inlet Survey
 
 At East Pier, a team collects water samples and records shorebirds. Follow a glass bottle into the lab or compare two views of a flock before its annotations enter a dataset.

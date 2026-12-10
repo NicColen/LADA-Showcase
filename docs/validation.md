@@ -1,5 +1,7 @@
 [LADA](../README.md) / Validation
 
+[ML dataset integrity](routes/ml-data-integrity.md) · [Laboratory workflows](routes/laboratory-workflows.md) · [Quotation and approvals](routes/quotation-approvals.md)
+
 # What can be checked from this repository
 
 The showcase contains a runnable split audit, synthetic application screens and engineering notes. The audit has its own tests and GitHub Actions workflow. Application behavior described in the tour and notes is supported by a separate, private codebase; its verification record is summarized below.
