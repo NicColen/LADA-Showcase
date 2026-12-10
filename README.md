@@ -1,28 +1,22 @@
 # LADA · Environmental workflows and ML data integrity
 
-LADA is a Django and PostgreSQL application for environmental testing and ecological data. Teams use its web interface, **LAMS**, to prepare client quotations, schedule staff, track samples, review laboratory results and curate wildlife images for machine learning.
+LADA connects environmental laboratory operations with reviewed ecological data. Built with Python, Django, PostgreSQL and JavaScript, its **LAMS** interface supports field teams, laboratory staff and dataset reviewers.
 
-**[Watch the main LAMS tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**  
-Follow the North Inlet Survey from staff scheduling and field collection through laboratory review to a reviewed image dataset.
+## Choose a route
 
-[Watch the partner quotation demo · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/)  
-See how methods and prices from a capability spreadsheet fill a fictional CNY 1,200 quotation. A manager approves it, then a salesperson edits the PDF draft and issues the client copy.  
-Demo address · <https://niccolen.github.io/LADA-Showcase/quotation/>
+Three focused views of one application. Start with the engineering problem relevant to your work.
 
-[Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Run the Python audit](example/README.md) · [Engineering decisions](docs/engineering.md) · [Screen tour](docs/tour.md) · [Validation and scope](docs/validation.md) · [PDF walkthrough](LADA-Showcase.pdf)
-
-This repository contains synthetic product walkthroughs and a runnable Python example of dataset split rules. The operational application, original photographs and laboratory records remain private.
-
-## Two ways to inspect the work
-
-| Focus | Engineering question | Evidence to explore |
+| Route | Problem to explore | Start here |
 | --- | --- | --- |
-| ML data engineering | How should related images, prior test assignments and machine-only evidence constrain a new dataset release? | [Python implementation](example/encounters.py), [constraint tests](example/test_encounters.py), [CSV tests](example/test_csv.py) and [release design](docs/engineering.md#dataset-releases) |
-| Application engineering | How can a laboratory preserve approvals, coordinate work and reject stale or conflicting edits? | [Workflow sequencing and generated analysis plans](docs/engineering.md#from-a-sampling-plan-to-analysis), [atomic booking changes](docs/engineering.md#booking-changes) and the [screen tour](docs/tour.md) |
+| **1 · ML dataset integrity** | Keep related images together and preserve earlier test assignments as evidence changes. | [Case study and runnable code](docs/routes/ml-data-integrity.md) · [Interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) |
+| **2 · Reliable laboratory workflows** | Coordinate sampling and analysis assignments, then follow samples and containers through collection, reception, analysis and submissions. | [Engineering case study](docs/routes/laboratory-workflows.md) · Dedicated walkthrough planned after interface refurbishment |
+| **3 · Quotation and approval automation** | Turn capability and pricing data into reviewed terms and an issued PDF. | [Case study](docs/routes/quotation-approvals.md) · [Watch the quotation demo · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/) |
 
-**Stack:** Python, Django, PostgreSQL and JavaScript. The application uses background workers for image processing and detector jobs; browser checks use Playwright. The standalone audit below uses only Python's standard library.
+**For MLE readers:** begin with the dataset audit, its tests and the limits of known-group protection. **For CS/IT readers:** begin with laboratory workflow state, scheduling conflicts and versioned submissions; the quotation route adds a focused approval and document example.
 
-Development uses ChatGPT and Codex assistance. Regression tests and task-based browser checks cover changes to laboratory workflows and the interface.
+This repository contains synthetic walkthroughs, engineering notes and a runnable Python example. The operational application, original photographs and laboratory records remain private. The three routes share one project and repository.
+
+Development uses ChatGPT and Codex assistance. Regression tests and task-based browser checks cover changes to laboratory workflows and the interface. Background workers handle image processing and detector jobs; browser checks use Playwright. The standalone audit uses only Python's standard library.
 
 ## Split audit
 
@@ -53,23 +47,27 @@ These are alternate inputs for a new release. Historical links that must remain 
 
 The audit demonstrates grouping and release decisions. Image decoding, duplicate detection, rights checks and cohort allocation belong to the private application. Its [evaluation limits](docs/engineering.md#evaluation-limits) explain why known-group protection alone does not establish model generalization.
 
+## Reliable laboratory workflows
+
+The laboratory route spans **sampling and analysis assignment scheduling → location configuration → sample planning → collection → reception → container tracking → analysis workbench → submissions**. Container identity and status connect the handoffs across these stages.
+
+The [laboratory case study](docs/routes/laboratory-workflows.md) links the current evidence for coordinated booking changes, generated analysis plans and versioned review. A dedicated walkthrough will follow the interface refurbishment. The [storyboard and acceptance plan](docs/plans/laboratory-showcase.md) define its scope; existing survey captures illustrate selected steps and do not yet demonstrate this complete route.
+
+## Quotation and approval automation
+
+[Watch the partner quotation demo · 1 min 45 s](https://niccolen.github.io/LADA-Showcase/quotation/). Methods and prices from a capability spreadsheet fill a fictional CNY 1,200 quotation. A manager approves it, then a salesperson edits the PDF draft and issues the client copy.
+
+The [quotation case study](docs/routes/quotation-approvals.md) connects the demo to catalogue versioning, approval fingerprints and preserved PDF editions.
+
 ## Follow the application workflow
 
-At low tide, an observer counts three Common Sandpipers. A close view shows two; a wider view shows all three. LAMS keeps a **three-bird observation count** and **five image boxes**. Repeated views provide more evidence without creating more birds.
+The existing [North Inlet Survey tour · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/) gives a broader view of LADA. Follow selected scheduling and laboratory steps, then compare repeated views of three Common Sandpipers before reviewing the dataset evidence.
 
-[![Synthetic North Inlet Survey tour with three individually boxed sandpipers and the center bird selected.](assets/tour-preview.png)](https://niccolen.github.io/LADA-Showcase/#view-b)
+[![Synthetic North Inlet Survey with three individually boxed sandpipers.](assets/tour-preview.png)](https://niccolen.github.io/LADA-Showcase/#view-b)
 
-| Workflow | Decision to inspect |
-| --- | --- |
-| [Quotation workflow](https://niccolen.github.io/LADA-Showcase/quotation/) · [Review and PDF issuance](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html) · [Scheduling](docs/tour.md#quotations-and-scheduling) | Whether approval still matches current inputs, and whether a proposed team booking conflicts |
-| [Workflow sequencing and analysis planning](docs/engineering.md#from-a-sampling-plan-to-analysis) | When downstream work becomes available and how generated plans preserve manual edits |
-| [Collection and laboratory review](docs/tour.md#collection-and-laboratory-review) | Which container reached the analyst and whether results and original records both passed review |
-| [Species review](docs/tour.md#species-review) | How count corrections, individual boxes and review history stay connected |
-| [Dataset releases](docs/engineering.md#dataset-releases) | Which scenes and crops qualify, and how earlier splits constrain a new release |
+Jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). These are captured application states with synthetic records. The public replay cannot submit changes to LADA.
 
-[Play all 16 scenes](https://niccolen.github.io/LADA-Showcase/) or jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). Watch a coordinator change a booking, a collector record the condition of each container and a reviewer draw boxes around individual birds. **LAMS replay** follows these actions on captured application screens with synthetic records. Pause and choose **Full view** to inspect the current frame. The [illustrated animation](https://niccolen.github.io/LADA-Showcase/?mode=animation) and [still screens](https://niccolen.github.io/LADA-Showcase/?mode=screens) are also available.
-
-To explore offline, choose **Code → Download ZIP**, extract the repository and open [LADA-Tour.html](LADA-Tour.html) beside the `actual`, `tour` and `assets` folders.
+The [screen tour](docs/tour.md), [engineering notes](docs/engineering.md) and [PDF walkthrough](LADA-Showcase.pdf) provide more context. For offline use, download and extract the repository ZIP, then open [LADA-Tour.html](LADA-Tour.html) beside the `actual`, `tour` and `assets` folders.
 
 ## Validation and scope
 
