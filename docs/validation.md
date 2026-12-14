@@ -49,6 +49,12 @@ The probability calculation in the example assumes independent random split assi
 
 [Inspect the algorithm](../example/encounters.py) · [Read the engineering notes](engineering.md) · [Explore the survey](tour.md)
 
+## Scheduling tour
+
+The [23-step recording](https://niccolen.github.io/LADA-Showcase/scheduling/) follows two fictional East Pier visits in the English LADA interface. The planner shows the compact AM/PM schedule. The timeline shows when overlapping project windows become a conflict for one crew member. The coordinator splits the work, moves one test round and saves the same finish time.
+
+The recording runs for 6 min 31 s at 1920 × 1080 and 25 frames per second. The [player checks](../tests/scheduling.cjs) verify the MP4 checksum, chapter times, direct links, playback and layout at 1440, 390 and 320 pixels. The public page plays a recording and has no connection to a live scheduling database.
+
 ## English USD quotation replay
 
 The eleven-chapter, 1440 × 1020 video combines a 1440 × 900 browser view of the English LADA interface with a caption band. Its client, staff and prices are fictional. Each new workspace opens at normal browser size. The camera follows the animated pointer into the relevant controls and moves between nearby fields while they remain readable. The quotation sequence opens with the project brief before moving into test selection and inherited quantities.

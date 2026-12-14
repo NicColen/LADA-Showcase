@@ -1,10 +1,10 @@
 (() => {
   "use strict";
-  const video = document.querySelector("#quotation-video");
-  const data = window.quotationVideo;
-  if (!video || !data || !Array.isArray(data.chapters) || !data.chapters.length) return;
+  const video = document.querySelector("#quotation-video, #scheduling-video");
+  const scheduling = video?.id === "scheduling-video";
+  const chapters = scheduling ? window.SCHEDULING_CHAPTERS : window.quotationVideo?.chapters;
+  if (!video || !Array.isArray(chapters) || !chapters.length) return;
 
-  const chapters = data.chapters;
   const list = document.querySelector("#chapters");
   const title = document.querySelector("#step-title");
   const description = document.querySelector("#step-description");
@@ -89,7 +89,7 @@
     try { id = decodeURIComponent(location.hash.slice(1)); }
     catch { return; }
     const section = id.split("/")[0];
-    const destination = legacyChapters[section] || section;
+    const destination = scheduling ? section : (legacyChapters[section] || section);
     const chapter = chapters.find(item => item.id === destination);
     if (chapter) seek(chapter);
   }

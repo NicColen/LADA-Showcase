@@ -24,6 +24,10 @@ The replay combines browser captures of LAMS with timed captions, pointer moveme
 
 ## Quotations and scheduling
 
+**[▶ Watch the scheduling tour · 6 min 31 s](https://niccolen.github.io/LADA-Showcase/scheduling/)**
+
+For a closer look at the staff timeline, [draw a second visit](https://niccolen.github.io/LADA-Showcase/scheduling/#draw-package), [inspect the linked lab work](https://niccolen.github.io/LADA-Showcase/scheduling/#linked-analysis) or [resolve a double booking](https://niccolen.github.io/LADA-Showcase/scheduling/#conflict-check).
+
 The [project schedule](../assets/package-schedule.png) places sampling alongside fieldwork and analysis. The [staff timeline](../assets/staff-schedule.png) shows when the same people move on to other projects.
 
 The North Inlet package has **three samples received** and **two of three tasks complete**. A coordinator can see the outstanding work without treating receipt of the last sample as completion of the project.

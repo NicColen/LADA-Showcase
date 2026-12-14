@@ -2,7 +2,7 @@
 
 # Laboratory workflow showcase plan
 
-**Status: planned; recording and player implementation are deferred until the laboratory interface refurbishment is ready.** This document defines the story and evidence to prepare. It does not report completed interface changes or passed checks for a future tour.
+**[Part 1 · Scheduling is available](https://niccolen.github.io/LADA-Showcase/scheduling/).** The recording covers the package planner, staff grouping, linked analysis and subgroup conflicts. The remaining stages are planned after the laboratory interface update.
 
 The route will explain how one sample moves from coordinated assignments to reviewed analysis evidence. Its primary audience is CS and IT reviewers interested in data modelling, state transitions, concurrency and usable operational software. It remains part of the single LADA showcase repository, alongside [ML dataset integrity](../routes/ml-data-integrity.md) and [quotation and approval automation](../routes/quotation-approvals.md).
 
@@ -14,13 +14,13 @@ Prepare synthetic coordinator, collector, receiving staff, analyst and reviewer 
 
 Use fictional locations, people, organizations, values, timestamps and original-record documents. Capture from a resettable demonstration environment. Review frames, downloadable files and metadata for real laboratory records, contact details, credentials and local paths before adding assets to the public repository.
 
-## Proposed storyboard
+## Storyboard for the complete workflow
 
-Aim for a short overview with individually selectable scenes. Put deeper edge cases in engineering notes so the main sequence stays understandable. The states below are capture targets to verify against the refurbished application; they are not assertions that the current tour demonstrates them.
+Use the published scheduling tour for the first stage. The remaining scenes describe the planned follow-up.
 
 | Scene | Role and action | State to make visible | Evidence to prepare after refurbishment |
 | --- | --- | --- | --- |
-| 1. Coordinate the assignments | A coordinator schedules sampling and analysis assignments and inspects their relationship. | Responsible staff, time windows and the link between sampling and its downstream analysis work. | Before/after schedule captures; a checked assignment change; a separate conflict or stale-edit example for the engineering notes. |
+| 1. Coordinate the assignments | [Watch the scheduling tour](https://niccolen.github.io/LADA-Showcase/scheduling/) | The coordinator assigns the crew, draws a return visit and checks the linked lab work. | [See the conflict](https://niccolen.github.io/LADA-Showcase/scheduling/#conflict-check) and [the saved plan](https://niccolen.github.io/LADA-Showcase/scheduling/#saved-plan). |
 | 2. Configure the locations | A coordinator configures East Pier within the survey. | The location record and its association with the planned work. | A saved configuration and its appearance in the sample-planning interface. |
 | 3. Plan the samples | A planner specifies the expected sample, tests and containers at East Pier. | One sample with two separately identifiable containers and the intended tests. | The saved plan and a cross-check that later screens preserve its identifiers and relationships. |
 | 4. Collect in the field | A collector records the collection time and each container's condition, then confirms collection. | The shared sample context and the individual container confirmations. | Mobile before/after captures showing which action was saved. |
@@ -34,7 +34,7 @@ Confirm the implemented permissions and transitions before scripting each role. 
 
 ## Refurbishment dependencies
 
-Before producing new assets, settle the layouts and navigation for assignment scheduling, location configuration, sample planning, collection, reception, container details, the analysis workbench and submission history. Agree on the names used across those screens so a viewer can follow one record without learning different labels for the same object.
+Before recording the follow-up, settle the layouts for location configuration, sample planning, collection, reception, container details, the analysis workbench and submission history. Keep names consistent across the screens.
 
 Give each screen a clear current assignment or sample, status and next action. Confirm that dense schedules and tables remain usable on supported widths. Choose desktop captures for planning and analysis, with mobile captures where collection and reception benefit from them. Record both English and Simplified Chinese checks if both remain supported; choose one presentation language for a coherent first tour.
 
@@ -51,12 +51,12 @@ These are future acceptance checks, not current test results:
 - Check the public replay separately: scene links, playback controls, keyboard access, reduced motion, readable captions, image loading and desktop/mobile layout. A working replay does not establish application correctness.
 - Review the final synthetic assets and update [validation notes](../validation.md) with the checked revision, run date, scope and known limitations. Add any new evidence without presenting the earlier recorded checks as validation of the new layout.
 
-## Delivery sequence
+## Delivery sequence for the remaining stages
 
 1. Complete the application layout refurbishment and confirm the scene-to-screen mapping.
 2. Build and verify the synthetic fixture and workflow checks on the selected application revision.
-3. Capture the nine scenes, write concise captions and prepare supporting engineering notes.
-4. Implement the dedicated laboratory replay within this repository and verify its playback and links.
-5. Change the [laboratory route](../routes/laboratory-workflows.md) from planned-tour status to a direct demo entry point, with its updated validation record.
+3. Capture scenes 2–9 with concise captions and supporting engineering notes.
+4. Add the follow-up to this repository and verify playback and links.
+5. Add the new recording alongside scheduling on the [laboratory route](../routes/laboratory-workflows.md) and update the validation record.
 
 Quotation preparation remains its own route. Species review and dataset release integrity remain the ML route. The laboratory story links to them where useful while concentrating on the sample-to-submission workflow.

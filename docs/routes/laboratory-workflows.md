@@ -2,19 +2,35 @@
 
 # Reliable laboratory workflows
 
-A laboratory coordinates people, locations, samples, containers and analysis assignments. Receiving a sample is one milestone; completing its analysis and reviewing the submitted evidence are separate decisions.
+**[▶ Watch the scheduling tour · 6 min 31 s](https://niccolen.github.io/LADA-Showcase/scheduling/)**
 
-**[▶ Watch collection and laboratory review](https://niccolen.github.io/LADA-Showcase/#selected)** in the North Inlet Survey. Follow a sample's containers from the field to the laboratory, then inspect a submitted result and its review history.
+Can Kai stay at East Pier until 17:00 if Ada needs to be at another site by noon? Watch a coordinator plan two visits for the North Inlet Survey and resolve the conflict without moving either project.
 
-**The [full laboratory workflow tour](../plans/laboratory-showcase.md) is planned after the interface refurbishment.** The current survey replay demonstrates selected steps rather than the complete route below.
+### Part 1 · Scheduling
+
+| Jump to a step | What to watch |
+| --- | --- |
+| [0:00 · Plan the visit](https://niccolen.github.io/LADA-Showcase/scheduling/#package-planner) | Choose tests, a sampling round, staff and a crew lead. |
+| [1:17 · Group the crew](https://niccolen.github.io/LADA-Showcase/scheduling/#group-crew) | Select a booking to bring colleagues together, then resize it and zoom in on the handover. |
+| [2:27 · Draw a return visit](https://niccolen.github.io/LADA-Showcase/scheduling/#draw-package) | Create a sampling package on the timeline and see the linked lab assignments appear. |
+| [4:32 · Check the conflict](https://niccolen.github.io/LADA-Showcase/scheduling/#conflict-check) | LADA checks the hours each subgroup has booked. Overlapping package windows alone can be valid. |
+| [5:12 · Give Kai a separate shift](https://niccolen.github.io/LADA-Showcase/scheduling/#draw-subgroup) | Move the second turbidity test to Kai, then retry the same extension. |
+
+[Download the recording](https://niccolen.github.io/LADA-Showcase/scheduling/north-inlet-scheduling.mp4) · [See how the tour is checked](../validation.md#scheduling-tour)
+
+### After scheduling
+
+The North Inlet Survey shows [field collection](https://niccolen.github.io/LADA-Showcase/#selected) and [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt). Follow a sample’s containers to the laboratory, then inspect the submitted result and its review history.
+
+The [next part of the workflow tour](../plans/laboratory-showcase.md) will follow the sample through the remaining stages after the interface update.
 
 For a technical review, the [engineering decisions](#engineering-decisions) explain how LADA coordinates changes, preserves relationships and keeps reviews attached to the right submission version.
 
 ## From assignment to submission
 
-The planned route follows one synthetic sample through these connected tasks:
+The full route follows one synthetic sample through these connected tasks.
 
-| Stage | Question the showcase will explain |
+| Stage | Workflow question |
 | --- | --- |
 | Sampling and analysis assignment scheduling | Who is responsible for each assignment, when can it run, and how does analysis depend on sampling? |
 | Location configuration | Which locations belong to the work, and how are they referenced by the sample plan? |
@@ -42,6 +58,6 @@ In the existing synthetic example, sample **NI-04-S01** has two containers with 
 
 The public replay presents captured application states with synthetic records. It cannot change a schedule, receive a container or submit results to the application. The operational Django and PostgreSQL application remains private.
 
-[Validation and scope](../validation.md#private-application-verification) records the application revision and selected checks previously verified. It also identifies source tests that were outside that run. The planned laboratory tour will need fresh verification after refurbishment; the existing record does not certify that future interface.
+[Validation and scope](../validation.md#private-application-verification) describes the application checks and their limits. Each new recording will need fresh verification of the screens it covers.
 
 [ML dataset integrity](ml-data-integrity.md) · [Quotation and approval automation](quotation-approvals.md) · [All three routes](../../README.md)
