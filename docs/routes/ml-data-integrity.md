@@ -4,13 +4,21 @@
 
 A bird can appear in several photographs from the same survey. Those related views need to stay connected when images are divided between training and evaluation. LADA checks recorded relationships and earlier dataset decisions as new evidence arrives.
 
-**[▶ Watch image review and dataset preparation](https://niccolen.github.io/LADA-Showcase/#view-b)** in the North Inlet Survey. The scenes show the same three birds across two views and then follow the evidence into dataset preparation. A dedicated ML video tour is planned for later.
+**[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**
+
+A field log links a bird in a new image to a bird in a protected test image. Check [source permissions](https://niccolen.github.io/LADA-Showcase/ml/#external), [group the encounter](https://niccolen.github.io/LADA-Showcase/ml/#encounters) and [follow the identity across visits](https://niccolen.github.io/LADA-Showcase/ml/#earlier). See [why the release stops](https://niccolen.github.io/LADA-Showcase/ml/#blocked) and how the team [freezes the corrected dataset](https://niccolen.github.io/LADA-Showcase/ml/#freeze).
+
+**[▶ Species workflow · 6 min 16 s](https://niccolen.github.io/LADA-Showcase/ml/workflow/)**
+
+Start with the batch upload, [review the species identification](https://niccolen.github.io/LADA-Showcase/ml/workflow/#queue) and [draw the third bird’s box](https://niccolen.github.io/LADA-Showcase/ml/workflow/#draw). In a separate practice scene, [label two species together](https://niccolen.github.io/LADA-Showcase/ml/workflow/#mixed-start). Back in the survey, [trace an individual crop](https://niccolen.github.io/LADA-Showcase/ml/workflow/#individuals) to the approved observation.
+
+Both videos use AI-generated images and fictional survey records. The field log supplies the identity link. The release contains five detection boxes and four classifier crops, with one training image and no validation images. These counts illustrate the export process and cannot establish model performance.
 
 [Try the interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) without installing anything. For a technical review, [run the Python example](../../example/README.md) or [inspect the implementation](../../example/encounters.py).
 
-## Start with one decision
+## Try a separate split example
 
-A and B share an encounter; B and C share a confirmed individual identity. The three images form one connected group. A's earlier test assignment protects the group. If C has system verification only, the new group is held for review because training-only evidence conflicts with that protected assignment.
+In the standalone audit, A and B share an encounter. B and C share a confirmed individual identity. The three images form one connected group. A's earlier test assignment protects the group. If C has system verification only, the new group is held for review because training-only evidence conflicts with that protected assignment.
 
 Change C's evidence in the browser, export its CSV and reproduce the result locally. From the repository root, with Python 3.10 or newer:
 

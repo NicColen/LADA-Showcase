@@ -88,6 +88,10 @@ The package lead returned version 2 for a sample reference check. Version 3 uses
 
 ## Species review
 
+**[▶ Species workflow · 6 min 16 s](https://niccolen.github.io/LADA-Showcase/ml/workflow/)**
+
+Follow the image batch from upload to identification approval, annotation and the species catalogue. [Jump to the two-species exercise](https://niccolen.github.io/LADA-Showcase/ml/workflow/#mixed-start). The dedicated recording uses AI-generated bird images and fictional records.
+
 The [identification queue](../assets/identification-review.png) separates pending, approved and returned submissions. An identification names the species. The observation records how many birds were present, and each image records where the visible birds were.
 
 ### Which birds appear twice?
@@ -114,6 +118,10 @@ In this separate correction example, a contributor proposes changing five to thr
 </details>
 
 ## Dataset preparation
+
+**[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**
+
+See how [encounter groups](https://niccolen.github.io/LADA-Showcase/ml/#encounters) and the field log affect the test split, then [inspect the frozen export](https://niccolen.github.io/LADA-Showcase/ml/#freeze). The recording uses AI-generated images and fictional records. The overview below uses a separate sample.
 
 The workbench summarizes a larger set of records than the two illustrations above. It lists four company images, one external image and eight targets. Seven targets have a recorded box and species review. The external Grey Plover target has none.
 

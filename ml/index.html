@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143f35">
+  <meta name="description" content="A bird in a new photo already appears in the test set. Follow the field log, the encounter groups and the release checks that keep both images together.">
+  <link rel="canonical" href="https://niccolen.github.io/LADA-Showcase/ml/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LADA Showcase">
+  <meta property="og:title" content="Keeping a test bird out of training · LADA">
+  <meta property="og:description" content="A bird in a new photo already appears in the test set. Follow the field log, the encounter groups and the release checks that keep both images together.">
+  <meta property="og:url" content="https://niccolen.github.io/LADA-Showcase/ml/">
+  <meta property="og:image" content="https://niccolen.github.io/LADA-Showcase/ml/poster.jpg">
+  <meta property="og:image:alt" content="The LADA encounter workspace for the East Pier images.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Keeping a test bird out of training · LADA</title>
+  <link rel="stylesheet" href="../quotation/player.css?v=3">
+  <script defer src="chapters.js"></script>
+  <script defer src="../quotation/player.js?v=3"></script>
+</head>
+<body>
+  <a class="skip" href="#tour">Skip to video</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../">LADA</a><span class="masthead-label">North Inlet</span>
+      <a class="repository" href="https://github.com/NicColen/LADA-Showcase#choose-a-route">All routes <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <p class="eyebrow">ML dataset integrity &nbsp; · &nbsp; 6 min 41 s &nbsp; · &nbsp; <a href="workflow/">Species workflow tour →</a></p>
+      <h1>Keeping a test bird out of training</h1>
+      <p>A bird in a new photo already appears in the test set. Follow the field log, the encounter groups and the release checks that keep both images together.</p>
+    </header>
+    <div class="layout" id="tour">
+      <section class="player" aria-label="ML dataset integrity tour">
+        <video id="ml-video" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Keeping a test bird out of training" aria-describedby="video-scope">
+          <source src="north-inlet-ml-integrity.mp4" type="video/mp4">
+          <a href="north-inlet-ml-integrity.mp4">Download the MP4</a> to watch the tour locally.
+        </video>
+        <div class="transport" id="transport" hidden>
+          <button id="play-pause" type="button">Play video</button>
+          <p id="video-duration" aria-label="Video duration"></p>
+        </div>
+        <p id="video-error" class="media-error" role="status" hidden>The video could not be loaded. <a href="north-inlet-ml-integrity.mp4" download>Download the MP4</a> to watch it locally.</p>
+        <div class="now-playing" id="now-playing" hidden>
+          <p class="eyebrow">Current chapter</p>
+          <h2 id="step-title"></h2>
+          <p id="step-description"></p>
+          <a id="step-link" href="#tour">Link to this chapter</a>
+        </div>
+        <p class="scope" id="video-scope">Recorded in LADA with AI-generated bird images and fictional survey records. English captions appear at the top of the video.</p>
+        <nav class="downloads" aria-label="Companion tour and resources">
+          <a class="document" href="workflow/">Watch the Species workflow tour <span aria-hidden="true">→</span></a>
+          <a href="../LADA-Demo.html">Try the split audit</a>
+          <a href="north-inlet-ml-integrity.mp4" download>Download video</a>
+        </nav>
+      </section>
+      <aside class="rail" aria-labelledby="chapters-title">
+        <h2 id="chapters-title">Explore the tour</h2>
+        <p class="chapter-intro">Choose any of the 10 chapters to jump to that point.</p>
+        <nav aria-label="Video chapters"><ol id="chapters"></ol></nav>
+        <noscript>The video controls work without JavaScript. Enable it to use chapter links.</noscript>
+      </aside>
+    </div>
+    <section class="amount" aria-labelledby="tour-question">
+      <h2 id="tour-question">Why do seven catalogue crops become four classifier crops?</h2>
+      <p>The partial image contributes two crops to the catalogue. The team leaves that image out of the release and uses one more bird for detection only. That leaves four classifier crops and five detection boxes. With one training image and no validation images, this example demonstrates dataset preparation and makes no claim about model accuracy.</p>
+      <p><a href="https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/ml-data-integrity.md">Explore the ML case study and runnable example →</a></p>
+    </section>
+    <footer>
+      <span>North Inlet Survey · East Pier</span>
+      <nav class="tour-links" aria-label="More about LADA"><a href="workflow/">Species workflow tour</a><a href="../">North Inlet overview</a><a href="../scheduling/">Scheduling tour</a><a href="../quotation/">Quotation tour</a></nav>
+    </footer>
+  </main>
+</body>
+</html>
