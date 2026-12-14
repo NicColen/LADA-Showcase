@@ -1,8 +1,11 @@
 (() => {
   "use strict";
-  const video = document.querySelector("#quotation-video, #scheduling-video");
-  const scheduling = video?.id === "scheduling-video";
-  const chapters = scheduling ? window.SCHEDULING_CHAPTERS : window.quotationVideo?.chapters;
+  const video = document.querySelector("#quotation-video, #scheduling-video, #ml-video");
+  const chapters = {
+    "scheduling-video": window.SCHEDULING_CHAPTERS,
+    "quotation-video": window.quotationVideo?.chapters,
+    "ml-video": window.ML_CHAPTERS,
+  }[video?.id];
   if (!video || !Array.isArray(chapters) || !chapters.length) return;
 
   const list = document.querySelector("#chapters");
@@ -89,7 +92,7 @@
     try { id = decodeURIComponent(location.hash.slice(1)); }
     catch { return; }
     const section = id.split("/")[0];
-    const destination = scheduling ? section : (legacyChapters[section] || section);
+    const destination = video.id === "quotation-video" ? (legacyChapters[section] || section) : section;
     const chapter = chapters.find(item => item.id === destination);
     if (chapter) seek(chapter);
   }

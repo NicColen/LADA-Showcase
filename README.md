@@ -7,7 +7,7 @@ LADA helps environmental teams prepare quotations, coordinate field and laborato
 **[▶ Watch the North Inlet Survey · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**  
 Start with this general application showcase: follow a survey through scheduling, sample collection and laboratory review, then see how wildlife images become reviewed dataset evidence. No installation or development knowledge is needed to watch.
 
-[Scheduling tour](https://niccolen.github.io/LADA-Showcase/scheduling/) · [Partner quotation demo](https://niccolen.github.io/LADA-Showcase/quotation/)
+[ML dataset integrity](https://niccolen.github.io/LADA-Showcase/ml/) · [Species workflow](https://niccolen.github.io/LADA-Showcase/ml/workflow/) · [Scheduling](https://niccolen.github.io/LADA-Showcase/scheduling/) · [Quotation and approval](https://niccolen.github.io/LADA-Showcase/quotation/)
 
 ## Choose a route
 
@@ -15,13 +15,25 @@ Each route explores a different part of the same LADA application. Start with a 
 
 | Route | Watch or explore | What it shows |
 | --- | --- | --- |
-| **1 · ML dataset integrity** | **[Watch image review and dataset scenes](https://niccolen.github.io/LADA-Showcase/#view-b)** in the North Inlet tour · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) | How repeated views of the same birds stay connected when preparing datasets. A dedicated ML video tour is planned for later. |
+| **1 · ML dataset integrity** | **[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**<br><br>**[▶ Species workflow · 6 min 16 s](https://niccolen.github.io/LADA-Showcase/ml/workflow/)** | **Dataset integrity** follows a bird across visits to keep it out of training. **Species workflow** shows how reviewers turn two images into one sighting, five boxes and a catalogue entry. |
 | **2 · Reliable laboratory workflows** | **[▶ Watch the scheduling tour · 6 min 31 s](https://niccolen.github.io/LADA-Showcase/scheduling/)** | Plan two East Pier visits, assign the field crew and link the lab tests. See how changing one person’s hours resolves a double booking. |
 | **3 · Quotation and approval automation** | **[▶ Watch the quotation tour · 4 min 58 s](https://niccolen.github.io/LADA-Showcase/quotation/)** | From capability and unit-price import to a manager's approval and an issued PDF. A fictional USD 3,080 quotation covers seven water and sediment tests, a field visit and the client report. |
 
 [ML case study](docs/routes/ml-data-integrity.md) · [Laboratory case study](docs/routes/laboratory-workflows.md) · [Quotation case study](docs/routes/quotation-approvals.md)
 
 The tours use synthetic records and captured application states. They show the workflow without changing real schedules, approving real results or issuing customer documents. The operational application, original photographs and laboratory records remain private.
+
+## ML dataset integrity
+
+**[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**
+
+Can a new image of a bird already in the test set slip into training? Follow [image permissions](https://niccolen.github.io/LADA-Showcase/ml/#external), [encounter groups](https://niccolen.github.io/LADA-Showcase/ml/#encounters) and [the field log](https://niccolen.github.io/LADA-Showcase/ml/#earlier) through a blocked release. See [what reaches the frozen export](https://niccolen.github.io/LADA-Showcase/ml/#freeze).
+
+**[▶ Species workflow · 6 min 16 s](https://niccolen.github.io/LADA-Showcase/ml/workflow/)**
+
+Follow two images from batch upload to an approved identification. [Draw the missing box](https://niccolen.github.io/LADA-Showcase/ml/workflow/#draw), [label two species in one image](https://niccolen.github.io/LADA-Showcase/ml/workflow/#mixed-start) and [trace a crop back to its source](https://niccolen.github.io/LADA-Showcase/ml/workflow/#individuals).
+
+Both recordings use AI-generated bird images and fictional survey records. [Try the interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) or [read the ML case study](docs/routes/ml-data-integrity.md).
 
 ## Reliable laboratory workflows
 
