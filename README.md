@@ -7,7 +7,7 @@ LADA helps environmental teams prepare quotations, coordinate field and laborato
 **[▶ Watch the North Inlet Survey · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**  
 Start with this general application showcase: follow a survey through scheduling, sample collection and laboratory review, then see how wildlife images become reviewed dataset evidence. No installation or development knowledge is needed to watch.
 
-Partner quotation demo · <https://niccolen.github.io/LADA-Showcase/quotation/>
+[Scheduling tour](https://niccolen.github.io/LADA-Showcase/scheduling/) · [Partner quotation demo](https://niccolen.github.io/LADA-Showcase/quotation/)
 
 ## Choose a route
 
@@ -16,7 +16,7 @@ Each route explores a different part of the same LADA application. Start with a 
 | Route | Watch or explore | What it shows |
 | --- | --- | --- |
 | **1 · ML dataset integrity** | **[Watch image review and dataset scenes](https://niccolen.github.io/LADA-Showcase/#view-b)** in the North Inlet tour · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) | How repeated views of the same birds stay connected when preparing datasets. A dedicated ML video tour is planned for later. |
-| **2 · Reliable laboratory workflows** | **[Watch the current collection and laboratory scenes](https://niccolen.github.io/LADA-Showcase/#selected)** · **[Full workflow tour: planned](docs/plans/laboratory-showcase.md)** | The current survey covers selected handoffs. The full tour will follow scheduling, locations, samples and containers through the analysis workbench and submissions, after the interface refurbishment. |
+| **2 · Reliable laboratory workflows** | **[▶ Watch the scheduling tour · 6 min 31 s](https://niccolen.github.io/LADA-Showcase/scheduling/)** | Plan two East Pier visits, assign the field crew and link the lab tests. See how changing one person’s hours resolves a double booking. |
 | **3 · Quotation and approval automation** | **[▶ Watch the quotation tour · 4 min 58 s](https://niccolen.github.io/LADA-Showcase/quotation/)** | From capability and unit-price import to a manager's approval and an issued PDF. A fictional USD 3,080 quotation covers seven water and sediment tests, a field visit and the client report. |
 
 [ML case study](docs/routes/ml-data-integrity.md) · [Laboratory case study](docs/routes/laboratory-workflows.md) · [Quotation case study](docs/routes/quotation-approvals.md)
@@ -25,9 +25,9 @@ The tours use synthetic records and captured application states. They show the w
 
 ## Reliable laboratory workflows
 
-The laboratory route spans **sampling and analysis assignment scheduling → location configuration → sample planning → collection → reception → container tracking → analysis workbench → submissions**. Container identity and status connect the handoffs across these stages.
+[Part 1 · Scheduling](https://niccolen.github.io/LADA-Showcase/scheduling/) follows one crew from the package planner to the staff timeline. Jump to [grouping the crew](https://niccolen.github.io/LADA-Showcase/scheduling/#group-crew), [creating linked lab work](https://niccolen.github.io/LADA-Showcase/scheduling/#linked-analysis) or [resolving a conflict](https://niccolen.github.io/LADA-Showcase/scheduling/#conflict-check).
 
-A dedicated walkthrough will follow the interface refurbishment. The [storyboard and acceptance plan](docs/plans/laboratory-showcase.md) define its scope; existing survey captures illustrate selected steps and do not yet demonstrate this complete route. The [laboratory case study](docs/routes/laboratory-workflows.md) explains how LADA coordinates changes and keeps review decisions attached to the right submissions.
+The North Inlet Survey also shows [sample collection](https://niccolen.github.io/LADA-Showcase/#selected) and [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt). The [next part](docs/plans/laboratory-showcase.md) will cover locations, sample planning, collection, reception, container tracking, analysis and submissions. The [laboratory case study](docs/routes/laboratory-workflows.md) explains how LADA keeps assignments and review decisions connected.
 
 ## Quotation and approval automation
 

@@ -67,7 +67,9 @@ h2 { font-size:clamp(23px,2vw,29px); line-height:1.18; letter-spacing:-.03em; ma
 #position { font-variant-numeric:tabular-nums; color:var(--sub); font-size:13px; white-space:nowrap }
 #next,#audit { color:white; background:var(--green); border-color:var(--green) }
 #next:hover,#audit:hover { background:#094d3b }
-footer { padding:14px 0 20px }
+footer { padding:14px 0 20px; flex-wrap:wrap }
+.more-tours { display:flex; flex-wrap:wrap; gap:4px 18px }
+.more-tours a { display:inline-flex; min-height:36px; align-items:center; color:var(--green); font-weight:600 }
 footer button { background:transparent; border-color:transparent; padding:4px 6px; color:var(--green); min-height:36px }
 dialog { width:min(96vw,1540px); padding:0; border:none; border-radius:12px; color:inherit; background:var(--paper); max-width:96vw; max-height:94dvh }
 dialog::backdrop { background:#071d19b5 }
@@ -180,7 +182,7 @@ body:has(dialog[open]) { overflow:hidden }
     </div>
   </aside>
 </main>
-<footer><span>LAMS interface · Synthetic records</span><button id="reset">Restart tour</button></footer>
+<footer><span>LAMS interface · Synthetic records</span><div class="more-tours"><a href="https://niccolen.github.io/LADA-Showcase/scheduling/">Scheduling tour</a><a href="https://niccolen.github.io/LADA-Showcase/quotation/">Quotation tour</a></div><button id="reset">Restart tour</button></footer>
 <noscript>Enable JavaScript for the tour or <a href="https://github.com/NicColen/LADA-Showcase/blob/main/docs/tour.md">read the illustrated walkthrough on GitHub</a>.</noscript>
 </div>
 <dialog id="viewer" aria-label="Original LAMS screen">
