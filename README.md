@@ -1,10 +1,10 @@
 # LADA · Environmental workflows and ML data integrity
 
-## [▶ New LADA film · North Inlet Survey (3:16)](https://niccolen.github.io/LADA-Showcase/)
+## [▶ New film · LADA in action (3:16)](https://niccolen.github.io/LADA-Showcase/)
 
-[![Watch the LADA film. Three Common Sandpipers stand at the water’s edge at North Inlet.](film/poster.jpg)](https://niccolen.github.io/LADA-Showcase/)
+[![Play LADA in action. One survey. Many hands. An illustrated sandpiper stands in a tracking frame.](film/intro.svg)](https://niccolen.github.io/LADA-Showcase/)
 
-**One survey. Many hands.** Follow a coastal survey team as they turn two views of a flock into a reviewed dataset, schedule a return visit and prepare a client quotation in LADA.
+Follow a coastal survey team as they turn two views of a flock into a reviewed dataset, schedule a return visit and prepare a client quotation in LADA.
 
 [0:04 · Species and ML](https://niccolen.github.io/LADA-Showcase/#species) · [1:20 · Scheduling](https://niccolen.github.io/LADA-Showcase/#scheduling) · [2:20 · Quotation](https://niccolen.github.io/LADA-Showcase/#quotation)
 

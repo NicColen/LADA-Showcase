@@ -5,7 +5,7 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 
 const home = pathToFileURL(resolve(process.argv[2] || "LADA-Tour.html")).href;
-const movie = new URL("film/north-inlet-survey.mp4", home).href;
+const movie = new URL("film/north-inlet-survey.mp4?v=2", home).href;
 const site = "https://niccolen.github.io/LADA-Showcase/";
 
 async function testFilm(browser, width, height) {

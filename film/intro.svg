@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="title desc">
+  <title id="title">Play LADA in action</title>
+  <desc id="desc">One survey. Many hands. A Common Sandpiper stands on the shore in a mint tracking frame.</desc>
+  <defs>
+    <linearGradient id="bay" x2="1" y2="0.55">
+      <stop stop-color="#062d29"/><stop offset=".62" stop-color="#0b4339"/><stop offset="1" stop-color="#125746"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffdc9f"/><stop offset="1" stop-color="#f4ac64"/>
+    </linearGradient>
+    <pattern id="shore" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="6" fill="#fff"/>
+    </pattern>
+    <mask id="reflection">
+      <path fill="#fff" d="M720 0h480v270H720z"/><path fill="url(#shore)" d="M720 270h480v80H720z"/>
+    </mask>
+    <path id="depth" d="M655 -70C866 44 571 147 692 286S945 393 858 510M1127 -59C1049 92 1299 79 1210 238S1040 403 1105 500"/>
+    <path id="feathers" d="M344 323q13 18 46 15m-2-4q16 19 49 14m0-3q16 19 49 14m-118-4q15 19 49 14m-2-4q16 20 49 15m0-3q16 17 49 15" fill="none" stroke="#ddbb88" stroke-width="4"/>
+  </defs>
+  <path fill="url(#bay)" d="M0 0h1280v440H0z"/>
+  <g fill="none" stroke="#8bebc0" stroke-width="1.6" opacity=".13">
+    <use href="#depth" x="-60"/><use href="#depth" x="-34"/><use href="#depth" x="-6"/><use href="#depth" x="24"/>
+    <use href="#depth" x="56"/><use href="#depth" x="90"/><use href="#depth" x="126"/><use href="#depth" x="164"/>
+  </g>
+  <g fill="#fbf9f0">
+    <path d="M88 76V58h18m130 0h18v18M88 102v18h18m130 0h18v-18" stroke="#a1f0c8" stroke-width="3" fill="none"/>
+    <text x="171" y="105" font-family="Arial Black,Arial,sans-serif" text-anchor="middle" font-weight="900" font-size="46" letter-spacing="-2">LADA</text>
+    <text font-family="Georgia,serif" font-size="82" letter-spacing="-2.4">
+      <tspan x="83" y="222">One survey.</tspan>
+      <tspan x="83" y="310" font-style="italic">Many hands.</tspan>
+    </text>
+    <circle cx="111" cy="379" r="24" fill="#a1f0c8"/>
+    <path fill="#06352e" d="m105 367 18 12-18 12z"/>
+    <text x="156" y="387" font-family="Arial,sans-serif" font-size="23" font-weight="bold" letter-spacing="3">PLAY FILM</text>
+    <text x="344" y="387" font-family="Arial,sans-serif" font-size="23" fill="#a1f0c8">3:16</text>
+  </g>
+  <circle cx="945" cy="204" r="151" fill="url(#sun)" mask="url(#reflection)"/>
+  <!-- The sandpiper and the corner marks echo the film's species title. -->
+  <g transform="translate(657 6) scale(.65)">
+    <g fill="none" stroke-width="8">
+      <path stroke="#a59c6c" d="M366 456L367 495L320 542L269 549M320 542l17 4"/>
+      <path stroke="#e6bd76" d="M432 462L476 508L496 552L445 556M496 552l13 6"/>
+    </g>
+    <path fill="#292f2c" d="M465 342Q558 385 746 441L702 460L485 424"/>
+    <path fill="#d7b78b" d="M511 386Q632 431 723 447L702 453L506 412"/>
+    <path fill="#fff9e8" d="M181 250C195 188 264 186 304 223C355 276 386 275 461 304C533 333 564 399 649 430C578 449 537 477 442 486C335 497 212 467 211 368C209 338 234 306 204 289Q181 276 181 250"/>
+    <path fill="#e0d8bf" d="M218 400C259 461 376 478 490 442L636 428C560 459 477 496 378 486Q254 475 218 400"/>
+    <path fill="#b4956e" d="M181 253C188 197 247 184 293 214C331 240 336 262 404 283Q467 303 505 345L338 310Q295 303 305 351L330 406C268 360 229 392 211 359Q221 307 200 287Q181 269 181 253"/>
+    <path fill="#fff9e8" d="M182 251C205 233 260 223 304 251Q242 239 188 263M188 272Q207 284 262 275Q237 291 218 345Q225 310 188 272"/>
+    <path fill="#634e3e" d="M183 259C204 253 252 249 301 265Q256 264 223 279L197 273"/>
+    <path fill="#202d29" stroke="#bd9e6d" stroke-width="2" d="M193 258C148 266 102 284 49 308Q94 302 197 273"/>
+    <circle cx="225" cy="256" r="13" fill="#131d18" stroke="#efdca8" stroke-width="3"/><circle cx="221" cy="251" r="3.8" fill="white"/>
+    <path fill="#74583f" d="M315 313C348 267 454 289 525 336Q612 395 714 435Q631 450 532 440C423 431 326 398 315 313"/>
+    <path fill="#98744e" d="M335 312C380 274 481 311 540 344Q628 406 707 434Q614 407 528 401Q391 384 335 312"/>
+    <path fill="#433933" d="M390 376C480 394 590 397 710 434Q613 453 511 436Q428 413 390 376"/>
+    <path fill="#fff9e8" d="M391 376C446 392 550 396 635 418Q471 409 391 376"/>
+    <use href="#feathers"/>
+    <path stroke="#76553b" stroke-width="4" d="M261 293l6 10m11-7 5 9m12-6 4 8m-32 4 6 11m12-7 5 11m-14 7 6 10"/>
+  </g>
+  <g fill="none" stroke="#a1f0c8">
+    <path stroke-width="4" d="M667 148v-40h40m406 0h40v40M667 339v40h40m406 0h40v-40"/>
+    <path stroke-width="2.3" d="M788 364h98m24 6h107m-193 12h139m32 0h75m-205 15h147"/>
+    <path stroke-width="1.5" opacity=".55" d="M706 354h95m219-4h90m-345 17h103m-144 25h77m124 15h110"/>
+  </g>
+</svg>
