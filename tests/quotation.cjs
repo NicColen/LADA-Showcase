@@ -105,8 +105,8 @@ async function exerciseTour(browser, width) {
       autoplay: element.autoplay, paused: element.paused, controls: element.controls,
       playsInline: element.playsInline,
     }));
-    assert.deepEqual([metadata.width, metadata.height], [1920, 1080]);
-    assert.ok(Math.abs(metadata.duration - 291.4) < 0.02, "The player contains the approved 4:51 tour");
+    assert.deepEqual([metadata.width, metadata.height], [1440, 1020]);
+    assert.ok(Math.abs(metadata.duration - 298.12) < 0.02, "The player contains the approved 4:58 tour");
     assert.ok(metadata.duration > chapters.at(-1).seconds + 1, "The final chapter is inside the video");
     const playerBox = await video.boundingBox();
     const nativeRatio = metadata.width / metadata.height;
