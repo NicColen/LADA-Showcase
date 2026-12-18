@@ -47,6 +47,6 @@ The audit accepts explicit links and proposed partitions. It does not decode ima
 
 Known-group protection cannot eliminate unknown identities, recurring backgrounds or site correlations. This case study provides no model accuracy result or measured reduction in leakage. See the [evaluation limits](../engineering.md#evaluation-limits).
 
-For the review context, [inspect the same three birds across two views](https://niccolen.github.io/LADA-Showcase/#view-b) and then [open the dataset scenes](https://niccolen.github.io/LADA-Showcase/#targets). These synthetic replays illustrate the application; the Python audit is the independently runnable part.
+In the interactive screen replay, [inspect the same three birds across two views](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#view-b) and [open the dataset scenes](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#targets). The Python audit runs independently of the replay.
 
 [Laboratory workflows](laboratory-workflows.md) · [Quotation and approvals](quotation-approvals.md) · [All three routes](../../README.md#choose-a-route)

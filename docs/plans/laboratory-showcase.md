@@ -38,7 +38,7 @@ Before recording the follow-up, settle the layouts for location configuration, s
 
 Give each screen a clear current assignment or sample, status and next action. Confirm that dense schedules and tables remain usable on supported widths. Choose desktop captures for planning and analysis, with mobile captures where collection and reception benefit from them. Record both English and Simplified Chinese checks if both remain supported; choose one presentation language for a coherent first tour.
 
-Retain the existing survey replay as a reference while this work is pending. Do not describe its selected laboratory scenes as the completed dedicated tour, or replace established links before a replacement has been verified.
+Retain the [interactive screen replay](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#selected) as a reference while this work is pending. Do not describe its selected laboratory scenes as the completed dedicated tour, or replace established links before a replacement has been verified.
 
 ## Evidence required before release
 
