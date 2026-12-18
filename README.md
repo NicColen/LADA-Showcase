@@ -17,7 +17,7 @@ Each route explores a different part of the same LADA application. Start with a 
 | --- | --- | --- |
 | **1 · ML dataset integrity** | **[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**<br><br>**[▶ Species workflow · 6 min 16 s](https://niccolen.github.io/LADA-Showcase/ml/workflow/)** | **Dataset integrity** follows a bird across visits to keep it out of training. **Species workflow** shows how reviewers turn two images into one sighting, five boxes and a catalogue entry. |
 | **2 · Reliable laboratory workflows** | **[▶ Watch the scheduling tour · 6 min 31 s](https://niccolen.github.io/LADA-Showcase/scheduling/)** | Plan two East Pier visits, assign the field crew and link the lab tests. See how changing one person’s hours resolves a double booking. |
-| **3 · Quotation and approval automation** | **[▶ Watch the quotation tour · 4 min 58 s](https://niccolen.github.io/LADA-Showcase/quotation/)** | From capability and unit-price import to a manager's approval and an issued PDF. A fictional USD 3,080 quotation covers seven water and sediment tests, a field visit and the client report. |
+| **3 · Quotation and approval automation** | **[▶ Watch the quotation tour · 4 min 51 s](https://niccolen.github.io/LADA-Showcase/quotation/)** | From capability and unit-price import to a manager's approval and an issued PDF. A fictional USD 3,080 quotation covers seven water and sediment tests, a field visit and the client report. |
 
 [ML case study](docs/routes/ml-data-integrity.md) · [Laboratory case study](docs/routes/laboratory-workflows.md) · [Quotation case study](docs/routes/quotation-approvals.md)
 
@@ -45,7 +45,7 @@ The North Inlet Survey also shows [sample collection](https://niccolen.github.io
 
 [Watch the quotation tour](https://niccolen.github.io/LADA-Showcase/quotation/). One field visit covers two sites. The quotation assigns three rounds to each water test and one round to each sediment test. A manager approves the USD 3,080 quotation, then a salesperson edits the wording and issues the client copy on the laboratory’s letterhead.
 
-The first catalogue test supplies its method and rate, and the second inherits the two survey locations. For the final sediment test, Alex replaces a catalogue entry with a custom test at USD 85 per site. The issued PDF lists the USD 170 line and the separately selected USD 150 assessment report. [Quotation case study](docs/routes/quotation-approvals.md)
+The first catalogue test supplies its method and rate, and the second inherits the two survey locations. Alex uses **Add custom item** to enter Sediment ash content as the seventh test at USD 85 per site. The issued PDF lists the USD 170 line and the separately selected USD 150 assessment report. [Quotation case study](docs/routes/quotation-approvals.md)
 
 ## Follow the application workflow
 

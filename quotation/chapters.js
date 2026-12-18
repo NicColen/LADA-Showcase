@@ -34,39 +34,39 @@ window.quotationVideo = {
     },
     {
       "id": "survey-scope",
-      "title": "Review the seven test rows",
-      "body": "Add dissolved oxygen, then see the expanded table of seven catalogue tests.",
+      "title": "Build the six catalogue rows",
+      "body": "Alex selects dissolved oxygen. Nitrate, orthophosphate and moisture complete the six catalogue tests.",
       "seconds": 104.16
     },
     {
-      "title": "Replace a catalogue test",
+      "title": "Add a custom test",
       "id": "custom-row",
-      "body": "Remove Organic matter and enter Sediment ash content as a custom test at USD 85 per site.",
-      "seconds": 121.24
+      "body": "Alex chooses Add custom item and enters Sediment ash content at USD 85 per site, or USD 170 for two sites.",
+      "seconds": 117.8
     },
     {
       "id": "fees-total",
       "title": "Price the field visit",
       "body": "Price two sampling staff, check the assessment report and enter USD 150.",
-      "seconds": 151.08
+      "seconds": 144.36
     },
     {
       "id": "approve-quotation",
       "title": "Approve the terms",
       "body": "Morgan reviews the seven test lines, field charges and USD 3,080 total, then approves the quotation for printing.",
-      "seconds": 177.12
+      "seconds": 170.4
     },
     {
       "id": "pdf-draft",
       "title": "Edit the PDF wording",
       "body": "Alex adjusts the client-facing title on the laboratory letterhead and saves a private draft for the partner.",
-      "seconds": 207.04
+      "seconds": 200.32
     },
     {
       "id": "issue",
       "title": "Issue the client PDF",
       "body": "Read the custom USD 170 test and USD 150 report fee in the issued USD 3,080 quotation.",
-      "seconds": 240.92
+      "seconds": 234.2
     }
   ]
 };
