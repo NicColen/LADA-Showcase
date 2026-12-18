@@ -60,8 +60,19 @@ async function testFilm(browser, width, height) {
       return !v.paused && v.currentTime > 0.5 && v.getVideoPlaybackQuality().totalVideoFrames >= 6;
     });
     const frame = await film.boundingBox();
-    const available = Math.min(width, height * 16 / 9, 1920);
-    assert.ok(frame.width >= available * (width < 600 ? .99 : .88), JSON.stringify(frame));
+    const title = await page.locator(".intro h1").boundingBox();
+    const chapters = await page.locator(".intro .chapters").boundingBox();
+    if (width > 980) {
+      const original = Math.min(width * .92, 1480) * .96 * 2.65 / 3.65;
+      assert.ok(frame.width > original && frame.width < original * 1.12, JSON.stringify(frame));
+      for (const item of [title, chapters]) {
+        assert.ok(item.x > frame.x + frame.width && item.y < frame.y + frame.height,
+          "The title and chapter links should sit beside the film");
+      }
+    } else {
+      assert.ok(frame.width >= Math.min(width, height * 16 / 9, 812) * .94, JSON.stringify(frame));
+      assert.ok(title.y >= frame.y + frame.height && chapters.y > title.y);
+    }
     assert.ok(Math.abs(frame.height - frame.width * 9 / 16) < 1, JSON.stringify(frame));
     assert.ok(frame.y >= -1 && frame.y + frame.height <= height + 1, JSON.stringify(frame));
     assert.ok(frame.x >= -1 && frame.x + frame.width <= width + 1, JSON.stringify(frame));
