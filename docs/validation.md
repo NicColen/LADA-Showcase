@@ -4,7 +4,7 @@
 
 # What can be checked from this repository
 
-The showcase contains a runnable split audit, synthetic application screens and engineering notes. The audit has its own tests and GitHub Actions workflow. Application behavior described in the tour and notes is supported by a separate, private codebase; its verification record is summarized below.
+The showcase contains the [North Inlet Survey film](https://niccolen.github.io/LADA-Showcase/), detailed tours, a runnable split audit and engineering notes. The audit has its own tests and GitHub Actions workflow. Application behavior described in the tour and notes is supported by a separate, private codebase; its verification record is summarized below.
 
 ## Reproduce the split audit
 
@@ -43,7 +43,9 @@ The private source also contains tests for duplicate generation under concurrent
 
 ## Interpreting the evidence
 
-The [tour](tour.md) switches between recorded states using synthetic records and illustrated birds. It does not submit changes to the application. Its screens show how a workflow is presented; the standalone audit provides executable evidence for its narrower set of rules.
+The [North Inlet Survey film](https://niccolen.github.io/LADA-Showcase/) runs for 3 min 16 s at 1920 × 1080 and 25 frames per second. It shows the LADA interface using fictional records and AI-generated bird photos. The target suggestions and confidence scores are simulated. The [release sequence](https://niccolen.github.io/LADA-Showcase/#release) shows how a reviewer can exclude one classification crop while keeping its detection box.
+
+The [interactive screen replay](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html) uses captured states and illustrated birds. Neither player submits changes to the application. The standalone audit lets readers run the grouping and split rules on their own data.
 
 The probability calculation in the example assumes independent random split assignment. It is not a measured leakage rate or model result. Grouping can enforce known relationships while leaving unknown identities, recurring backgrounds and site correlations unresolved. The [evaluation limits](engineering.md#evaluation-limits) explain what a broader study would need to investigate.
 

@@ -24,7 +24,8 @@ jobs:
         run: |
           mkdir -p _site/assets _site/tour _site/actual
           cp LADA-Tour.html _site/index.html
-          cp LADA-Demo.html _site/
+          cp LADA-Demo.html LADA-Tour.html LADA-Scenes.html _site/
+          cp -R film _site/film
           cp -R quotation _site/quotation
           cp -R scheduling _site/scheduling
           cp -R ml _site/ml
@@ -36,6 +37,9 @@ jobs:
           cp assets/{identification-review,count-correction,targets-a,targets-b1,targets-b2,targets-b3}.png _site/assets/
           cp assets/{ml-readiness,cohort,tour-preview}.png _site/assets/
           test -s _site/index.html
+          test -s _site/film/north-inlet-survey.mp4
+          test -s _site/film/poster.jpg
+          test -s _site/LADA-Scenes.html
           test -s _site/LADA-Demo.html
           test -s _site/quotation/index.html
           test -s _site/scheduling/index.html
@@ -46,7 +50,8 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/tour-qa" --no-save --no-package-lock --ignore-scripts --no-fund --no-audit playwright-core@1.62.1
           NODE_PATH="$RUNNER_TEMP/tour-qa/node_modules" node tests/ml.cjs _site/index.html
-          NODE_PATH="$RUNNER_TEMP/tour-qa/node_modules" node tests/tour.cjs _site/index.html
+          NODE_PATH="$RUNNER_TEMP/tour-qa/node_modules" node tests/film.cjs _site/index.html
+          NODE_PATH="$RUNNER_TEMP/tour-qa/node_modules" node tests/tour.cjs _site/LADA-Scenes.html
           NODE_PATH="$RUNNER_TEMP/tour-qa/node_modules" node tests/quotation.cjs _site/quotation/index.html
           NODE_PATH="$RUNNER_TEMP/tour-qa/node_modules" node tests/scheduling.cjs _site/scheduling/index.html
       - name: Upload site

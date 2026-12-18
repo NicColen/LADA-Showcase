@@ -1,17 +1,18 @@
 # LADA · Environmental workflows and ML data integrity
 
-LADA helps environmental teams prepare quotations, coordinate field and laboratory work, and turn reviewed wildlife observations into datasets for machine learning. **LAMS** is the application's web interface.
+## [▶ Watch North Inlet Survey · 3:16](https://niccolen.github.io/LADA-Showcase/)
 
-## Watch LADA in use
+[![Watch the LADA film. Three Common Sandpipers stand at the water’s edge at North Inlet.](film/poster.jpg)](https://niccolen.github.io/LADA-Showcase/)
 
-**[▶ Watch the North Inlet Survey · 2 min 24 s](https://niccolen.github.io/LADA-Showcase/)**  
-Start with this general application showcase: follow a survey through scheduling, sample collection and laboratory review, then see how wildlife images become reviewed dataset evidence. No installation or development knowledge is needed to watch.
+**One survey. Many hands.** Follow a coastal survey team as they turn two views of a flock into a reviewed dataset, schedule a return visit and prepare a client quotation in LADA.
 
-[ML dataset integrity](https://niccolen.github.io/LADA-Showcase/ml/) · [Species workflow](https://niccolen.github.io/LADA-Showcase/ml/workflow/) · [Scheduling](https://niccolen.github.io/LADA-Showcase/scheduling/) · [Quotation and approval](https://niccolen.github.io/LADA-Showcase/quotation/)
+[0:04 · Species and ML](https://niccolen.github.io/LADA-Showcase/#species) · [1:20 · Scheduling](https://niccolen.github.io/LADA-Showcase/#scheduling) · [2:20 · Quotation](https://niccolen.github.io/LADA-Showcase/#quotation)
+
+The film uses the LADA interface with fictional records and AI-generated bird photos. The suggested boxes and confidence scores are simulated.
 
 ## Choose a route
 
-Each route explores a different part of the same LADA application. Start with a tour, then open the accompanying notes for more detail.
+Explore each workflow in detail with a longer tour and a case study.
 
 | Route | Watch or explore | What it shows |
 | --- | --- | --- |
@@ -39,7 +40,7 @@ Both recordings use AI-generated bird images and fictional survey records. [Try 
 
 [Part 1 · Scheduling](https://niccolen.github.io/LADA-Showcase/scheduling/) follows one crew from the package planner to the staff timeline. Jump to [grouping the crew](https://niccolen.github.io/LADA-Showcase/scheduling/#group-crew), [creating linked lab work](https://niccolen.github.io/LADA-Showcase/scheduling/#linked-analysis) or [resolving a conflict](https://niccolen.github.io/LADA-Showcase/scheduling/#conflict-check).
 
-The North Inlet Survey also shows [sample collection](https://niccolen.github.io/LADA-Showcase/#selected) and [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt). The [next part](docs/plans/laboratory-showcase.md) will cover locations, sample planning, collection, reception, container tracking, analysis and submissions. The [laboratory case study](docs/routes/laboratory-workflows.md) explains how LADA keeps assignments and review decisions connected.
+The interactive replay includes [sample collection](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#selected) and [laboratory review](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#receipt). The [next part](docs/plans/laboratory-showcase.md) will cover locations, sample planning, collection, reception, container tracking, analysis and submissions. The [laboratory case study](docs/routes/laboratory-workflows.md) explains how LADA keeps assignments and review decisions connected.
 
 ## Quotation and approval automation
 
@@ -47,15 +48,11 @@ The North Inlet Survey also shows [sample collection](https://niccolen.github.io
 
 The first catalogue test supplies its method and rate, and the second inherits the two survey locations. Alex chooses **Add custom item** to enter Sediment ash content as the seventh test at USD 85 per site. The issued PDF lists the USD 170 line and the separately selected USD 150 assessment report. [Quotation case study](docs/routes/quotation-approvals.md)
 
-## Follow the application workflow
+## Explore individual screens
 
-The [North Inlet Survey](https://niccolen.github.io/LADA-Showcase/) connects the individual stories. In its wildlife scenes, two views of three Common Sandpipers contain five image boxes; LADA keeps the observation count separate from those repeated appearances.
+In the [interactive replay](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html), select a bird in the [wider photograph](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#view-b) or inspect the [dataset checks](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#targets). **LAMS** is LADA’s web interface. The [illustrated guide](docs/tour.md) and [PDF walkthrough](LADA-Showcase.pdf) explain the screens.
 
-[![Watch the North Inlet Survey: three individually boxed sandpipers in the wildlife review scene.](assets/tour-preview.png)](https://niccolen.github.io/LADA-Showcase/)
-
-Jump to [field collection](https://niccolen.github.io/LADA-Showcase/#selected), [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt), [species review](https://niccolen.github.io/LADA-Showcase/#view-b) or [ML datasets](https://niccolen.github.io/LADA-Showcase/#targets). The [screen tour](docs/tour.md) and [PDF walkthrough](LADA-Showcase.pdf) offer alternative ways to browse.
-
-For offline use, download and extract the repository ZIP, then open [LADA-Tour.html](LADA-Tour.html) beside the `actual`, `tour` and `assets` folders.
+For offline viewing, extract the repository ZIP and open [LADA-Tour.html](LADA-Tour.html) for the film or [LADA-Scenes.html](LADA-Scenes.html) for the replay. Keep the folders together.
 
 ## For a technical review
 

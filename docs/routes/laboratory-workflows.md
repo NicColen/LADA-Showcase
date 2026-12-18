@@ -20,7 +20,7 @@ Can Kai stay at East Pier until 17:00 if Ada needs to be at another site by noon
 
 ### After scheduling
 
-The North Inlet Survey shows [field collection](https://niccolen.github.io/LADA-Showcase/#selected) and [laboratory review](https://niccolen.github.io/LADA-Showcase/#receipt). Follow a sample’s containers to the laboratory, then inspect the submitted result and its review history.
+The interactive screen replay shows [field collection](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#selected) and [laboratory review](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#receipt). Follow a sample’s containers to the laboratory, then inspect the submitted result and its review history.
 
 The [next part of the workflow tour](../plans/laboratory-showcase.md) will follow the sample through the remaining stages after the interface update.
 

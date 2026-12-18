@@ -1,9 +1,9 @@
-// Run against LADA-Tour.html or pass the path to the staged Pages index.
+// Run against LADA-Scenes.html or pass the path to the staged replay page.
 const { chromium } = require("playwright-core");
 const { pathToFileURL } = require("node:url");
 const { resolve } = require("node:path");
 const assert = require("node:assert/strict");
-const url = pathToFileURL(resolve(process.argv[2] || "LADA-Tour.html")).href;
+const url = pathToFileURL(resolve(process.argv[2] || "LADA-Scenes.html")).href;
 const names = "timeline staff package extension selected collected receipt delivery history queue count view-a view-b targets groups cohort".split(" ");
 
 async function run(browser, width) {
