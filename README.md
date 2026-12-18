@@ -1,6 +1,6 @@
 # LADA · Environmental workflows and ML data integrity
 
-## [▶ Watch North Inlet Survey · 3:16](https://niccolen.github.io/LADA-Showcase/)
+## [▶ New LADA film · North Inlet Survey (3:16)](https://niccolen.github.io/LADA-Showcase/)
 
 [![Watch the LADA film. Three Common Sandpipers stand at the water’s edge at North Inlet.](film/poster.jpg)](https://niccolen.github.io/LADA-Showcase/)
 

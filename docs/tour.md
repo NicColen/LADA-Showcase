@@ -2,7 +2,7 @@
 
 # North Inlet Survey
 
-## [▶ Watch the LADA film · 3:16](https://niccolen.github.io/LADA-Showcase/)
+## [▶ New LADA film · North Inlet Survey (3:16)](https://niccolen.github.io/LADA-Showcase/)
 
 A field crew photographs a flock at East Pier. One view shows two sandpipers and a wider view shows all three. Follow the team as they prepare a dataset, schedule a return visit and issue a quotation for water and sediment testing.
 

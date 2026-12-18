@@ -33,6 +33,8 @@
   function play() {
     reveal();
     status.textContent = "";
+    const frame = film.getBoundingClientRect();
+    if (frame.top < 0 || frame.bottom > innerHeight) film.scrollIntoView({block:"center"});
     film.play().catch(e => {
       if (e.name !== "AbortError" && !film.error) status.textContent = "Use the video controls to start playback.";
     });
@@ -71,7 +73,6 @@
     if (location.hash !== a.hash) history.replaceState(null, "", a.hash);
     seek();
     play();
-    if (film.getBoundingClientRect().top < 0) film.scrollIntoView({block:"center"});
   }));
   window.addEventListener("hashchange", () => { if (!replay()) seek(); });
 })();
