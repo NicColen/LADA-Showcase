@@ -5,68 +5,68 @@ window.quotationVideo = {
     {
       "id": "capabilities",
       "title": "Propose the workbook",
-      "body": "Alex proposes prices for two coastal-water tests to add to the approved methods available for the survey.",
+      "body": "Alex compares two coastal water methods and submits their USD prices for approval.",
       "seconds": 0
     },
     {
       "id": "approve-catalogue",
       "title": "Release the catalogue",
-      "body": "Morgan opens the proposed workbook, reviews the changes and releases the catalogue.",
+      "body": "Morgan reviews the workbook and approves both methods.",
       "seconds": 22.8
     },
     {
       "id": "project-brief",
       "title": "Set up the quotation",
-      "body": "Alex enters the client contact and contract start date for water and sediment sampling at East Pier and Marsh Point.",
+      "body": "Enter the client contact and contract date for a day at East Pier and Marsh Point.",
       "seconds": 38.36
     },
     {
       "id": "select-capability",
       "title": "Price the first test",
-      "body": "Choose pH from the catalogue and price testing at two sites.",
-      "seconds": 65.68
+      "body": "Choose pH and set two sites. The catalogue supplies the method, rate and frequency.",
+      "seconds": 64.28
     },
     {
       "id": "inherit-fields",
       "title": "Add a related test",
-      "body": "Conductivity carries over the two locations. Its own catalogue price brings the two test lines to USD 1,200.",
-      "seconds": 87.04
+      "body": "Conductivity inherits the category and site count, then uses its own price.",
+      "seconds": 85.64
     },
     {
       "id": "survey-scope",
-      "title": "Review the seven test rows",
-      "body": "Add dissolved oxygen, then see the expanded table of seven catalogue tests.",
-      "seconds": 104.16
+      "title": "Build the six catalogue rows",
+      "body": "Add dissolved oxygen, then review six tests across three categories through Moisture.",
+      "seconds": 102.76
     },
     {
-      "title": "Replace a catalogue test",
       "id": "custom-row",
-      "body": "Remove Organic matter and enter Sediment ash content as a custom test at USD 85 per site.",
-      "seconds": 121.24
+      "title": "Add a custom test",
+      "body": "Enter Sediment ash content at USD 85 per site. The seventh row adds USD 170.",
+      "seconds": 122.76
     },
     {
       "id": "fees-total",
       "title": "Price the field visit",
-      "body": "Price two sampling staff, check the assessment report and enter USD 150.",
-      "seconds": 151.08
+      "body": "Enter the sampling team and enable the USD 150 assessment report.",
+      "seconds": 149.48
     },
     {
       "id": "approve-quotation",
       "title": "Approve the terms",
-      "body": "Morgan reviews the seven test lines, field charges and USD 3,080 total, then approves the quotation for printing.",
-      "seconds": 177.12
+      "body": "Morgan reviews the submitted quotation and authorizes printing at USD 3,080.",
+      "seconds": 176.96
     },
     {
       "id": "pdf-draft",
       "title": "Edit the PDF wording",
-      "body": "Alex adjusts the client-facing title on the laboratory letterhead and saves a private draft for the partner.",
-      "seconds": 207.04
+      "body": "Edit the project title in the PDF preview and save the Partner issue draft.",
+      "seconds": 209
     },
     {
       "id": "issue",
       "title": "Issue the client PDF",
-      "body": "Read the custom USD 170 test and USD 150 report fee in the issued USD 3,080 quotation.",
-      "seconds": 240.92
+      "body": "Read the signed-off charges on both pages, then reopen the archived copy.",
+      "seconds": 243.16
     }
   ]
 };
