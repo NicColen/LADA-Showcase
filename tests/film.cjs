@@ -5,13 +5,13 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright-core");
 
 const home = pathToFileURL(resolve(process.argv[2] || "LADA-Tour.html")).href;
-const movie = new URL("film/north-inlet-survey.mp4", home).href;
+const movie = new URL("film/north-inlet-survey.mp4?v=2", home).href;
 const site = "https://niccolen.github.io/LADA-Showcase/";
 
-async function testFilm(browser, width) {
-  const mobile = width < 600;
+async function testFilm(browser, width, height) {
+  const mobile = width < 600 || height < 500;
   const context = await browser.newContext({
-    viewport: { width, height: mobile ? 850 : 900 },
+    viewport: { width, height },
     isMobile: mobile, hasTouch: mobile, offline: true, reducedMotion: "reduce",
   });
   try {
@@ -59,6 +59,13 @@ async function testFilm(browser, width) {
       const v = document.querySelector("#film");
       return !v.paused && v.currentTime > 0.5 && v.getVideoPlaybackQuality().totalVideoFrames >= 6;
     });
+    const frame = await film.boundingBox();
+    const available = Math.min(width, height * 16 / 9, 1920);
+    assert.ok(frame.width >= available * (width < 600 ? .99 : .88), JSON.stringify(frame));
+    assert.ok(Math.abs(frame.height - frame.width * 9 / 16) < 1, JSON.stringify(frame));
+    assert.ok(frame.y >= -1 && frame.y + frame.height <= height + 1, JSON.stringify(frame));
+    assert.ok(frame.x >= -1 && frame.x + frame.width <= width + 1, JSON.stringify(frame));
+    console.log(`Player at ${width}x${height}: ${Math.round(frame.width)}x${Math.round(frame.height)}`);
     await film.evaluate(v => v.pause());
     assert.ok(await film.evaluate(v => v.paused && v.controls));
 
@@ -98,7 +105,9 @@ async function testFilm(browser, width) {
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
-    for (const width of [1440, 390, 320]) await testFilm(browser, width);
+    for (const [w,h] of [[1440,900], [1366,768], [1920,1080], [390,850], [844,390], [320,850]]) {
+      await testFilm(browser, w, h);
+    }
   } finally {
     await browser.close();
   }
