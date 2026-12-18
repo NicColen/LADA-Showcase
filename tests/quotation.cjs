@@ -55,7 +55,7 @@ async function verifyAssets(page) {
     if (path === assets.pdf) {
       // Match the edition downloaded from issue history, including its letterhead and charges.
       assert.equal(createHash("sha256").update(bytes).digest("hex"),
-        "04d80a090fed3e87f18435d0f08fc57dcf901b621f515bf834a31a54ebe0c23d",
+        "1ee9cc90c6a362c43e0cb2f87d554cc53655cfab5e88668fe711f6f71e141758",
         "The downloadable PDF matches the issued copy with the custom sediment test and assessment report");
     }
     if (/\.mp4$/i.test(asset.pathname)) assert.equal(bytes.toString("ascii", 4, 8), "ftyp");
@@ -105,8 +105,8 @@ async function exerciseTour(browser, width) {
       autoplay: element.autoplay, paused: element.paused, controls: element.controls,
       playsInline: element.playsInline,
     }));
-    assert.deepEqual([metadata.width, metadata.height], [1440, 1020]);
-    assert.ok(Math.abs(metadata.duration - 298.12) < 0.02, "The player contains the approved 4:58 tour");
+    assert.deepEqual([metadata.width, metadata.height], [1920, 1080]);
+    assert.ok(Math.abs(metadata.duration - 300.36) < 0.02, "The player contains the approved 5:00 tour");
     assert.ok(metadata.duration > chapters.at(-1).seconds + 1, "The final chapter is inside the video");
     const playerBox = await video.boundingBox();
     const nativeRatio = metadata.width / metadata.height;

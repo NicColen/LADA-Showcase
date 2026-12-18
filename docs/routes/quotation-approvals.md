@@ -4,7 +4,7 @@
 
 A laboratory's capabilities and prices can change while quotations and PDF drafts are being prepared. Follow the process from importing the available tests and prices to obtaining a manager's approval and issuing the client document.
 
-**[▶ Watch the quotation tour · 4 min 58 s](https://niccolen.github.io/LADA-Showcase/quotation/)**
+**[▶ Watch the quotation tour · 5 min](https://niccolen.github.io/LADA-Showcase/quotation/)**
 
 Eleven chapters follow a fictional USD 3,080 water and sediment quotation. Watch the project brief take shape, a second test inherit the location count and the issued client copy carry the laboratory’s letterhead and the approved total. [Recording plan](../plans/quotation-workflow.md) · [Engineering notes](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html)
 
@@ -12,10 +12,10 @@ Eleven chapters follow a fictional USD 3,080 water and sediment quotation. Watch
 
 1. Inspect a capability spreadsheet and its proposed catalogue changes.
 2. Enter the client contact and contract start date. Follow the project brief into the test table.
-3. Select pH to fill its method, USD 80 price and three-round frequency. Enter two locations, then add conductivity. Its row inherits the two locations and draws its own USD 120 price from the catalogue. Switch to Water chemistry and add dissolved oxygen. The tour then jumps to the completed seven-row schedule, including two sediment tests with one round per site.
-4. Replace Organic matter with the custom parameter **Sediment ash content**. Enter the method and a unit price of USD 85. Testing at two sites keeps the line at USD 170 and the testing subtotal at USD 2,480.
+3. Select pH to fill its method, USD 80 price and three-round frequency. Enter two locations, then add conductivity. Its row inherits the two locations and draws its own USD 120 price from the catalogue. Switch to Water chemistry and add dissolved oxygen. The tour then shows all six catalogue rows through Moisture, totaling USD 2,310.
+4. Choose **Add custom item** and enter **Sediment ash content**. Specify gravimetric ash residue for surface sediment samples at USD 85 per site. One test at each of two sites adds USD 170, bringing testing to USD 2,480.
 5. Price one field day for two sampling staff at USD 180 each. Select the assessment report checkbox and enter USD 150. With USD 90 for the vehicle, the additional fees come to USD 600. Submit the USD 3,080 quotation for review.
-6. Change the project title to “North Inlet Water and Sediment Survey” in the PDF draft, check the regenerated preview and issue the client copy with its full test schedule.
+6. After manager approval, change the project title to “North Inlet Water and Sediment Survey” in the PDF draft, save the **Partner issue** draft and issue the two-page client copy. Reopen it from print history.
 
 ## The approved test schedule
 
