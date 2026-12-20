@@ -2,7 +2,7 @@
 
 # Keep related images together as a dataset changes
 
-A bird can appear in several photographs from the same survey. Those related views need to stay connected when images are divided between training and evaluation. LADA checks recorded relationships and earlier dataset decisions as new evidence arrives.
+Two photographs of a flock can yield five boxes, three individuals and just one encounter. An image-level split can put repeated views of the same bird on both sides of an evaluation. LADA assigns connected groups of images together and carries their assignments forward as the dataset grows.
 
 **[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**
 
@@ -15,6 +15,12 @@ Start with the batch upload, [review the species identification](https://niccole
 Both videos use AI-generated images and fictional survey records. The field log supplies the identity link. The release contains five detection boxes and four classifier crops, with one training image and no validation images. These counts illustrate the export process and cannot establish model performance.
 
 [Try the interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) without installing anything. For a technical review, [run the Python example](../../example/README.md) or [inspect the implementation](../../example/encounters.py).
+
+## Why five boxes can yield four crops
+
+**RT-DETR** proposes bird locations. A reviewer may confirm the fifth bird’s position while deciding that the crop is too small to identify reliably. The release can retain that bird in the single-class COCO annotations and exclude it from the species classifier’s training set.
+
+The [BioCLIP 2 recognition baseline](https://github.com/NicColen/LAIC-ai) operates on eligible individual crops. Comparing reviewed crops with matched detector crops tests the effect of box placement. A full evaluation must also count birds the detector misses. The tours illustrate data preparation with synthetic examples.
 
 ## Try a separate split example
 

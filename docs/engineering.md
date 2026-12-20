@@ -38,13 +38,17 @@ An approved record keeps its image associations. Reviewers can reconcile counts 
 
 ### Detection and classification use different examples
 
-Consider one reviewed scene containing three birds of one species and two of another. A detector can receive one scene with five boxes in COCO format. If all five individuals qualify, the classifier receives five crops with a class distribution of three and two. A distant bird may remain a detection target even when the crop lacks detail for classification.
+**Localization.** A worker runs **RT-DETR R18 or R50** on the full image or adds overlapping tiles for small subjects. The model proposes generic bird boxes. A reviewer can accept a proposal, adjust its geometry or add a missed bird. Geometry revisions preserve the distinction between the original suggestion and the reviewed target. The introductory film simulates proposals and scores.
 
-All derived crops inherit the scene’s split. The release manifest and checksums tie the exported artifacts to a particular snapshot. Later edits affect working records and future releases.
+**Recognition.** A separate [species recognition baseline](https://github.com/NicColen/LAIC-ai) uses a frozen **BioCLIP 2 ViT-L/14** image encoder. It compares a normalized nearest-centroid classifier with a regularized linear probe on individual crops. Fitting the feature center on training crops keeps validation and test images out of that estimate.
+
+**Paired export.** Consider one reviewed scene containing three birds of one species and two of another. A detector can receive one scene with five boxes in COCO format. If all five individuals qualify, the classifier receives five crops with a class distribution of three and two. A distant bird may remain a detection target even when the crop lacks detail for classification.
+
+The worker maps each reviewed rectangle to the orientation-corrected original before cropping and resizing. All derived crops inherit the scene’s split. The manifest records the source, annotation revision, preprocessing recipe and file checksums. Later edits affect working records and future releases.
 
 ### Group related images before allocating splits
 
-LADA can link scenes through survey encounters, confirmed individual identities, image duplicates and prior evaluation groups. Exact file and pixel matches, near-duplicate checks and recorded identities address different routes by which related content can recur. A link can extend through another image even when the endpoints have no direct match.
+The release planner uses union–find to compute connected components over scenes linked by survey encounters, confirmed individual identities, image duplicates and prior evaluation groups. Exact file and pixel matches, near-duplicate checks and recorded identities address different routes by which related content can recur. A link can extend through another image even when the endpoints have no direct match.
 
 | Evidence | Release consequence |
 | --- | --- |
@@ -108,13 +112,19 @@ These rules connect automation to editable plans. The source relationship record
 
 ## Versioned approval
 
-The quotation approval records a digest of the relevant terms and catalogue inputs. Before reusing that approval, the system checks the current values. A changed catalogue input can invalidate the earlier decision even when the quotation still displays an approved status. The print editor handles descriptive wording separately from the reviewed figures.
+A quotation revision prevents an older browser tab from overwriting a newer edit. An approval digest binds the decision to the reviewed quantities, charges, method descriptions and applicable prices. A change to a bound input invalidates the approval. PostgreSQL locks protect the catalogue inputs during verification and PDF generation.
+
+The print editor keeps wording and layout in a separate draft. ReportLab renders the PDF and PDF.js displays the preview. Issuing the document archives those exact bytes. Reopening that edition therefore preserves the approved figures and layout even after the template changes.
 
 The laboratory applies versioning to a different problem. Results and original records have separate delivery and review states. A new submission starts a new review. The [laboratory screen](../assets/result-review.png) shows why a single completion flag would hide missing work.
 
 ## Booking changes
 
-A coordinator can stage several booking moves together. The server checks the submitted revisions and scheduling conflicts before applying the batch. If another planner changed a booking in the meantime, the stale edit requires reconciliation. A conflicting batch rolls back together, avoiding a half-moved team. The [timeline](../assets/staff-schedule.png) presents assignments by person and the [Gantt chart](../assets/package-schedule.png) by project.
+A coordinator can move a crew and transfer an assignment in one save. The server locks affected records, checks the submitted revisions and validates the resulting subgroup intervals inside a single PostgreSQL transaction. It checks a person’s actual bookings. A package can extend past noon while a member’s shift ends at noon, leaving that person available for a second shift starting then.
+
+For the timeline save, an overlap between two bookings that both require travel blocks the batch. A stale revision also rolls back the changes. If the browser retries a successful request after a lost response, the server recognizes the same user, request ID and payload digest. Reusing that ID with changed content raises a conflict.
+
+The [timeline](../assets/staff-schedule.png) presents assignments by person and the [Gantt chart](../assets/package-schedule.png) by project.
 
 ## Access and interaction
 

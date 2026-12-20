@@ -47,8 +47,8 @@ The [laboratory showcase plan](../plans/laboratory-showcase.md) defines the futu
 
 | Problem | Design to inspect | Evidence available now |
 | --- | --- | --- |
-| Several assignment changes must succeed together | Check revisions and conflicts before committing a booking batch | [Booking changes](../engineering.md#booking-changes) and [schedule screens](../tour.md#quotations-and-scheduling) |
-| Sampling creates downstream analysis work | Preserve the source relationship, prevent duplicate generation and retain independently edited schedules | [From a sampling plan to analysis](../engineering.md#from-a-sampling-plan-to-analysis) |
+| Several assignment changes must succeed together | Lock affected rows, check revisions and validate final subgroup bookings in one transaction. A request ID and payload digest prevent duplicate commits on retry. | [Booking changes](../engineering.md#booking-changes) and [schedule screens](../tour.md#quotations-and-scheduling) |
+| Sampling creates downstream analysis work | Enforce uniqueness by source and analysis type. Propagate inherited deadlines while preserving independently edited schedules. | [From a sampling plan to analysis](../engineering.md#from-a-sampling-plan-to-analysis) |
 | Available methods change while projects retain earlier selections | Separate current capabilities from the method and instrument selected for a project | [Laboratory data model](../engineering.md#laboratory-data-model) |
 | A new submission must not inherit an earlier review | Track results and original records separately and attach review to the submitted version | [Versioned approval](../engineering.md#versioned-approval) and [submission history](../tour.md#laboratory-review) |
 
