@@ -37,9 +37,9 @@ The replay uses screens captured from LADA with fictional records. An animated p
 | Question | Design described in the engineering notes |
 | --- | --- |
 | What happens when a catalogue changes after a quotation uses it? | Versioned capabilities preserve the original reference while the catalogue evolves. |
-| Can an old approval authorize changed commercial terms? | Revision and fingerprint checks bind approval to relevant inputs; the server checks output requests too. |
-| Can descriptive wording change independently of the agreed figures? | The print editor stores wording and layout separately from reviewed amounts. |
-| Will a later download reproduce the issued edition? | Issuance archives the rendered PDF bytes; repeating the request does not create a second edition. |
+| Can an old approval authorize changed commercial terms? | An optimistic revision check rejects stale edits. An approval digest covers quantities, charges, method descriptions and applicable prices. |
+| Can descriptive wording change independently of the agreed figures? | The print editor stores wording and layout in a separate draft. ReportLab renders the document and PDF.js displays the preview. |
+| Will a later download reproduce the issued edition? | Issuance archives the preview bytes in an immutable edition. An idempotent retry returns the same edition. |
 
 [Explore the design and its example](https://niccolen.github.io/LADA-Showcase/quotation/engineering.html). The [Pages workflow](../../.github/workflows/pages.yml) runs the [quotation player checks](../../tests/quotation.cjs); those checks validate the public replay, not the private backend's approval and issuance rules. [Validation and scope](../validation.md) explains the distinction between application evidence and executable showcase checks.
 

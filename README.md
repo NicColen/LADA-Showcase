@@ -12,7 +12,7 @@ The film uses the LADA interface with fictional records and AI-generated bird ph
 
 ## Choose a route
 
-Explore each workflow in detail with a longer tour and a case study.
+LADA connects field observations, laboratory scheduling and commercial approvals in one Django and PostgreSQL application. Each route pairs a screen recording with an engineering case study.
 
 | Route | Watch or explore | What it shows |
 | --- | --- | --- |
@@ -28,11 +28,13 @@ The tours use synthetic records and captured application states. They show the w
 
 **[▶ ML dataset integrity · 6 min 41 s](https://niccolen.github.io/LADA-Showcase/ml/)**
 
-Can a new image of a bird already in the test set slip into training? Follow [image permissions](https://niccolen.github.io/LADA-Showcase/ml/#external), [encounter groups](https://niccolen.github.io/LADA-Showcase/ml/#encounters) and [the field log](https://niccolen.github.io/LADA-Showcase/ml/#earlier) through a blocked release. See [what reaches the frozen export](https://niccolen.github.io/LADA-Showcase/ml/#freeze).
+The unit of assignment is a group of related images. If a new photo links to a bird already in the test set, the earlier assignment constrains the whole group. Follow [image permissions](https://niccolen.github.io/LADA-Showcase/ml/#external), [encounter groups](https://niccolen.github.io/LADA-Showcase/ml/#encounters) and [the field log](https://niccolen.github.io/LADA-Showcase/ml/#earlier) through a blocked release. See [what reaches the frozen export](https://niccolen.github.io/LADA-Showcase/ml/#freeze).
 
 **[▶ Species workflow · 6 min 16 s](https://niccolen.github.io/LADA-Showcase/ml/workflow/)**
 
 Follow two images from batch upload to an approved identification. [Draw the missing box](https://niccolen.github.io/LADA-Showcase/ml/workflow/#draw), [label two species in one image](https://niccolen.github.io/LADA-Showcase/ml/workflow/#mixed-start) and [trace a crop back to its source](https://niccolen.github.io/LADA-Showcase/ml/workflow/#individuals).
+
+**Where the models fit.** LADA uses **RT-DETR** to suggest bird locations. A reviewer can keep a detection box while excluding the crop from species classification. The separate [LAIC-ai recognition study](https://github.com/NicColen/LAIC-ai) uses **BioCLIP 2 ViT-L/14** to encode individual crops. [See how the two tasks share a release](docs/engineering.md#dataset-releases).
 
 Both recordings use AI-generated bird images and fictional survey records. [Try the interactive split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) or [read the ML case study](docs/routes/ml-data-integrity.md).
 
@@ -56,13 +58,17 @@ For offline viewing, extract the repository ZIP and open [LADA-Tour.html](LADA-T
 
 ## For a technical review
 
-**MLE readers:** explore the dataset audit, its tests and the limits of known-group protection. **CS/IT readers:** explore laboratory workflow state, scheduling conflicts and versioned submissions; the quotation route adds approval and document-handling evidence.
+| Engineering problem | Design decision |
+| --- | --- |
+| [Leakage across dataset revisions](docs/engineering.md#dataset-releases) | Compute connected components from encounters, individual identities and duplicate evidence. Reconcile each component with protected evaluation assignments. |
+| [Concurrent edits to a staff schedule](docs/engineering.md#booking-changes) | Use revision checks and row locks to validate the proposed subgroup bookings in a single transaction. A request ID makes a repeated save safe to retry. |
+| [Reproducing an approved quotation](docs/engineering.md#versioned-approval) | Bind approval to the reviewed terms and price inputs, then archive the exact issued PDF. |
 
-LADA uses Python, Django, PostgreSQL and JavaScript. Background workers handle image processing and detector jobs; browser checks use Playwright. Development uses ChatGPT and Codex assistance. The [engineering notes](docs/engineering.md) explain the decisions behind the tours. The standalone audit below uses only Python's standard library.
+The Python application queues image processing and detector jobs outside the web request. Playwright exercises the JavaScript interface. Development uses ChatGPT and Codex assistance. The [engineering notes](docs/engineering.md) explain the decisions behind the tours. The standalone audit below uses only Python's standard library.
 
 ## Split audit
 
-A survey photographs the same bird at dawn and noon. A and B share an encounter; B and C share a confirmed individual identity. All three belong to one connected group, although A and C have no direct link.
+In a survey at dawn and noon, images A and B share an encounter. Images B and C show the same confirmed individual. All three belong to one connected group, although A and C have no direct link.
 
 From a repository checkout, use Python 3.10 or newer:
 
@@ -72,7 +78,7 @@ python example/encounters.py --machine --json
 python -m unittest discover -s example -v
 ```
 
-The first command preserves A's earlier test assignment for A, B and C. The second changes C to system-only verification in the built-in scenario. That group is then held for review: training-only evidence conflicts with its protected test assignment. The earlier release remains intact.
+The first command preserves A's earlier test assignment for A, B and C. The second changes C to system-only verification in the built-in scenario. The audit holds the group for review because training-only evidence conflicts with its protected test assignment. The earlier release remains intact.
 
 ![Five-photo example linking A and B by encounter and B and C by individual identity.](assets/split-audit.png)
 
